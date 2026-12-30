@@ -4,38 +4,50 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#111111" />
+  <meta name="description" content="Portal resmi Seksi Kematian RW 12 Dago, Coblong, Bandung — Layanan darurat ambulans, cek status kartu anggota, panduan jenazah, dan transparansi kinerja pengurus." />
   <title>Portal Seksi Kematian RW 12 — Dago, Coblong, Bandung</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="logo.png" />
 
   <style>
     :root {
       --bg-page: #FAF8F4;
       --bg-surface: #FFFFFF;
+      --bg-subtle: #F3EFE7;
       --bg-dark: #111111;
-      --bg-dark-soft: #1C1A17;
-      --gold: #C89B3C;
-      --gold-light: #E5C158;
+      --bg-dark-elev: #1B1916;
+      --gold: #C68E45;
+      --gold-bright: #E5C158;
       --gold-soft: #F7EFE0;
-      --text-main: #1E1D1B;
-      --text-muted: #5C574F;
-      --border: #E6DFD1;
-      --green-bg: #E8F5EC;
-      --green-text: #166534;
-      --amber-bg: #FEF3C7;
-      --amber-text: #92400E;
-      --red-bg: #FEE2E2;
+      --gold-border: rgba(198, 142, 69, 0.35);
+      --text-main: #1C1A17;
+      --text-muted: #5C564E;
+      --text-on-dark: #F5F1E9;
+      --text-on-dark-muted: #CBC3B6;
+      --border: #E5DDD0;
+      --green-bg: #E7F6EC;
+      --green-text: #155E34;
+      --green-border: #A7DFB9;
+      --amber-bg: #FEF4DB;
+      --amber-text: #8A4B08;
+      --amber-border: #F5D07E;
+      --red-bg: #FEE7E7;
       --red-text: #991B1B;
-      --wa-green: #16A34A;
-      --wa-green-hover: #15803D;
+      --red-border: #F8B4B4;
+      --wa: #16A34A;
+      --wa-hover: #15803D;
       --radius-sm: 10px;
       --radius-md: 16px;
-      --radius-lg: 22px;
-      --shadow-sm: 0 2px 10px rgba(17, 17, 17, 0.05);
-      --shadow-md: 0 10px 28px rgba(17, 17, 17, 0.08);
+      --radius-lg: 24px;
+      --shadow-xs: 0 1px 3px rgba(17, 17, 17, 0.05);
+      --shadow-sm: 0 4px 14px rgba(17, 17, 17, 0.06);
+      --shadow-md: 0 14px 36px rgba(17, 17, 17, 0.12);
       --font-scale: 1;
     }
 
@@ -54,51 +66,83 @@
       line-height: 1.65;
       padding-bottom: 5.5rem;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     :focus-visible {
-      outline: 3px solid var(--gold);
+      outline: 3px solid var(--gold-bright);
       outline-offset: 2px;
     }
 
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--gold-bright);
+      color: var(--bg-dark);
+      padding: 0.75rem 1.1rem;
+      font-weight: 700;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 0.75rem; top: 0.75rem; border-radius: 8px; }
+
     .container {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 0 1rem;
     }
 
-    /* ===== BANNER MODE DEMO ===== */
-    .demo-banner {
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ===== SYSTEM BANNER (DEMO / /DEV GUARD) ===== */
+    .sys-banner {
       display: none;
       background: var(--amber-bg);
       color: var(--amber-text);
-      border-bottom: 1px solid #F59E0B;
-      padding: 0.6rem 1rem;
-      font-size: 0.85rem;
+      border-bottom: 1px solid var(--amber-border);
+      padding: 0.55rem 1rem;
+      font-size: 0.82rem;
       text-align: center;
-      font-weight: 500;
+      font-weight: 600;
     }
-    .demo-banner.show { display: block; }
+    .sys-banner.show { display: block; }
+    .sys-banner code {
+      background: rgba(17, 17, 17, 0.08);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
 
     /* ===== HEADER ===== */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--bg-dark);
-      color: #FFFFFF;
-      border-bottom: 2px solid var(--gold);
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+      background: rgba(17, 17, 17, 0.96);
+      backdrop-filter: blur(10px);
+      color: var(--text-on-dark);
+      border-bottom: 1.5px solid var(--gold);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22);
     }
 
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      min-height: 4.25rem;
-      padding: 0.5rem 0;
+      gap: 0.65rem;
+      min-height: 4.3rem;
+      padding: 0.45rem 0;
     }
 
     .brand {
@@ -116,12 +160,12 @@
       border-radius: 50%;
       flex-shrink: 0;
       border: 1.5px solid var(--gold);
-      background: #0B0B0B;
+      background: #080808;
       overflow: hidden;
       display: grid;
       place-items: center;
+      box-shadow: 0 0 0 2px rgba(198, 142, 69, 0.18);
     }
-
     .brand-logo img, .brand-logo svg {
       width: 100%;
       height: 100%;
@@ -134,15 +178,15 @@
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 1rem;
       font-weight: 700;
-      color: var(--gold-light);
+      color: var(--gold-bright);
       line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .brand-sub {
-      font-size: 0.74rem;
-      color: #D4CEC3;
+      font-size: 0.73rem;
+      color: var(--text-on-dark-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -151,23 +195,29 @@
     .desktop-nav {
       display: none;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.2rem;
     }
 
     .nav-btn {
       background: transparent;
-      border: none;
-      color: #E5E0D8;
+      border: 1px solid transparent;
+      color: #E7E1D6;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
-      padding: 0.5rem 0.85rem;
+      padding: 0.5rem 0.9rem;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.2s, color 0.2s;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
     }
-    .nav-btn:hover { background: rgba(229, 193, 88, 0.14); color: var(--gold-light); }
-    .nav-btn.active { background: var(--gold); color: #111111; }
+    .nav-btn:hover {
+      background: rgba(229, 193, 88, 0.12);
+      color: var(--gold-bright);
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #111111;
+    }
 
     .header-actions {
       display: flex;
@@ -178,40 +228,44 @@
 
     .font-toggle {
       display: inline-flex;
-      background: #23201C;
-      border: 1px solid #3A342B;
+      background: #1F1C18;
+      border: 1px solid #3C352B;
       border-radius: 999px;
       padding: 2px;
     }
     .font-toggle button {
       background: transparent;
       border: none;
-      color: #E5E0D8;
+      color: #DDD6C9;
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 0.28rem 0.5rem;
+      min-width: 30px;
+      min-height: 30px;
       border-radius: 999px;
       cursor: pointer;
+      transition: background 0.15s, color 0.15s;
     }
     .font-toggle button.active {
       background: var(--gold);
       color: #111111;
     }
 
-    .btn-login-top {
+    .btn-header-auth {
       background: transparent;
       border: 1.5px solid var(--gold);
-      color: var(--gold-light);
+      color: var(--gold-bright);
       font-family: inherit;
       font-size: 0.8rem;
       font-weight: 700;
-      padding: 0.42rem 0.8rem;
+      min-height: 36px;
+      padding: 0.35rem 0.85rem;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.2s, color 0.2s;
+      transition: background 0.18s, color 0.18s;
+      white-space: nowrap;
     }
-    .btn-login-top:hover { background: var(--gold); color: #111111; }
+    .btn-header-auth:hover { background: var(--gold); color: #111111; }
 
     /* ===== BOTTOM NAV MOBILE ===== */
     .bottom-nav {
@@ -220,89 +274,156 @@
       right: 0;
       bottom: 0;
       z-index: 45;
-      background: var(--bg-dark);
+      background: rgba(17, 17, 17, 0.98);
+      backdrop-filter: blur(10px);
       border-top: 1.5px solid var(--gold);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       padding: 0.35rem 0.25rem calc(0.35rem + env(safe-area-inset-bottom));
     }
-
     .bottom-nav button {
       background: transparent;
       border: none;
-      color: #C9C2B6;
+      color: #BEB6A8;
       font-family: inherit;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 0.2rem;
-      padding: 0.35rem 0.2rem;
+      min-height: 48px;
       border-radius: 10px;
       cursor: pointer;
+      transition: color 0.15s, background 0.15s;
     }
     .bottom-nav button svg { width: 20px; height: 20px; }
-    .bottom-nav button.active { color: var(--gold-light); background: rgba(229, 193, 88, 0.12); }
+    .bottom-nav button.active {
+      color: var(--gold-bright);
+      background: rgba(229, 193, 88, 0.13);
+    }
 
-    /* ===== SECTIONS ===== */
-    .tab-panel { display: none; padding: 1.25rem 0 2rem; }
-    .tab-panel.active { display: block; animation: fadeIn 0.22s ease; }
+    /* ===== TAB PANELS ===== */
+    .tab-panel { display: none; padding: 1.2rem 0 2.2rem; }
+    .tab-panel.active { display: block; animation: fadeUp 0.24s ease; }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     /* ===== HERO ===== */
     .hero {
-      background: linear-gradient(145deg, #111111 0%, #241F18 100%);
-      color: #FFFFFF;
+      position: relative;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(198, 142, 69, 0.22) 0%, transparent 45%),
+        linear-gradient(150deg, #0D0D0C 0%, #1F1B15 62%, #13110E 100%);
+      color: var(--text-on-dark);
       border-radius: var(--radius-lg);
       padding: 1.5rem 1.25rem;
       border: 1.5px solid var(--gold);
       box-shadow: var(--shadow-md);
-      margin-bottom: 1.25rem;
-      position: relative;
       overflow: hidden;
+      margin-bottom: 1.25rem;
     }
 
-    .hero-badge {
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+      align-items: center;
+    }
+
+    .hero-emblem-wrap {
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-emblem {
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      padding: 6px;
+      background: radial-gradient(circle, rgba(229, 193, 88, 0.22) 0%, rgba(17, 17, 17, 0.9) 70%);
+      border: 1.5px solid rgba(229, 193, 88, 0.55);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .hero-emblem img, .hero-emblem svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .hero-kicker {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      background: rgba(229, 193, 88, 0.15);
+      background: rgba(229, 193, 88, 0.14);
       border: 1px solid rgba(229, 193, 88, 0.45);
-      color: var(--gold-light);
-      font-size: 0.78rem;
+      color: var(--gold-bright);
+      font-size: 0.76rem;
       font-weight: 700;
-      padding: 0.3rem 0.75rem;
+      letter-spacing: 0.02em;
+      padding: 0.3rem 0.78rem;
       border-radius: 999px;
       margin-bottom: 0.85rem;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
     }
 
     .hero h1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.45rem, 3.8vw, 2.2rem);
-      line-height: 1.25;
-      margin: 0 0 0.65rem;
+      font-size: clamp(1.5rem, 4vw, 2.35rem);
+      line-height: 1.22;
+      margin: 0 0 0.7rem;
       color: #FFFFFF;
     }
-    .hero h1 span { color: var(--gold-light); }
+    .hero h1 span { color: var(--gold-bright); }
 
-    .hero p {
-      margin: 0 0 1.2rem;
-      color: #E2DCD0;
-      max-width: 62ch;
+    .hero-desc {
+      margin: 0 0 1.25rem;
+      color: #DFD8CC;
+      max-width: 58ch;
       font-size: 0.96rem;
     }
 
-    .hero-cta-group {
+    .hero-cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 0.65rem;
     }
 
+    /* Quick-Check Bar inside Hero */
+    .hero-quick-check {
+      margin-top: 1.25rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid rgba(229, 193, 88, 0.24);
+    }
+    .hero-quick-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 0.45rem;
+    }
+    .quick-check-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    /* ===== BUTTONS ===== */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -311,39 +432,64 @@
       font-family: inherit;
       font-size: 0.93rem;
       font-weight: 700;
-      padding: 0.78rem 1.2rem;
+      min-height: 46px;
+      padding: 0.7rem 1.2rem;
       border-radius: var(--radius-sm);
-      border: none;
+      border: 1.5px solid transparent;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.15s, background 0.2s, opacity 0.2s;
+      transition: transform 0.14s, background 0.18s, border-color 0.18s, opacity 0.18s;
     }
     .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
 
-    .btn-wa { background: var(--wa-green); color: #FFFFFF; }
-    .btn-wa:hover { background: var(--wa-green-hover); }
+    .btn-wa { background: var(--wa); color: #FFFFFF; }
+    .btn-wa:hover { background: var(--wa-hover); }
 
-    .btn-gold { background: var(--gold); color: #111111; }
-    .btn-gold:hover { background: var(--gold-light); }
-
-    .btn-outline-light {
-      background: transparent;
-      border: 1.5px solid rgba(229, 193, 88, 0.7);
-      color: var(--gold-light);
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #111111;
     }
-    .btn-outline-light:hover { background: rgba(229, 193, 88, 0.15); }
+    .btn-gold:hover { filter: brightness(1.06); }
 
-    .btn-dark { background: var(--bg-dark); color: var(--gold-light); border: 1px solid var(--gold); }
+    .btn-outline-gold {
+      background: rgba(229, 193, 88, 0.08);
+      border-color: rgba(229, 193, 88, 0.6);
+      color: var(--gold-bright);
+    }
+    .btn-outline-gold:hover { background: rgba(229, 193, 88, 0.18); }
+
+    .btn-dark {
+      background: var(--bg-dark);
+      color: var(--gold-bright);
+      border-color: var(--gold);
+    }
     .btn-dark:hover { background: #221E18; }
 
-    /* ===== CARDS & GRID ===== */
+    .btn-subtle {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-color: var(--border);
+      min-height: 38px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+    }
+    .btn-subtle:hover { background: #EAE3D5; }
+
+    /* ===== HEADINGS, GRIDS & CARDS ===== */
     .section-head {
-      margin: 1.75rem 0 0.9rem;
+      margin: 1.85rem 0 0.95rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 0.5rem;
     }
     .section-head h2 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.25rem, 2.8vw, 1.6rem);
-      margin: 0 0 0.25rem;
+      font-size: clamp(1.28rem, 2.8vw, 1.65rem);
+      margin: 0 0 0.2rem;
       color: var(--bg-dark);
     }
     .section-head p {
@@ -360,17 +506,13 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 1.15rem;
+      padding: 1.2rem;
       box-shadow: var(--shadow-sm);
     }
-
-    .card-accent {
-      border-top: 4px solid var(--gold);
-    }
-
+    .card-accent { border-top: 4px solid var(--gold); }
     .card h3 {
-      margin: 0 0 0.45rem;
-      font-size: 1.05rem;
+      margin: 0 0 0.5rem;
+      font-size: 1.06rem;
       color: var(--bg-dark);
     }
 
@@ -379,79 +521,182 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 1rem;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .stat-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+    .stat-card.dark {
+      background: linear-gradient(155deg, #12110F 0%, #221D16 100%);
+      border-color: var(--gold);
+      color: var(--text-on-dark);
+    }
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .stat-card.dark .stat-label { color: #D7CFC2; }
     .stat-val {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.45rem;
+      font-size: clamp(1.15rem, 2.5vw, 1.48rem);
       font-weight: 700;
       color: var(--bg-dark);
-      margin-top: 0.2rem;
+      margin: 0.28rem 0 0.12rem;
+      line-height: 1.25;
     }
-    .stat-note { font-size: 0.76rem; color: var(--text-muted); margin-top: 0.15rem; }
+    .stat-card.dark .stat-val { color: var(--gold-bright); }
+    .stat-note { font-size: 0.77rem; color: var(--text-muted); }
+    .stat-card.dark .stat-note { color: #C1B7A8; }
 
-    .rule-list {
-      margin: 0.5rem 0 0;
-      padding-left: 1.15rem;
+    .check-list {
+      list-style: none;
+      margin: 0.6rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 0.65rem;
     }
-    .rule-list li { margin-bottom: 0.45rem; }
+    .check-list li {
+      position: relative;
+      padding-left: 1.65rem;
+      font-size: 0.93rem;
+    }
+    .check-list li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      top: 0.05rem;
+      color: var(--gold);
+      font-size: 0.95rem;
+    }
 
+    .step-list {
+      counter-reset: step;
+      list-style: none;
+      margin: 0.6rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 0.85rem;
+    }
+    .step-list li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 2.35rem;
+      font-size: 0.94rem;
+    }
+    .step-list li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0.05rem;
+      width: 1.7rem;
+      height: 1.7rem;
+      border-radius: 50%;
+      background: var(--bg-dark);
+      color: var(--gold-bright);
+      border: 1.5px solid var(--gold);
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: grid;
+      place-items: center;
+    }
+
+    /* ===== BADGES & ALERTS ===== */
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      padding: 0.25rem 0.65rem;
+      padding: 0.26rem 0.68rem;
       border-radius: 999px;
     }
-    .badge-hijau { background: var(--green-bg); color: var(--green-text); }
-    .badge-kuning { background: var(--amber-bg); color: var(--amber-text); }
-    .badge-merah { background: var(--red-bg); color: var(--red-text); }
-    .badge-abu { background: #E5E7EB; color: #374151; }
-    .badge-gold { background: var(--gold-soft); color: #7A5812; border: 1px solid #E7D19A; }
+    .badge-hijau { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
+    .badge-kuning { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+    .badge-merah { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
+    .badge-abu { background: #ECEAE4; color: #3F3C36; border: 1px solid #D5CFC4; }
+    .badge-gold { background: var(--gold-soft); color: #755214; border: 1px solid #E5CA8E; }
 
-    /* ===== FORM CEK KARTU ===== */
-    .search-box {
-      background: var(--bg-dark);
-      color: #FFFFFF;
-      border-radius: var(--radius-lg);
-      padding: 1.35rem 1.2rem;
-      border: 1.5px solid var(--gold);
+    .alert {
+      padding: 0.95rem 1.05rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.91rem;
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
+    .alert-error { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
+    .alert-info { background: var(--gold-soft); color: #6B4C12; border: 1px solid #E5CA8E; }
+    .alert-ok { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
 
-    .search-box label {
+    /* ===== FORM INPUTS & SEARCH BOX ===== */
+    .search-panel {
+      background: linear-gradient(155deg, #111111 0%, #201C16 100%);
+      color: var(--text-on-dark);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.25rem;
+      border: 1.5px solid var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+    .search-panel label {
       display: block;
       font-weight: 700;
-      color: var(--gold-light);
-      margin-bottom: 0.45rem;
+      color: var(--gold-bright);
+      margin-bottom: 0.5rem;
       font-size: 0.95rem;
     }
 
-    .search-row {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .input-field {
+    .input-wrap {
+      position: relative;
+      flex: 1;
       width: 100%;
-      padding: 0.85rem 1rem;
+    }
+    .input-dark {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.78rem 2.6rem 0.78rem 1rem;
       border-radius: var(--radius-sm);
-      border: 1.5px solid #443E34;
-      background: #1C1A17;
+      border: 1.5px solid #4A4236;
+      background: #1B1814;
       color: #FFFFFF;
       font-family: inherit;
       font-size: 1.05rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
-    .input-field::placeholder { color: #9C9488; font-weight: 400; letter-spacing: normal; }
+    .input-dark::placeholder {
+      color: #9C9385;
+      font-weight: 400;
+      letter-spacing: normal;
+      font-size: 0.92rem;
+    }
+    .input-clear {
+      position: absolute;
+      right: 0.45rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #E2DBD0;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: none;
+      place-items: center;
+    }
+    .input-clear.show { display: grid; }
 
     .input-light {
       width: 100%;
-      padding: 0.78rem 0.95rem;
+      min-height: 46px;
+      padding: 0.72rem 0.95rem;
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--border);
       background: #FFFFFF;
@@ -460,6 +705,20 @@
       font-size: 0.98rem;
     }
 
+    .search-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .live-decode {
+      margin-top: 0.55rem;
+      min-height: 1.3rem;
+      font-size: 0.82rem;
+      color: var(--text-on-dark-muted);
+    }
+    .live-decode.valid { color: #86EFAC; font-weight: 600; }
+
     .hint-chips {
       display: flex;
       flex-wrap: wrap;
@@ -467,56 +726,51 @@
       margin-top: 0.8rem;
       align-items: center;
     }
-    .hint-chips span { font-size: 0.78rem; color: #C9C2B6; }
+    .hint-chips span { font-size: 0.78rem; color: var(--text-on-dark-muted); }
+
     .chip-btn {
-      background: rgba(229, 193, 88, 0.14);
-      border: 1px solid rgba(229, 193, 88, 0.4);
-      color: var(--gold-light);
+      background: rgba(229, 193, 88, 0.13);
+      border: 1px solid rgba(229, 193, 88, 0.42);
+      color: var(--gold-bright);
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 600;
-      padding: 0.3rem 0.65rem;
+      min-height: 34px;
+      padding: 0.25rem 0.72rem;
       border-radius: 999px;
       cursor: pointer;
+      transition: background 0.15s, color 0.15s;
     }
     .chip-btn:hover { background: var(--gold); color: #111111; }
 
-    .result-area { margin-top: 1.1rem; }
+    /* ===== MEMBER RESULT CARD ===== */
+    .result-area { margin-top: 1.15rem; }
 
-    .alert {
-      padding: 0.95rem 1.05rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.92rem;
-      font-weight: 500;
-    }
-    .alert-error { background: var(--red-bg); color: var(--red-text); border: 1px solid #FCA5A5; }
-    .alert-info { background: var(--gold-soft); color: #6E4F0E; border: 1px solid #E4C983; }
-
-    .member-card-header {
+    .member-banner {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 0.75rem;
-      padding-bottom: 0.9rem;
+      gap: 0.8rem;
+      padding-bottom: 1rem;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 0.9rem;
+      margin-bottom: 1rem;
     }
 
     .meta-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 0.75rem;
-      margin: 0.9rem 0;
+      margin: 1rem 0;
     }
     .meta-item {
       background: var(--bg-page);
-      padding: 0.75rem;
+      padding: 0.8rem;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
     }
-    .meta-item .lbl { font-size: 0.75rem; color: var(--text-muted); }
-    .meta-item .val { font-weight: 700; font-size: 0.98rem; color: var(--bg-dark); }
+    .meta-item .lbl { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+    .meta-item .val { font-weight: 700; font-size: 1rem; color: var(--bg-dark); margin-top: 0.12rem; }
 
     .table-wrap {
       width: 100%;
@@ -531,15 +785,16 @@
       min-width: 460px;
     }
     th, td {
-      padding: 0.7rem 0.8rem;
+      padding: 0.72rem 0.85rem;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
     th {
       background: var(--bg-dark);
-      color: var(--gold-light);
+      color: var(--gold-bright);
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
     }
     tr:last-child td { border-bottom: none; }
 
@@ -548,8 +803,9 @@
       display: flex;
       gap: 0.45rem;
       overflow-x: auto;
-      padding-bottom: 0.4rem;
+      padding-bottom: 0.45rem;
       margin-bottom: 1rem;
+      scrollbar-width: thin;
     }
     .sub-tab-btn {
       flex-shrink: 0;
@@ -559,41 +815,68 @@
       font-family: inherit;
       font-size: 0.86rem;
       font-weight: 700;
-      padding: 0.55rem 0.95rem;
+      min-height: 40px;
+      padding: 0.45rem 0.95rem;
       border-radius: 999px;
       cursor: pointer;
     }
     .sub-tab-btn.active {
       background: var(--bg-dark);
-      color: var(--gold-light);
+      color: var(--gold-bright);
       border-color: var(--gold);
     }
 
     .guide-pane { display: none; }
-    .guide-pane.active { display: block; }
+    .guide-pane.active { display: block; animation: fadeUp 0.2s ease; }
+
+    .gender-switch {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+      margin: 0.5rem 0 0.2rem;
+    }
+    .gender-switch button {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .gender-switch button.active {
+      background: var(--bg-dark);
+      color: var(--gold-bright);
+    }
 
     .arabic-box {
       background: var(--bg-page);
       border: 1px solid var(--border);
       border-right: 4px solid var(--gold);
       border-radius: var(--radius-sm);
-      padding: 1rem;
-      margin: 0.75rem 0;
+      padding: 1rem 1.05rem;
+      margin: 0.75rem 0 0;
     }
     .arabic-text {
       font-family: 'Amiri', 'Traditional Arabic', serif;
-      font-size: 1.65rem;
-      line-height: 2.15;
+      font-size: 1.7rem;
+      line-height: 2.2;
       text-align: right;
       direction: rtl;
       color: var(--bg-dark);
       margin: 0 0 0.5rem;
     }
     .latin-text {
-      font-size: 0.88rem;
+      font-size: 0.89rem;
       font-style: italic;
-      color: #6B5320;
+      color: #6E5119;
       margin: 0 0 0.35rem;
+      font-weight: 500;
     }
     .arti-text {
       font-size: 0.9rem;
@@ -601,46 +884,48 @@
       margin: 0;
     }
 
-    /* ===== PROGRESS BAR RT ===== */
-    .rt-row {
-      margin-bottom: 0.8rem;
-    }
+    /* ===== KINERJA & UCAPAN ===== */
+    .rt-row { margin-bottom: 0.9rem; }
+    .rt-row:last-child { margin-bottom: 0; }
     .rt-row-top {
       display: flex;
       justify-content: space-between;
       font-size: 0.88rem;
       font-weight: 600;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.28rem;
+      gap: 0.5rem;
     }
     .progress-track {
       height: 10px;
-      background: #EAE4D7;
+      background: #EAE4D8;
       border-radius: 999px;
       overflow: hidden;
     }
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
       border-radius: 999px;
+      transition: width 0.45s ease;
     }
 
-    /* ===== UCAPAN KELUARGA ===== */
     .quote-card {
-      background: var(--bg-surface);
+      background: var(--bg-page);
       border: 1px solid var(--border);
       border-left: 4px solid var(--gold);
       border-radius: var(--radius-md);
-      padding: 1.1rem;
+      padding: 1.05rem 1.1rem;
+      margin: 0;
     }
     .quote-text {
-      margin: 0 0 0.75rem;
+      margin: 0 0 0.7rem;
       font-style: italic;
       color: var(--text-main);
+      font-size: 0.93rem;
     }
     .quote-meta {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      color: #7A5812;
+      color: #755214;
     }
 
     /* ===== MODAL LOGIN ===== */
@@ -648,7 +933,8 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(17, 17, 17, 0.72);
+      background: rgba(12, 11, 10, 0.74);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -662,56 +948,78 @@
       background: var(--bg-surface);
       border-radius: var(--radius-lg);
       border: 2px solid var(--gold);
-      padding: 1.4rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      padding: 1.45rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
     }
     .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
     .modal-head h2 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.25rem;
+      font-size: 1.28rem;
       margin: 0;
     }
     .btn-close {
-      background: #F3EFE6;
-      border: none;
-      width: 34px;
-      height: 34px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      font-size: 1.1rem;
+      font-size: 1.2rem;
       cursor: pointer;
+      display: grid;
+      place-items: center;
     }
     .form-group { margin-bottom: 0.9rem; }
     .form-group label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       margin-bottom: 0.35rem;
     }
 
+    /* ===== SKELETON SHIMMER ===== */
+    .skeleton {
+      display: inline-block;
+      height: 1.1em;
+      width: 65%;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #ECE6DA 25%, #F7F3EB 50%, #ECE6DA 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
     /* ===== FOOTER ===== */
     .site-footer {
-      margin-top: 2rem;
-      padding: 1.5rem 0;
+      margin-top: 2.2rem;
+      padding: 1.65rem 0;
       background: var(--bg-dark);
-      color: #CFC8BC;
+      color: var(--text-on-dark-muted);
       border-top: 2px solid var(--gold);
       font-size: 0.86rem;
     }
     .footer-inner {
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.9rem;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
     }
     .footer-title {
-      color: var(--gold-light);
+      color: var(--gold-bright);
       font-family: 'Playfair Display', Georgia, serif;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 1.02rem;
     }
 
     /* ===== RESPONSIVE DESKTOP ===== */
@@ -720,6 +1028,10 @@
       .desktop-nav { display: flex; }
       .bottom-nav { display: none; }
       .hero { padding: 2.25rem 2.5rem; }
+      .hero-grid { grid-template-columns: 1.45fr 0.55fr; gap: 2rem; }
+      .hero-emblem-wrap { display: flex; }
+      .quick-check-form { flex-direction: row; }
+      .quick-check-form .btn { flex-shrink: 0; min-width: 155px; }
       .grid-2 { grid-template-columns: repeat(2, 1fr); }
       .grid-3 { grid-template-columns: repeat(3, 1fr); }
       .grid-4 { grid-template-columns: repeat(4, 1fr); }
@@ -731,25 +1043,24 @@
   </style>
 </head>
 <body>
-  <!-- Pemberitahuan Mode Pratinjau bila API_URL belum diisi -->
-  <div id="demoBanner" class="demo-banner" role="status">
-    Mode Pratinjau Aktif — Tempel URL Web App <code>/exec</code> dari Tahap 2 pada konstanta <code>API_URL</code> untuk menghubungkan data Google Sheets secara langsung.
-  </div>
+  <a class="skip-link" href="#mainContent">Lewati ke konten utama</a>
+
+  <!-- Banner Status Koneksi (Hanya muncul saat Mode Pratinjau atau URL /dev) -->
+  <div id="sysBanner" class="sys-banner" role="status"></div>
 
   <!-- HEADER -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#beranda" class="brand" onclick="pindahTab('beranda'); return false;">
         <div class="brand-logo" aria-hidden="true">
-          <!-- Otomatis memakai logo.png jika ada di folder yang sama; fallback ke SVG resmi hitam-emas -->
           <img src="logo.png" alt="Logo Seksi Kematian RW 12" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
           <svg viewBox="0 0 120 120" style="display:none;" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="60" cy="60" r="57" fill="#0B0B0B" stroke="#C89B3C" stroke-width="3.5"/>
-            <circle cx="60" cy="60" r="50" fill="none" stroke="#E5C158" stroke-width="1" stroke-opacity="0.5"/>
-            <path d="M60 24 C69 36 70 46 60 55 C50 46 51 36 60 24 Z" fill="none" stroke="#C89B3C" stroke-width="5.5" stroke-linejoin="round"/>
-            <path d="M60 55 L60 92" stroke="#C89B3C" stroke-width="5.5" stroke-linecap="round"/>
-            <path d="M51 60 C35 52 28 66 36 78 L51 91 Z" fill="none" stroke="#C89B3C" stroke-width="5" stroke-linejoin="round"/>
-            <path d="M69 60 C85 52 92 66 84 78 L69 91 Z" fill="none" stroke="#C89B3C" stroke-width="5" stroke-linejoin="round"/>
+            <circle cx="60" cy="60" r="57" fill="#090909" stroke="#C68E45" stroke-width="3"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#8C857B" stroke-width="1.2" stroke-opacity="0.65"/>
+            <path d="M60 22 C70 36 72 47 60 56 C48 47 50 36 60 22 Z" fill="none" stroke="#C68E45" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M60 55 L60 94" stroke="#C68E45" stroke-width="6" stroke-linecap="round"/>
+            <path d="M51 60 C35 51 27 65 36 79 L51 92 Z" fill="none" stroke="#C68E45" stroke-width="5.5" stroke-linejoin="round"/>
+            <path d="M69 60 C85 51 93 65 84 79 L69 92 Z" fill="none" stroke="#C68E45" stroke-width="5.5" stroke-linejoin="round"/>
           </svg>
         </div>
         <div class="brand-text">
@@ -759,119 +1070,164 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Navigasi utama">
-        <button class="nav-btn active" data-tab="beranda" onclick="pindahTab('beranda')">Beranda</button>
-        <button class="nav-btn" data-tab="cekkartu" onclick="pindahTab('cekkartu')">Cek Kartu</button>
-        <button class="nav-btn" data-tab="panduan" onclick="pindahTab('panduan')">Panduan &amp; Doa</button>
-        <button class="nav-btn" data-tab="kinerja" onclick="pindahTab('kinerja')">Kinerja &amp; Ucapan</button>
+        <button type="button" class="nav-btn active" data-tab="beranda" onclick="pindahTab('beranda')">Beranda</button>
+        <button type="button" class="nav-btn" data-tab="cekkartu" onclick="pindahTab('cekkartu')">Cek Kartu</button>
+        <button type="button" class="nav-btn" data-tab="panduan" onclick="pindahTab('panduan')">Panduan &amp; Doa</button>
+        <button type="button" class="nav-btn" data-tab="kinerja" onclick="pindahTab('kinerja')">Kinerja &amp; Ucapan</button>
       </nav>
 
       <div class="header-actions">
-        <div class="font-toggle" role="group" aria-label="Ukuran huruf">
-          <button type="button" data-scale="0.92" onclick="aturHuruf(0.92)" aria-label="Perkecil huruf">A-</button>
-          <button type="button" data-scale="1" class="active" onclick="aturHuruf(1)" aria-label="Ukuran huruf normal">A</button>
-          <button type="button" data-scale="1.14" onclick="aturHuruf(1.14)" aria-label="Perbesar huruf">A+</button>
+        <div class="font-toggle" role="group" aria-label="Pengaturan ukuran huruf">
+          <button type="button" data-scale="0.92" onclick="aturHuruf(0.92)" aria-label="Huruf kecil">A-</button>
+          <button type="button" data-scale="1" class="active" onclick="aturHuruf(1)" aria-label="Huruf normal">A</button>
+          <button type="button" data-scale="1.15" onclick="aturHuruf(1.15)" aria-label="Huruf besar">A+</button>
         </div>
-        <button type="button" class="btn-login-top" onclick="bukaModalLogin()">Login</button>
+        <button type="button" id="btnHeaderAuth" class="btn-header-auth" onclick="klikTombolAuth()">Login</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
+  <main id="mainContent" class="container">
     <!-- ==================== TAB 1: BERANDA ==================== -->
     <section id="tab-beranda" class="tab-panel active" aria-labelledby="heroHeading">
       <div class="hero">
-        <div class="hero-badge">Layanan Kemanusiaan &amp; Fardhu Kifayah RW 12</div>
-        <h1 id="heroHeading">Tenang Bersama dalam <span>Kebersamaan Warga RW 12</span></h1>
-        <p>
-          Portal resmi Seksi Kematian RW 12 untuk memudahkan pelaporan musibah secara cepat, pengecekan status keanggotaan &amp; riwayat iuran, transparansi kinerja pengurus, serta panduan praktis seputar pengurusan jenazah.
-        </p>
-        <div class="hero-cta-group">
-          <a id="btnWaDarurat" href="#" target="_blank" rel="noopener" class="btn btn-wa">
-            Lapor Musibah / Ambulans (WA)
-          </a>
-          <button type="button" class="btn btn-gold" onclick="pindahTab('cekkartu')">
-            Cek Status Kartu Anggota
-          </button>
-          <button type="button" class="btn btn-outline-light" onclick="pindahTab('panduan')">
-            Panduan Shalat &amp; Doa
-          </button>
+        <div class="hero-grid">
+          <div>
+            <div class="hero-kicker">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Layanan Fardhu Kifayah &amp; Kemanusiaan RW 12</span>
+            </div>
+            <h1 id="heroHeading">Pelayanan Tenang, Cepat &amp; Amanah untuk <span>Warga RW 12</span></h1>
+            <p class="hero-desc">
+              Satu pintu informasi resmi Seksi Kematian RW 12: pelaporan musibah cepat ke tim siaga, pengecekan status keanggotaan &amp; riwayat iuran, panduan pengurusan jenazah, serta laporan transparansi kas warga.
+            </p>
+            <div class="hero-cta-row">
+              <a id="btnWaDarurat" href="#" target="_blank" rel="noopener" class="btn btn-wa">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>Lapor Musibah / Ambulans (WA)</span>
+              </a>
+              <button type="button" class="btn btn-outline-gold" onclick="pindahTab('panduan')">
+                <span>Panduan Shalat &amp; Doa</span>
+              </button>
+            </div>
+
+            <!-- Cek Kartu Cepat Langsung dari Beranda -->
+            <div class="hero-quick-check">
+              <form class="quick-check-form" onsubmit="cekCepatDariBeranda(event)">
+                <div style="flex:1;">
+                  <label for="quickNoKartu" class="hero-quick-label">Cek Status Kartu Cepat (11 Digit)</label>
+                  <input
+                    id="quickNoKartu"
+                    class="input-dark"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    placeholder="Ketik nomor kartu, misal: 05-05001-0226"
+                    oninput="formatInputKartu(this)"
+                  />
+                </div>
+                <div style="display:flex; align-items:flex-end;">
+                  <button type="submit" class="btn btn-gold" style="width:100%;">Cek Kartu</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Emblem Resmi di Sisi Kanan (Desktop) -->
+          <div class="hero-emblem-wrap" aria-hidden="true">
+            <div class="hero-emblem">
+              <img src="logo.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <svg viewBox="0 0 160 160" style="display:none;" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="80" cy="80" r="76" fill="#090909" stroke="#C68E45" stroke-width="3.5"/>
+                <circle cx="80" cy="80" r="60" fill="none" stroke="#8C857B" stroke-width="1.5" stroke-opacity="0.6"/>
+                <path d="M80 30 C93 48 95 62 80 74 C65 62 67 48 80 30 Z" fill="none" stroke="#C68E45" stroke-width="7.5" stroke-linejoin="round"/>
+                <path d="M80 73 L80 124" stroke="#C68E45" stroke-width="7.5" stroke-linecap="round"/>
+                <path d="M68 80 C47 69 37 86 48 104 L68 121 Z" fill="none" stroke="#C68E45" stroke-width="7" stroke-linejoin="round"/>
+                <path d="M92 80 C113 69 123 86 112 104 L92 121 Z" fill="none" stroke="#C68E45" stroke-width="7" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Status Kesiapan Ringkas -->
-      <div class="grid-4" aria-label="Ringkasan kesiapan layanan">
+      <!-- Strip Kesiapan Operasional -->
+      <div class="grid-4" aria-label="Status kesiapan layanan">
         <div class="stat-card">
           <div class="stat-label">Armada Ambulans</div>
-          <div class="stat-val" id="homeAmbulans" style="font-size:1.1rem;">Siaga 24 Jam</div>
+          <div class="stat-val" id="homeAmbulans"><span class="skeleton"></span></div>
           <div class="stat-note">Pengantaran ke makam</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Stok Pemulasaran</div>
-          <div class="stat-val" id="homePerlengkapan" style="font-size:1.1rem;">Lengkap</div>
+          <div class="stat-val" id="homePerlengkapan"><span class="skeleton"></span></div>
           <div class="stat-note">Kain kafan &amp; perlengkapan</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Iuran Wajib</div>
           <div class="stat-val" id="homeIuran">Rp5.000</div>
-          <div class="stat-note">Per KK / bulan</div>
+          <div class="stat-note">Per KK setiap bulan</div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card dark">
           <div class="stat-label">Anggota Terdaftar</div>
-          <div class="stat-val" id="homeTotalAnggota">-</div>
-          <div class="stat-note">Tersebar di wilayah RW 12</div>
+          <div class="stat-val" id="homeTotalAnggota"><span class="skeleton"></span></div>
+          <div class="stat-note">Wilayah RW 12</div>
         </div>
       </div>
 
       <!-- Manfaat & Ketentuan -->
       <div class="section-head">
-        <h2>Manfaat Keanggotaan &amp; Ketentuan Layanan</h2>
-        <p>Disusun secara transparan agar keluarga tidak terbebani urusan teknis saat musibah datang.</p>
+        <div>
+          <h2>Manfaat Keanggotaan &amp; Ketentuan Layanan</h2>
+          <p>Aturan disusun jelas dan terbuka agar keluarga berduka tidak dibebani urusan teknis.</p>
+        </div>
       </div>
 
       <div class="grid-2">
         <article class="card card-accent">
           <h3>Hak &amp; Manfaat Anggota Aktif</h3>
-          <ul class="rule-list">
-            <li><strong>Perlengkapan Pemulasaran Lengkap:</strong> Kain kafan, kapas, kapur barus, dan kebutuhan perawatan jenazah disiapkan oleh tim.</li>
-            <li><strong>Layanan Ambulans:</strong> Pengantaran jenazah dari rumah duka menuju lokasi pemakaman.</li>
-            <li><strong>Pemakaman TPU Wakaf RW 12:</strong> Penyediaan lahan makam wakaf beserta tenaga penggali kubur dan papan penutup.</li>
-            <li><strong>Pendampingan Pengurus:</strong> Koordinasi kabar duka dan bantuan teknis di lokasi.</li>
+          <ul class="check-list">
+            <li><strong>Perlengkapan Pemulasaran Lengkap:</strong> Kain kafan, kapas, kapur barus, dan peralatan perawatan jenazah disiapkan oleh tim RW 12.</li>
+            <li><strong>Armada Ambulans:</strong> Layanan pengantaran jenazah dari rumah duka menuju lokasi pemakaman.</li>
+            <li><strong>Pemakaman TPU Wakaf RW 12:</strong> Lahan pemakaman wakaf, papan penutup, beserta tenaga penggali kubur.</li>
+            <li><strong>Pendampingan Pengurus:</strong> Bantuan koordinasi kabar duka, administrasi awal, dan pendampingan teknis di lapangan.</li>
           </ul>
         </article>
 
         <article class="card card-accent">
           <h3>Ketentuan Iuran, Tunggakan &amp; Non-Anggota</h3>
-          <ul class="rule-list">
-            <li><strong>Iuran Bulanan:</strong> <span id="ruleIuran">Rp5.000</span> per KK setiap bulan, disetorkan melalui kolektor RT setempat.</li>
-            <li><strong>Pengingat Dini:</strong> Tunggakan 4–5 bulan berstatus pengingat agar dapat diselesaikan secara kekeluargaan sebelum melewati batas.</li>
+          <ul class="check-list">
+            <li><strong>Iuran Bulanan:</strong> Sebesar <strong id="ruleIuran">Rp5.000</strong> per KK/bulan, dibayarkan melalui kolektor RT setempat.</li>
+            <li><strong>Pengingat Dini (Bulan ke-4 &amp; ke-5):</strong> Pengurus/kolektor mengingatkan secara kekeluargaan sebelum melewati batas tunggakan.</li>
             <li><strong>Tunggakan Lebih dari <span id="ruleBatas">6</span> Bulan:</strong> Berlaku pelunasan seluruh tunggakan ditambah denda administrasi sebesar <strong id="ruleDenda">Rp500.000</strong>.</li>
-            <li><strong>Warga Non-Anggota:</strong> Layanan pemulasaran &amp; pemakaman tetap dilayani dengan biaya administrasi sebesar <strong id="ruleNonAnggota">Rp2.500.000</strong>.</li>
+            <li><strong>Warga Non-Anggota:</strong> Layanan pemulasaran &amp; pemakaman tetap dibantu dengan biaya administrasi sebesar <strong id="ruleNonAnggota">Rp2.500.000</strong>.</li>
           </ul>
         </article>
       </div>
 
-      <!-- Penjelasan Format Kartu -->
+      <!-- Struktur Nomor Kartu -->
       <div class="section-head">
-        <h2>Memahami Nomor Kartu Keanggotaan RW 12</h2>
-        <p>Format 11 digit <code>SS-RRNNN-MMYY</code> (contoh: <code>01-01001-0226</code>) memudahkan identifikasi otomatis.</p>
+        <div>
+          <h2>Memahami Kode Kartu Keanggotaan RW 12</h2>
+          <p>Format 11 digit <code>SS-RRNNN-MMYY</code> (contoh: <code>01-01001-0226</code>) memudahkan identifikasi otomatis.</p>
+        </div>
       </div>
       <div class="grid-3">
         <div class="card">
-          <span class="badge badge-gold">2 Digit Awal (Status)</span>
-          <p style="margin:0.6rem 0 0; font-size:0.9rem;">
-            <strong>01</strong> Ketua • <strong>02</strong> Sekretaris • <strong>03</strong> Bendahara • <strong>04</strong> Tim • <strong>05</strong> Anggota.
+          <span class="badge badge-gold">2 Digit Awal • Status</span>
+          <p style="margin:0.65rem 0 0; font-size:0.9rem;">
+            <strong>01</strong> Ketua &bull; <strong>02</strong> Sekretaris &bull; <strong>03</strong> Bendahara &bull; <strong>04</strong> Tim &bull; <strong>05</strong> Anggota.
           </p>
         </div>
         <div class="card">
-          <span class="badge badge-gold">5 Digit Tengah (RT &amp; Urut)</span>
-          <p style="margin:0.6rem 0 0; font-size:0.9rem;">
+          <span class="badge badge-gold">5 Digit Tengah • RT &amp; Urut</span>
+          <p style="margin:0.65rem 0 0; font-size:0.9rem;">
             Dua digit pertama menunjukkan nomor <strong>RT</strong>, diikuti tiga digit <strong>nomor urut</strong> anggota di RT tersebut.
           </p>
         </div>
         <div class="card">
-          <span class="badge badge-gold">4 Digit Akhir (Terdaftar)</span>
-          <p style="margin:0.6rem 0 0; font-size:0.9rem;">
-            Menunjukkan <strong>bulan &amp; tahun pendaftaran</strong> (contoh: <code>0226</code> = Februari 2026).
+          <span class="badge badge-gold">4 Digit Akhir • Terdaftar</span>
+          <p style="margin:0.65rem 0 0; font-size:0.9rem;">
+            Menunjukkan <strong>bulan &amp; tahun pendaftaran</strong> (contoh: <code>0226</code> berarti Februari 2026).
           </p>
         </div>
       </div>
@@ -880,29 +1236,36 @@
     <!-- ==================== TAB 2: CEK STATUS KARTU ==================== -->
     <section id="tab-cekkartu" class="tab-panel" aria-labelledby="cekHeading">
       <div class="section-head" style="margin-top:0;">
-        <h2 id="cekHeading">Cek Status Keanggotaan &amp; Riwayat Iuran</h2>
-        <p>Masukkan nomor kartu anggota Anda. Demi menjaga privasi warga, nama lengkap dan nomor HP disamarkan.</p>
+        <div>
+          <h2 id="cekHeading">Cek Status Keanggotaan &amp; Riwayat Iuran</h2>
+          <p>Masukkan 11 digit nomor kartu anggota. Demi privasi warga, nama lengkap dan nomor HP otomatis disamarkan.</p>
+        </div>
       </div>
 
-      <div class="search-box">
+      <div class="search-panel">
         <form id="formCekKartu" onsubmit="cariKartu(event)">
-          <label for="inputNoKartu">Nomor Kartu Anggota (11 Digit — Dengan atau Tanpa Strip)</label>
+          <label for="inputNoKartu">Nomor Kartu Anggota (Dengan atau Tanpa Strip)</label>
           <div class="search-row">
-            <input
-              id="inputNoKartu"
-              class="input-field"
-              type="text"
-              inputmode="text"
-              autocomplete="off"
-              placeholder="Contoh: 05-05001-0226 atau 05050010226"
-              required
-            />
-            <button type="submit" id="btnCariKartu" class="btn btn-gold">Cek Status</button>
+            <div class="input-wrap">
+              <input
+                id="inputNoKartu"
+                class="input-dark"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                placeholder="Contoh: 05-05001-0226"
+                oninput="formatInputKartu(this); updateDecodeHint(this.value);"
+                required
+              />
+              <button type="button" id="btnClearKartu" class="input-clear" aria-label="Hapus nomor kartu" onclick="bersihkanInputKartu()">&times;</button>
+            </div>
+            <button type="submit" id="btnCariKartu" class="btn btn-gold">Periksa Status</button>
           </div>
+          <div id="liveDecode" class="live-decode">Ketik 11 digit angka — tanda strip akan dirapikan otomatis.</div>
         </form>
 
         <div class="hint-chips">
-          <span>Coba contoh kartu:</span>
+          <span>Contoh simulasi:</span>
           <button type="button" class="chip-btn" onclick="isiContohKartu('01-01001-0226')">01-01001-0226 (Aktif)</button>
           <button type="button" class="chip-btn" onclick="isiContohKartu('05-05002-0226')">05-05002-0226 (Pengingat)</button>
           <button type="button" class="chip-btn" onclick="isiContohKartu('05-04014-0226')">05-04014-0226 (&gt;6 Bln)</button>
@@ -915,55 +1278,66 @@
     <!-- ==================== TAB 3: PANDUAN & DOA ==================== -->
     <section id="tab-panduan" class="tab-panel" aria-labelledby="panduanHeading">
       <div class="section-head" style="margin-top:0;">
-        <h2 id="panduanHeading">Panduan Praktis Jenazah, Shalat &amp; Doa</h2>
-        <p>Gunakan tombol <strong>A+</strong> di pojok kanan atas bila ingin memperbesar tampilan tulisan.</p>
+        <div>
+          <h2 id="panduanHeading">Panduan Praktis Jenazah, Shalat &amp; Doa</h2>
+          <p>Gunakan tombol <strong>A+</strong> di pojok kanan atas untuk memperbesar tulisan agar lebih nyaman dibaca.</p>
+        </div>
       </div>
 
-      <div class="sub-tabs" role="tablist" aria-label="Kategori panduan">
-        <button class="sub-tab-btn active" role="tab" aria-selected="true" onclick="pindahSubPanduan('langkah', this)">1. Langkah Awal</button>
-        <button class="sub-tab-btn" role="tab" aria-selected="false" onclick="pindahSubPanduan('shalat', this)">2. Shalat Jenazah</button>
-        <button class="sub-tab-btn" role="tab" aria-selected="false" onclick="pindahSubPanduan('doa', this)">3. Doa &amp; Takziah</button>
-        <button class="sub-tab-btn" role="tab" aria-selected="false" onclick="pindahSubPanduan('admin', this)">4. Administrasi</button>
+      <div class="sub-tabs" role="tablist" aria-label="Kategori panduan jenazah">
+        <button type="button" class="sub-tab-btn active" role="tab" aria-selected="true" onclick="pindahSubPanduan('langkah', this)">1. Langkah Awal</button>
+        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" onclick="pindahSubPanduan('shalat', this)">2. Shalat Jenazah</button>
+        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" onclick="pindahSubPanduan('doa', this)">3. Doa &amp; Takziah</button>
+        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" onclick="pindahSubPanduan('admin', this)">4. Administrasi</button>
       </div>
 
       <!-- Sub 1: Langkah Awal -->
       <div id="guide-langkah" class="guide-pane active">
-        <div class="card card-accent">
+        <article class="card card-accent">
           <h3>Langkah Pertama Keluarga Sebelum Tim RW 12 Tiba</h3>
-          <ol class="rule-list">
-            <li><strong>Tetap Tenang &amp; Mengucapkan Istirja':</strong> Ajak keluarga mengucapkan <em>Inna lillahi wa inna ilaihi raji'un</em> dan mendoakan kebaikan bagi almarhum/almarhumah.</li>
-            <li><strong>Tutup Mata &amp; Rapikan Posisi Jenazah:</strong> Pejamkan kelopak matanya dengan lembut, rapatkan rahang dengan kain pengikat ringan bila perlu, lemaskan persendian perlahan, lalu selimuti seluruh tubuh dengan kain bersih.</li>
-            <li><strong>Hubungi Pengurus Satu Pintu:</strong> Segera kirim pesan atau telepon ke nomor darurat Seksi Kematian RW 12 serta kabari Ketua RT setempat agar tim pemulasaran, ambulans, dan petugas makam segera bergerak.</li>
-            <li><strong>Siapkan Dokumen Dasar:</strong> KTP/KK almarhum/almarhumah serta surat keterangan dokter/rumah sakit (jika wafat di fasilitas kesehatan) untuk keperluan administrasi.</li>
-            <li><strong>Siapkan Ruang Pemandian &amp; Penerangan:</strong> Pastikan akses air bersih, ember/gayung, serta penerangan memadai tersedia sebelum tim tiba.</li>
+          <ol class="step-list">
+            <li><strong>Tetap Tenang &amp; Mengucapkan Istirja':</strong> Ajak keluarga mengucapkan <em>Inna lillahi wa inna ilaihi raji'un</em> serta mendoakan ampunan bagi almarhum/almarhumah.</li>
+            <li><strong>Pejamkan Mata &amp; Rapikan Jenazah:</strong> Tutup kelopak mata dengan lembut, rapatkan rahang dengan kain pengikat ringan bila perlu, lemaskan persendian perlahan, dan selimuti seluruh tubuh dengan kain bersih.</li>
+            <li><strong>Hubungi Satu Pintu RW 12:</strong> Segera hubungi nomor WA Darurat Seksi Kematian RW 12 dan kabari Ketua RT agar tim pemulasaran, ambulans, dan penggali makam langsung bersiap.</li>
+            <li><strong>Siapkan Dokumen Dasar:</strong> KTP/KK almarhum/almarhumah serta surat keterangan dokter/RS (bila wafat di rumah sakit) untuk proses pencatatan.</li>
+            <li><strong>Siapkan Area Pemandian:</strong> Pastikan sumber air bersih, ember/gayung, serta penerangan yang cukup tersedia di rumah duka.</li>
           </ol>
-        </div>
+        </article>
       </div>
 
-      <!-- Sub 2: Shalat Jenazah -->
+      <!-- Sub 2: Shalat Jenazah (dengan Toggle Laki-laki / Perempuan) -->
       <div id="guide-shalat" class="guide-pane">
-        <div class="card card-accent" style="margin-bottom:1rem;">
-          <h3>Ringkasan Posisi &amp; Rukun Shalat Jenazah</h3>
-          <ul class="rule-list">
-            <li>Dilaksanakan dalam keadaan suci (berwudhu), menghadap kiblat, berdiri bagi yang mampu, tanpa rukuk dan tanpa sujud, dengan <strong>4 kali takbir</strong>.</li>
-            <li><strong>Posisi Imam:</strong> Untuk jenazah laki-laki, imam berdiri sejajar bagian <em>kepala</em>; untuk jenazah perempuan, imam berdiri sejajar bagian <em>tengah tubuh</em>.</li>
+        <article class="card card-accent" style="margin-bottom:1rem;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+            <div>
+              <h3 style="margin-bottom:0.2rem;">Tata Cara &amp; Bacaan Shalat Jenazah</h3>
+              <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">Pilih jenazah agar dhamir bacaan doa &amp; posisi imam menyesuaikan otomatis:</p>
+            </div>
+            <div class="gender-switch" role="group" aria-label="Pilih jenazah laki-laki atau perempuan">
+              <button type="button" id="btnGenL" class="active" onclick="setGenderJenazah('L')">Jenazah Laki-laki</button>
+              <button type="button" id="btnGenP" onclick="setGenderJenazah('P')">Jenazah Perempuan</button>
+            </div>
+          </div>
+          <ul class="check-list" style="margin-top:0.85rem;">
+            <li>Dilaksanakan dalam keadaan berwudhu, menghadap kiblat, berdiri bagi yang mampu, tanpa rukuk dan tanpa sujud, dengan <strong>4 kali takbir</strong>.</li>
+            <li><strong>Posisi Imam:</strong> <span id="posisiImamTxt">Untuk jenazah laki-laki, imam berdiri sejajar bagian <strong>kepala</strong> jenazah.</span></li>
           </ul>
-        </div>
+        </article>
 
         <div class="grid-2">
           <article class="card">
             <span class="badge badge-gold">Takbir ke-1</span>
-            <h3 style="margin-top:0.5rem;">Membaca Surat Al-Fatihah</h3>
+            <h3 style="margin-top:0.55rem;">Niat &amp; Membaca Surat Al-Fatihah</h3>
             <p style="font-size:0.9rem; color:var(--text-muted); margin:0;">
-              Diawali dengan niat ikhlas di dalam hati untuk menshalatkan jenazah karena Allah ﷻ, bertakbir (<em>Allahu Akbar</em>), lalu membaca Surat Al-Fatihah dengan tartil.
+              Berniat ikhlas di dalam hati menshalatkan jenazah karena Allah ﷻ, mengangkat tangan sambil mengucap <em>Allahu Akbar</em>, lalu membaca Surat Al-Fatihah secara tartil.
             </p>
           </article>
 
           <article class="card">
             <span class="badge badge-gold">Takbir ke-2</span>
-            <h3 style="margin-top:0.5rem;">Membaca Shalawat Nabi ﷺ</h3>
-            <p style="font-size:0.9rem; color:var(--text-muted); margin:0 0 0.5rem;">
-              Membaca shalawat Ibrahimiyah seperti pada tasyahud akhir, atau bacaan singkat:
+            <h3 style="margin-top:0.55rem;">Membaca Shalawat Nabi ﷺ</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">
+              Membaca shalawat Ibrahimiyah seperti pada tasyahud akhir, atau bacaan ringkas:
             </p>
             <div class="arabic-box">
               <p class="arabic-text">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</p>
@@ -973,21 +1347,21 @@
 
           <article class="card">
             <span class="badge badge-gold">Takbir ke-3</span>
-            <h3 style="margin-top:0.5rem;">Mendoakan Jenazah</h3>
+            <h3 style="margin-top:0.55rem;">Mendoakan Jenazah</h3>
             <div class="arabic-box">
-              <p class="arabic-text">اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ</p>
-              <p class="latin-text">Allahummaghfir lahu warhamhu wa 'afihi wa'fu 'anhu.</p>
-              <p class="arti-text">Artinya: Ya Allah, ampunilah dia, rahmatilah dia, sejahterakanlah dia, dan maafkanlah kesalahannya. <em>(Untuk jenazah perempuan, ganti kata "hu" menjadi "ha": laha, warhamha, wa'afiha, wa'fu 'anha).</em></p>
+              <p class="arabic-text" id="doaTakbir3Arab">اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ</p>
+              <p class="latin-text" id="doaTakbir3Latin">Allahummaghfir lahu warhamhu wa 'afihi wa'fu 'anhu.</p>
+              <p class="arti-text">Artinya: Ya Allah, ampunilah dia, rahmatilah dia, sejahterakanlah dia, dan maafkanlah kesalahannya.</p>
             </div>
           </article>
 
           <article class="card">
             <span class="badge badge-gold">Takbir ke-4 &amp; Salam</span>
-            <h3 style="margin-top:0.5rem;">Doa Penutup Lalu Salam</h3>
+            <h3 style="margin-top:0.55rem;">Doa Penutup Lalu Salam</h3>
             <div class="arabic-box">
-              <p class="arabic-text">اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهُ وَلَا تَفْتِنَّا بَعْدَهُ وَاغْفِرْ لَنَا وَلَهُ</p>
-              <p class="latin-text">Allahumma la tahrimna ajrahu wa la taftinna ba'dahu waghfir lana wa lahu.</p>
-              <p class="arti-text">Artinya: Ya Allah, janganlah Engkau halangi pahala kami dan janganlah Engkau uji kami sepeninggalnya, serta ampunilah kami dan dirinya. Kemudian salam ke kanan dan ke kiri.</p>
+              <p class="arabic-text" id="doaTakbir4Arab">اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهُ وَلَا تَفْتِنَّا بَعْدَهُ وَاغْفِرْ لَنَا وَلَهُ</p>
+              <p class="latin-text" id="doaTakbir4Latin">Allahumma la tahrimna ajrahu wa la taftinna ba'dahu waghfir lana wa lahu.</p>
+              <p class="arti-text">Artinya: Ya Allah, janganlah Engkau halangi pahala kami dan janganlah Engkau uji kami sepeninggalnya, serta ampunilah kami dan dirinya. Kemudian mengucap salam ke kanan dan ke kiri.</p>
             </div>
           </article>
         </div>
@@ -1006,7 +1380,7 @@
           </article>
 
           <article class="card card-accent">
-            <h3>Ucapan Penguat Hati Saat Takziah</h3>
+            <h3>Doa Penguat Hati Saat Bertakziah</h3>
             <div class="arabic-box">
               <p class="arabic-text">إِنَّ لِلَّهِ مَا أَخَذَ وَلَهُ مَا أَعْطَى وَكُلُّ شَيْءٍ عِنْدَهُ بِأَجَلٍ مُسَمًّى</p>
               <p class="latin-text">Inna lillahi ma akhadza wa lahu ma a'tha wa kullu syai'in 'indahu bi ajalin musamma.</p>
@@ -1015,39 +1389,44 @@
           </article>
         </div>
 
-        <div class="card" style="margin-top:1rem;">
+        <article class="card" style="margin-top:1rem;">
           <h3>Adab Bertakziah yang Menyejukkan Keluarga</h3>
-          <ul class="rule-list">
-            <li>Datang dengan pakaian sopan, menjaga ketenangan suara, dan menghindari obrolan yang tidak perlu di rumah duka.</li>
-            <li>Mendoakan almarhum/almarhumah serta menguatkan keluarga yang ditinggalkan agar tabah.</li>
-            <li>Tidak merepotkan ahli waris soal jamuan; justru dianjurkan warga/tetangga membantu menyiapkan kebutuhan makanan keluarga duka.</li>
+          <ul class="check-list">
+            <li>Berpakaian sopan dan rapi, menjaga ketenangan suara, serta menghindari candaan atau obrolan tidak perlu di rumah duka.</li>
+            <li>Mendoakan almarhum/almarhumah dan menguatkan kesabaran ahli waris.</li>
+            <li>Tidak merepotkan keluarga berduka soal jamuan; justru dianjurkan tetangga membantu menyiapkan makanan bagi keluarga inti.</li>
           </ul>
-        </div>
+        </article>
       </div>
 
       <!-- Sub 4: Administrasi -->
       <div id="guide-admin" class="guide-pane">
-        <div class="card card-accent">
+        <article class="card card-accent">
           <h3>Daftar Periksa Urus Surat &amp; Akta Kematian</h3>
-          <ol class="rule-list">
-            <li><strong>Surat Keterangan Medis:</strong> Diminta dari RS/klinik/puskesmas (bila wafat di fasilitas kesehatan) atau surat pernyataan saksi/RT bila wafat di rumah.</li>
-            <li><strong>Pengantar RT &amp; RW 12:</strong> Fotokopi KTP dan KK almarhum/almarhumah serta KTP pelapor (ahli waris).</li>
-            <li><strong>Surat Keterangan Kematian Kelurahan:</strong> Dibawa ke kantor Kelurahan Dago untuk pencatatan wilayah.</li>
-            <li><strong>Penerbitan Akta Kematian (Disdukcapil):</strong> Berguna untuk pembaruan KK keluarga, pengurusan BPJS/asuransi, perbankan, serta administrasi ahli waris.</li>
+          <ol class="step-list">
+            <li><strong>Surat Keterangan Medis:</strong> Dari rumah sakit/klinik/puskesmas (bila wafat di fasilitas kesehatan) atau surat pernyataan saksi/RT bila wafat di rumah.</li>
+            <li><strong>Surat Pengantar RT &amp; RW 12:</strong> Lampirkan fotokopi KTP &amp; KK almarhum/almarhumah serta KTP pelapor (ahli waris).</li>
+            <li><strong>Surat Keterangan Kematian Kelurahan:</strong> Diajukan ke Kantor Kelurahan Dago untuk pencatatan resmi wilayah.</li>
+            <li><strong>Akta Kematian (Disdukcapil Kota Bandung):</strong> Diperlukan untuk pembaruan KK keluarga, pengurusan BPJS/asuransi, perbankan, serta administrasi ahli waris.</li>
           </ol>
-        </div>
+        </article>
       </div>
     </section>
 
     <!-- ==================== TAB 4: KINERJA & UCAPAN ==================== -->
     <section id="tab-kinerja" class="tab-panel" aria-labelledby="kinerjaHeading">
       <div class="section-head" style="margin-top:0;">
-        <h2 id="kinerjaHeading">Transparansi Kinerja &amp; Kesiapan RW 12</h2>
-        <p id="kinerjaUpdated">Memuat ringkasan data dari sistem...</p>
+        <div>
+          <h2 id="kinerjaHeading">Transparansi Kinerja &amp; Kesiapan RW 12</h2>
+          <p id="kinerjaUpdated">Memuat ringkasan data dari sistem...</p>
+        </div>
+        <button type="button" class="btn btn-subtle" onclick="muatDataPublik(true)">Muat Ulang Data</button>
       </div>
 
+      <div id="kinerjaError" style="margin-bottom:1rem;"></div>
+
       <div class="grid-4">
-        <div class="stat-card">
+        <div class="stat-card dark">
           <div class="stat-label">Saldo Kas Layanan</div>
           <div class="stat-val" id="statSaldoKas">-</div>
           <div class="stat-note">Rekapitulasi agregat</div>
@@ -1069,21 +1448,21 @@
         </div>
       </div>
 
-      <div class="grid-2" style="margin-top:1.1rem;">
+      <div class="grid-2" style="margin-top:1.15rem;">
         <article class="card card-accent">
           <h3>Kolektibilitas Iuran per RT</h3>
           <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
-            Persentase kelancaran iuran per wilayah RT (data ringkas tanpa menampilkan identitas warga).
+            Persentase kelancaran iuran per RT secara ringkas tanpa menampilkan identitas warga.
           </p>
           <div id="daftarKolektibilitas">
-            <p style="color:var(--text-muted); font-size:0.9rem;">Memuat data RT...</p>
+            <p style="color:var(--text-muted); font-size:0.9rem;">Memuat data kolektibilitas RT...</p>
           </div>
         </article>
 
         <article class="card card-accent">
           <h3>Ucapan &amp; Kesan Keluarga</h3>
           <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
-            Ditayangkan secara terkurasi atas izin ahli waris dengan identitas tersamarkan.
+            Ditayangkan terkurasi atas izin ahli waris dengan identitas tersamarkan.
           </p>
           <div id="daftarUcapan" style="display:grid; gap:0.85rem;">
             <p style="color:var(--text-muted); font-size:0.9rem;">Memuat ucapan keluarga...</p>
@@ -1096,12 +1475,22 @@
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>
-        <div class="footer-title" id="ftrNamaLembaga">Seksi Kematian RW 12</div>
-        <div id="ftrWilayah">RW 12, Dago, Coblong, Bandung</div>
+      <div class="footer-brand">
+        <div class="brand-logo" style="width:38px; height:38px;" aria-hidden="true">
+          <img src="logo.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <svg viewBox="0 0 120 120" style="display:none;" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="57" fill="#090909" stroke="#C68E45" stroke-width="3.5"/>
+            <path d="M60 24 C69 36 70 46 60 55 C50 46 51 36 60 24 Z" fill="none" stroke="#C68E45" stroke-width="6"/>
+            <path d="M60 55 L60 92" stroke="#C68E45" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="footer-title" id="ftrNamaLembaga">Seksi Kematian RW 12</div>
+          <div id="ftrWilayah">RW 12, Dago, Coblong, Bandung</div>
+        </div>
       </div>
-      <div>
-        <button type="button" class="btn-outline-light btn" style="padding:0.45rem 0.9rem; font-size:0.82rem;" onclick="bukaModalLogin()">
+      <div style="display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center;">
+        <button type="button" class="btn btn-outline-gold" style="min-height:40px; padding:0.45rem 0.95rem; font-size:0.82rem;" onclick="klikTombolAuth()">
           Portal Pengurus &amp; Kolektor
         </button>
       </div>
@@ -1111,19 +1500,19 @@
   <!-- BOTTOM NAV MOBILE -->
   <nav class="bottom-nav" aria-label="Navigasi cepat HP">
     <button type="button" class="active" data-tab="beranda" onclick="pindahTab('beranda')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
       <span>Beranda</span>
     </button>
     <button type="button" data-tab="cekkartu" onclick="pindahTab('cekkartu')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
       <span>Cek Kartu</span>
     </button>
     <button type="button" data-tab="panduan" onclick="pindahTab('panduan')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
       <span>Panduan</span>
     </button>
     <button type="button" data-tab="kinerja" onclick="pindahTab('kinerja')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
       <span>Kinerja</span>
     </button>
   </nav>
@@ -1155,13 +1544,17 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI UTAMA: GANTI DENGAN URL WEB APP (/exec) DARI TAHAP 2
+    // KONFIGURASI API: GANTI DENGAN URL WEB APP PRODUKSI BERAKHIRAN /exec
     // =========================================================================
-    const API_URL = 'https://script.google.com/macros/s/AKfycbxp9b9umI6POIK7E75xwoGUsb5XUDhokuZN9tm9FhDHe5wppf119ExlCcFg5OvBWiZutA/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwcCqamhmqphHiIWR75pmNylfv6njTF9nFwxpnLdcF9/dev';
 
-    const MODE_DEMO = !API_URL || API_URL.includes('PASTE_URL_WEB_APP');
+    const IS_PLACEHOLDER = !API_URL || API_URL.includes('PASTE_URL_WEB_APP');
+    const IS_DEV_URL = /\/dev(\?|$)/i.test(API_URL);
+    const MODE_DEMO = IS_PLACEHOLDER;
 
-    // Data pratinjau lokal (hanya dipakai jika API_URL belum diisi)
+    let lastFocusedEl = null;
+
+    // Data pratinjau lokal (aktif hanya selama API_URL belum diisi)
     const DEMO_PUBLIC = {
       pengaturan: {
         namaLembaga: 'Seksi Kematian RW 12',
@@ -1228,24 +1621,67 @@
     };
 
     // =========================================================================
-    // UTILITAS AMAN (FORMAT RUPIAH & ESCAPE HTML)
+    // UTILITAS
     // =========================================================================
     function escHtml(str) {
       return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
     function rp(angka) {
-      const n = Number(angka) || 0;
-      return 'Rp' + n.toLocaleString('id-ID');
+      return 'Rp' + (Number(angka) || 0).toLocaleString('id-ID');
+    }
+
+    function formatInputKartu(inputEl) {
+      const digits = inputEl.value.replace(/[^0-9]/g, '').slice(0, 11);
+      let formatted = digits;
+      if (digits.length > 7) {
+        formatted = digits.slice(0, 2) + '-' + digits.slice(2, 7) + '-' + digits.slice(7);
+      } else if (digits.length > 2) {
+        formatted = digits.slice(0, 2) + '-' + digits.slice(2);
+      }
+      inputEl.value = formatted;
+
+      if (inputEl.id === 'inputNoKartu') {
+        document.getElementById('btnClearKartu').classList.toggle('show', digits.length > 0);
+      }
+    }
+
+    function updateDecodeHint(val) {
+      const el = document.getElementById('liveDecode');
+      const d = String(val || '').replace(/[^0-9]/g, '');
+      if (d.length === 0) {
+        el.textContent = 'Ketik 11 digit angka — tanda strip akan dirapikan otomatis.';
+        el.classList.remove('valid');
+        return;
+      }
+      if (d.length < 11) {
+        el.textContent = `Terisi ${d.length} dari 11 digit...`;
+        el.classList.remove('valid');
+        return;
+      }
+      const mapSt = { '01': 'Ketua', '02': 'Sekretaris', '03': 'Bendahara', '04': 'Tim', '05': 'Anggota' };
+      const mapBln = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const st = mapSt[d.slice(0, 2)] || 'Anggota';
+      const rt = 'RT ' + d.slice(2, 4);
+      const bln = mapBln[parseInt(d.slice(7, 9), 10)] || d.slice(7, 9);
+      const thn = '20' + d.slice(9, 11);
+      el.textContent = `Format siap dicek: ${st} • ${rt} • Terdaftar ${bln} ${thn}`;
+      el.classList.add('valid');
+    }
+
+    function bersihkanInputKartu() {
+      const inp = document.getElementById('inputNoKartu');
+      inp.value = '';
+      document.getElementById('btnClearKartu').classList.remove('show');
+      document.getElementById('hasilKartu').innerHTML = '';
+      updateDecodeHint('');
+      inp.focus();
     }
 
     // =========================================================================
-    // NAVIGASI TAB & PENGATURAN HURUF
+    // NAVIGASI, UKURAN HURUF & TOGGLE JENAZAH
     // =========================================================================
     function pindahTab(namaTab) {
       document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
@@ -1273,6 +1709,30 @@
       btnEl.setAttribute('aria-selected', 'true');
     }
 
+    function setGenderJenazah(kode) {
+      const isP = kode === 'P';
+      document.getElementById('btnGenL').classList.toggle('active', !isP);
+      document.getElementById('btnGenP').classList.toggle('active', isP);
+
+      document.getElementById('posisiImamTxt').innerHTML = isP
+        ? 'Untuk jenazah perempuan, imam berdiri sejajar bagian <strong>tengah tubuh</strong> jenazah.'
+        : 'Untuk jenazah laki-laki, imam berdiri sejajar bagian <strong>kepala</strong> jenazah.';
+
+      document.getElementById('doaTakbir3Arab').textContent = isP
+        ? 'اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا وَعَافِهَا وَاعْفُ عَنْهَا'
+        : 'اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ';
+      document.getElementById('doaTakbir3Latin').textContent = isP
+        ? 'Allahummaghfir laha warhamha wa \'afiha wa\'fu \'anha.'
+        : 'Allahummaghfir lahu warhamhu wa \'afihi wa\'fu \'anhu.';
+
+      document.getElementById('doaTakbir4Arab').textContent = isP
+        ? 'اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهَا وَلَا تَفْتِنَّا بَعْدَهَا وَاغْفِرْ لَنَا وَلَهَا'
+        : 'اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهُ وَلَا تَفْتِنَّا بَعْدَهُ وَاغْفِرْ لَنَا وَلَهُ';
+      document.getElementById('doaTakbir4Latin').textContent = isP
+        ? 'Allahumma la tahrimna ajraha wa la taftinna ba\'daha waghfir lana wa laha.'
+        : 'Allahumma la tahrimna ajrahu wa la taftinna ba\'dahu waghfir lana wa lahu.';
+    }
+
     function aturHuruf(skala) {
       document.documentElement.style.setProperty('--font-scale', skala);
       try { localStorage.setItem('rw12_font_scale', String(skala)); } catch (_) {}
@@ -1282,22 +1742,37 @@
     }
 
     // =========================================================================
-    // MUAT DATA PUBLIK DARI GOOGLE SHEETS (Kode.gs)
+    // MUAT DATA PUBLIK (Kode.gs -> getPublicData)
     // =========================================================================
-    async function muatDataPublik() {
+    async function muatDataPublik(manualRetry = false) {
+      const errBox = document.getElementById('kinerjaError');
+      errBox.innerHTML = '';
+
       if (MODE_DEMO) {
-        document.getElementById('demoBanner').classList.add('show');
         renderDataPublik(DEMO_PUBLIC);
         return;
+      }
+
+      if (manualRetry) {
+        document.getElementById('kinerjaUpdated').textContent = 'Memperbarui data dari server...';
       }
 
       try {
         const res = await fetch(API_URL + '?action=getPublicData');
         const json = await res.json();
-        if (!json.ok) throw new Error(json.error || 'Gagal memuat data.');
+        if (!json.ok) throw new Error(json.error || 'Respons server tidak valid.');
         renderDataPublik(json.data);
       } catch (err) {
-        document.getElementById('kinerjaUpdated').textContent = 'Gagal terhubung ke server: ' + err.message;
+        document.getElementById('homeAmbulans').textContent = 'Siaga 24 Jam';
+        document.getElementById('homePerlengkapan').textContent = 'Tersedia';
+        document.getElementById('homeTotalAnggota').textContent = '-';
+        document.getElementById('kinerjaUpdated').textContent = 'Gagal memuat data langsung.';
+        errBox.innerHTML = `
+          <div class="alert alert-error">
+            <span>Gagal terhubung ke server data (${escHtml(err.message)}). Pastikan URL Web App berakhiran <code>/exec</code> dengan akses <strong>Anyone</strong>.</span>
+            <button type="button" class="btn btn-subtle" onclick="muatDataPublik(true)">Coba Lagi</button>
+          </div>
+        `;
       }
     }
 
@@ -1310,17 +1785,14 @@
       document.getElementById('ftrNamaLembaga').textContent = p.namaLembaga || 'Seksi Kematian RW 12';
       document.getElementById('ftrWilayah').textContent = p.wilayah || 'RW 12, Dago, Coblong, Bandung';
 
-      // Tombol WA Darurat
       const noWa = String(p.noWaDarurat || '').replace(/[^0-9]/g, '');
       const pesanWa = encodeURIComponent(
         'Assalamu\'alaikum Pengurus Seksi Kematian RW 12.\n' +
-        'Saya ingin melaporkan kabar duka / membutuhkan layanan ambulans & pemulasaran.\n' +
+        'Mohon bantuan layanan darurat / ambulans & pemulasaran.\n' +
         'Nama Almarhum/ah: ...\nAlamat / RT: ...\nKontak Keluarga: ...'
       );
-      const btnWa = document.getElementById('btnWaDarurat');
-      btnWa.href = noWa ? `https://wa.me/${noWa}?text=${pesanWa}` : '#';
+      document.getElementById('btnWaDarurat').href = noWa ? `https://wa.me/${noWa}?text=${pesanWa}` : '#';
 
-      // Ringkasan Beranda & Ketentuan
       document.getElementById('homeAmbulans').textContent = p.statusAmbulans || 'Siaga 24 Jam';
       document.getElementById('homePerlengkapan').textContent = p.statusPerlengkapan || 'Lengkap';
       document.getElementById('homeIuran').textContent = rp(p.nominalIuran || 5000);
@@ -1331,8 +1803,7 @@
       document.getElementById('ruleDenda').textContent = rp(p.nominalDenda || 500000);
       document.getElementById('ruleNonAnggota').textContent = rp(p.tarifNonAnggota || 2500000);
 
-      // Ringkasan Kinerja
-      document.getElementById('kinerjaUpdated').textContent = 'Diperbarui: ' + (data.diperbarui || '-');
+      document.getElementById('kinerjaUpdated').textContent = 'Terakhir diperbarui: ' + (data.diperbarui || '-');
       document.getElementById('statSaldoKas').textContent = rp(k.saldoKas || 0);
       document.getElementById('statLancar').textContent = (k.totalLancar ?? 0) + ' KK';
       document.getElementById('statTotalKet').textContent = 'Dari ' + (k.totalAnggotaTerdaftar ?? 0) + ' KK terdaftar';
@@ -1340,45 +1811,54 @@
       document.getElementById('statTpu').textContent = (k.tpuKosong ?? 0) + ' Petak';
       document.getElementById('statTpuDetail').textContent = (k.tpuTerisi ?? 0) + ' terisi • ' + (k.tpuKosong ?? 0) + ' siap pakai';
 
-      // Kolektibilitas per RT
       const rtContainer = document.getElementById('daftarKolektibilitas');
       const listRT = k.kolektibilitasPerRT || [];
-      if (listRT.length === 0) {
-        rtContainer.innerHTML = '<p style="color:var(--text-muted); font-size:0.9rem;">Belum ada data kolektibilitas RT.</p>';
-      } else {
-        rtContainer.innerHTML = listRT.map(item => `
-          <div class="rt-row">
-            <div class="rt-row-top">
-              <span>${escHtml(item.rt)} (${item.lancar}/${item.total} KK lancar)</span>
-              <span>${item.persenLancar}%</span>
+      rtContainer.innerHTML = listRT.length === 0
+        ? '<p style="color:var(--text-muted); font-size:0.9rem;">Belum ada data kolektibilitas RT.</p>'
+        : listRT.map(item => `
+            <div class="rt-row">
+              <div class="rt-row-top">
+                <span>${escHtml(item.rt)} (${item.lancar}/${item.total} KK lancar)</span>
+                <span>${item.persenLancar}%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${Math.min(100, Math.max(0, item.persenLancar))}%;"></div>
+              </div>
             </div>
-            <div class="progress-track">
-              <div class="progress-fill" style="width:${Math.min(100, Math.max(0, item.persenLancar))}%;"></div>
-            </div>
-          </div>
-        `).join('');
-      }
+          `).join('');
 
-      // Ucapan Keluarga
       const ucpContainer = document.getElementById('daftarUcapan');
       const listUcp = data.ucapanKeluarga || [];
-      if (listUcp.length === 0) {
-        ucpContainer.innerHTML = '<p style="color:var(--text-muted); font-size:0.9rem;">Belum ada ucapan keluarga yang ditayangkan.</p>';
-      } else {
-        ucpContainer.innerHTML = listUcp.map(u => `
-          <blockquote class="quote-card" style="margin:0;">
-            <p class="quote-text">"${escHtml(u.isiPesan)}"</p>
-            <div class="quote-meta">— ${escHtml(u.namaTampil)} (${escHtml(u.rt)}) • ${escHtml(u.tanggal)}</div>
-          </blockquote>
-        `).join('');
-      }
+      ucpContainer.innerHTML = listUcp.length === 0
+        ? '<p style="color:var(--text-muted); font-size:0.9rem;">Belum ada ucapan keluarga yang ditayangkan.</p>'
+        : listUcp.map(u => `
+            <blockquote class="quote-card">
+              <p class="quote-text">"${escHtml(u.isiPesan)}"</p>
+              <div class="quote-meta">— ${escHtml(u.namaTampil)} (${escHtml(u.rt)}) &bull; ${escHtml(u.tanggal)}</div>
+            </blockquote>
+          `).join('');
     }
 
     // =========================================================================
-    // CEK STATUS KARTU 1 KOLOM (Format 01-01001-0226 / 01010010226)
+    // CEK KARTU 1 KOLOM (TERMASUK DARI BERANDA & PARAMETER QR ?kartu=...)
     // =========================================================================
+    function cekCepatDariBeranda(ev) {
+      ev.preventDefault();
+      const val = document.getElementById('quickNoKartu').value.trim();
+      if (!val) {
+        pindahTab('cekkartu');
+        setTimeout(() => document.getElementById('inputNoKartu').focus(), 120);
+        return;
+      }
+      pindahTab('cekkartu');
+      isiContohKartu(val);
+    }
+
     function isiContohKartu(nomor) {
-      document.getElementById('inputNoKartu').value = nomor;
+      const inp = document.getElementById('inputNoKartu');
+      inp.value = nomor;
+      formatInputKartu(inp);
+      updateDecodeHint(inp.value);
       document.getElementById('formCekKartu').requestSubmit();
     }
 
@@ -1387,11 +1867,10 @@
       const input = document.getElementById('inputNoKartu').value.trim();
       const box = document.getElementById('hasilKartu');
       const btn = document.getElementById('btnCariKartu');
-
       if (!input) return;
 
       btn.disabled = true;
-      btn.textContent = 'Mencari...';
+      btn.textContent = 'Memeriksa...';
       box.innerHTML = '<div class="alert alert-info">Memeriksa data keanggotaan RW 12...</div>';
 
       try {
@@ -1402,7 +1881,7 @@
             throw new Error('Format nomor kartu harus 11 digit (contoh: 05-05001-0226).');
           }
           hasil = DEMO_KARTU[bersih];
-          if (!hasil) throw new Error('Nomor kartu tidak ditemukan pada data pratinjau. Coba salah satu tombol contoh di atas.');
+          if (!hasil) throw new Error('Nomor kartu tidak ada di data pratinjau. Coba klik salah satu tombol contoh simulasi.');
         } else {
           const url = API_URL + '?action=cekKartu&noKartu=' + encodeURIComponent(input);
           const res = await fetch(url);
@@ -1415,7 +1894,7 @@
         box.innerHTML = `<div class="alert alert-error">${escHtml(err.message)}</div>`;
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Cek Status';
+        btn.textContent = 'Periksa Status';
       }
     }
 
@@ -1438,21 +1917,21 @@
 
       box.innerHTML = `
         <article class="card card-accent">
-          <div class="member-card-header">
+          <div class="member-banner">
             <div>
-              <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.45rem;">
+              <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.5rem;">
                 <span class="badge badge-gold">${escHtml(d.jabatan)}</span>
                 <span class="badge badge-abu">${escHtml(d.rt)}</span>
                 <span class="badge ${badgeClass}">${escHtml(d.labelStatus)}</span>
               </div>
-              <h3 style="margin:0; font-size:1.2rem;">${escHtml(d.inisial)}</h3>
-              <div style="font-size:0.86rem; color:var(--text-muted);">
-                No. Kartu: <strong>${escHtml(d.noKartu)}</strong> • Terdaftar: ${escHtml(d.terdaftarLabel)}
+              <h3 style="margin:0; font-size:1.25rem;">${escHtml(d.inisial)}</h3>
+              <div style="font-size:0.86rem; color:var(--text-muted); margin-top:0.15rem;">
+                No. Kartu: <strong>${escHtml(d.noKartu)}</strong> &bull; Terdaftar: ${escHtml(d.terdaftarLabel)}
               </div>
             </div>
           </div>
 
-          <div class="alert ${d.level === 'merah' ? 'alert-error' : 'alert-info'}" style="margin-bottom:0.9rem;">
+          <div class="alert ${d.level === 'merah' ? 'alert-error' : (d.level === 'hijau' ? 'alert-ok' : 'alert-info')}" style="margin-bottom:1rem;">
             ${escHtml(d.pesanStatus)}
           </div>
 
@@ -1475,7 +1954,7 @@
             </div>
           </div>
 
-          <h4 style="margin:1.1rem 0 0.5rem; font-size:0.95rem;">Riwayat Pembayaran Terbaru</h4>
+          <h4 style="margin:1.15rem 0 0.55rem; font-size:0.95rem;">Riwayat Pembayaran Terbaru</h4>
           <div class="table-wrap">
             <table>
               <thead>
@@ -1494,9 +1973,39 @@
     }
 
     // =========================================================================
-    // MODAL LOGIN PENGURUS & KOLEKTOR (Siap untuk Tahap 4 & 5)
+    // LOGIN PENGURUS / KOLEKTOR & DETEKSI SESI AKTIF
     // =========================================================================
+    function getSesiAktif() {
+      try {
+        const token = localStorage.getItem('rw12_token');
+        const user = JSON.parse(localStorage.getItem('rw12_user') || 'null');
+        return (token && user && user.role) ? { token, user } : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function perbaruiTombolAuth() {
+      const sesi = getSesiAktif();
+      const btn = document.getElementById('btnHeaderAuth');
+      if (sesi) {
+        btn.textContent = sesi.user.role === 'admin' ? 'Panel Admin' : 'Ruang Kolektor';
+      } else {
+        btn.textContent = 'Login';
+      }
+    }
+
+    function klikTombolAuth() {
+      const sesi = getSesiAktif();
+      if (sesi) {
+        window.location.href = sesi.user.role === 'admin' ? 'admin.html' : 'kolektor.html';
+        return;
+      }
+      bukaModalLogin();
+    }
+
     function bukaModalLogin() {
+      lastFocusedEl = document.activeElement;
       document.getElementById('modalLogin').classList.add('open');
       document.getElementById('loginMsg').innerHTML = '';
       setTimeout(() => document.getElementById('loginUser').focus(), 60);
@@ -1504,6 +2013,7 @@
 
     function tutupModalLogin() {
       document.getElementById('modalLogin').classList.remove('open');
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
     }
 
     document.getElementById('modalLogin').addEventListener('click', (e) => {
@@ -1511,7 +2021,9 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') tutupModalLogin();
+      if (e.key === 'Escape' && document.getElementById('modalLogin').classList.contains('open')) {
+        tutupModalLogin();
+      }
     });
 
     async function prosesLogin(ev) {
@@ -1522,7 +2034,7 @@
       const btn = document.getElementById('btnSubmitLogin');
 
       if (MODE_DEMO) {
-        msg.innerHTML = '<div class="alert alert-info">Tempel URL Web App Apps Script (<code>API_URL</code>) terlebih dahulu untuk mengaktifkan login ke database.</div>';
+        msg.innerHTML = '<div class="alert alert-info">Tempel URL Web App <code>/exec</code> di konstanta <code>API_URL</code> terlebih dahulu agar login tersambung ke database.</div>';
         return;
       }
 
@@ -1531,7 +2043,6 @@
       msg.innerHTML = '';
 
       try {
-        // Memakai text/plain agar bebas CORS preflight pada Google Apps Script
         const res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1544,8 +2055,8 @@
         localStorage.setItem('rw12_user', JSON.stringify(json.data.user));
 
         const tujuan = json.data.user.role === 'admin' ? 'admin.html' : 'kolektor.html';
-        msg.innerHTML = `<div class="alert alert-info">Berhasil masuk sebagai <strong>${escHtml(json.data.user.namaLengkap)}</strong>. Mengarahkan ke ${tujuan}...</div>`;
-        setTimeout(() => { window.location.href = tujuan; }, 700);
+        msg.innerHTML = `<div class="alert alert-ok">Berhasil masuk sebagai <strong>${escHtml(json.data.user.namaLengkap)}</strong>. Mengarahkan ke ${tujuan}...</div>`;
+        setTimeout(() => { window.location.href = tujuan; }, 600);
       } catch (err) {
         msg.innerHTML = `<div class="alert alert-error">${escHtml(err.message)}</div>`;
       } finally {
@@ -1555,14 +2066,32 @@
     }
 
     // =========================================================================
-    // INISIALISASI HALAMAN
+    // INISIALISASI
     // =========================================================================
     (function init() {
+      const banner = document.getElementById('sysBanner');
+      if (IS_PLACEHOLDER) {
+        banner.innerHTML = 'Mode Pratinjau Aktif — Ganti <code>API_URL</code> dengan URL Web App berakhiran <code>/exec</code> agar tersambung ke Google Sheets.';
+        banner.classList.add('show');
+      } else if (IS_DEV_URL) {
+        banner.innerHTML = 'Peringatan: <code>API_URL</code> masih berakhiran <code>/dev</code> (Test Deployment). Ganti dengan URL produksi <code>/exec</code> agar bisa diakses warga.';
+        banner.classList.add('show');
+      }
+
       try {
         const savedScale = Number(localStorage.getItem('rw12_font_scale'));
-        if ([0.92, 1, 1.14].includes(savedScale)) aturHuruf(savedScale);
+        if ([0.92, 1, 1.15].includes(savedScale)) aturHuruf(savedScale);
       } catch (_) {}
+
+      perbaruiTombolAuth();
       muatDataPublik();
+
+      // Dukungan QR Code di kartu fisik: ?kartu=05-05001-0226
+      const qsKartu = new URLSearchParams(window.location.search).get('kartu');
+      if (qsKartu) {
+        pindahTab('cekkartu');
+        isiContohKartu(qsKartu);
+      }
     })();
   </script>
 </body>
