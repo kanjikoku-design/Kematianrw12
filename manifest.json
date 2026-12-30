@@ -1,0 +1,21 @@
+{
+  "name": "Portal Seksi Kematian RW 12",
+  "short_name": "Kematian RW 12",
+  "description": "Layanan darurat, cek status kartu, panduan jenazah, dan operasional Seksi Kematian RW 12 Coblong Bandung.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
