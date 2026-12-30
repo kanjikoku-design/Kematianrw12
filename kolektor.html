@@ -5,37 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#111111" />
   <title>Ruang Kolektor RT — Seksi Kematian RW 12</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="logo.png" />
 
   <style>
     :root {
       --bg-page: #FAF8F4;
       --bg-surface: #FFFFFF;
+      --bg-subtle: #F3EFE7;
       --bg-dark: #111111;
-      --bg-dark-soft: #1C1A17;
-      --gold: #C89B3C;
-      --gold-light: #E5C158;
+      --bg-dark-elev: #1C1A17;
+      --gold: #C68E45;
+      --gold-bright: #E5C158;
       --gold-soft: #F7EFE0;
-      --text-main: #1E1D1B;
-      --text-muted: #5C574F;
-      --border: #E6DFD1;
-      --green-bg: #E8F5EC;
-      --green-text: #166534;
-      --amber-bg: #FEF3C7;
-      --amber-text: #92400E;
-      --red-bg: #FEE2E2;
+      --text-main: #1C1A17;
+      --text-muted: #5C564E;
+      --border: #E5DDD0;
+      --green-bg: #E7F6EC;
+      --green-text: #155E34;
+      --green-border: #A7DFB9;
+      --amber-bg: #FEF4DB;
+      --amber-text: #8A4B08;
+      --amber-border: #F5D07E;
+      --red-bg: #FEE7E7;
       --red-text: #991B1B;
-      --wa-green: #16A34A;
-      --wa-green-hover: #15803D;
+      --red-border: #F8B4B4;
+      --wa: #16A34A;
+      --wa-hover: #15803D;
       --radius-sm: 10px;
       --radius-md: 16px;
       --radius-lg: 22px;
-      --shadow-sm: 0 2px 10px rgba(17, 17, 17, 0.05);
-      --shadow-md: 0 10px 28px rgba(17, 17, 17, 0.08);
+      --shadow-sm: 0 3px 12px rgba(17, 17, 17, 0.05);
+      --shadow-md: 0 12px 30px rgba(17, 17, 17, 0.1);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -48,9 +55,10 @@
       line-height: 1.55;
       padding-bottom: 5.5rem;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    :focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
 
     .container {
       width: 100%;
@@ -59,35 +67,36 @@
       padding: 0 1rem;
     }
 
-    .demo-banner {
+    .sys-banner {
       display: none;
       background: var(--amber-bg);
       color: var(--amber-text);
-      border-bottom: 1px solid #F59E0B;
+      border-bottom: 1px solid var(--amber-border);
       padding: 0.55rem 1rem;
       font-size: 0.82rem;
       text-align: center;
       font-weight: 600;
     }
-    .demo-banner.show { display: block; }
+    .sys-banner.show { display: block; }
 
     /* ===== HEADER ===== */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--bg-dark);
+      background: rgba(17, 17, 17, 0.96);
+      backdrop-filter: blur(10px);
       color: #FFFFFF;
-      border-bottom: 2px solid var(--gold);
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+      border-bottom: 1.5px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
     }
 
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem;
-      min-height: 4.1rem;
+      gap: 0.6rem;
+      min-height: 4.15rem;
       padding: 0.45rem 0;
     }
 
@@ -106,7 +115,7 @@
       border-radius: 50%;
       flex-shrink: 0;
       border: 1.5px solid var(--gold);
-      background: #0B0B0B;
+      background: #080808;
       overflow: hidden;
       display: grid;
       place-items: center;
@@ -118,7 +127,7 @@
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 0.98rem;
       font-weight: 700;
-      color: var(--gold-light);
+      color: var(--gold-bright);
       line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
@@ -126,52 +135,52 @@
     }
     .brand-sub {
       font-size: 0.74rem;
-      color: #D4CEC3;
+      color: #D2CBBF;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .desktop-nav { display: none; align-items: center; gap: 0.25rem; }
-
     .nav-btn {
       background: transparent;
       border: none;
-      color: #E5E0D8;
+      color: #E7E1D6;
       font-family: inherit;
       font-size: 0.86rem;
       font-weight: 600;
-      padding: 0.48rem 0.85rem;
+      padding: 0.48rem 0.88rem;
       border-radius: 999px;
       cursor: pointer;
     }
-    .nav-btn:hover { background: rgba(229, 193, 88, 0.14); color: var(--gold-light); }
-    .nav-btn.active { background: var(--gold); color: #111111; }
+    .nav-btn:hover { background: rgba(229, 193, 88, 0.14); color: var(--gold-bright); }
+    .nav-btn.active { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: #111111; }
 
-    .header-actions { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
-
+    .header-actions { display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0; }
     .btn-pill {
       background: transparent;
       border: 1.5px solid var(--gold);
-      color: var(--gold-light);
+      color: var(--gold-bright);
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      padding: 0.38rem 0.75rem;
+      padding: 0.36rem 0.75rem;
       border-radius: 999px;
       cursor: pointer;
       text-decoration: none;
+      white-space: nowrap;
     }
     .btn-pill:hover { background: var(--gold); color: #111111; }
 
-    /* ===== BOTTOM NAV ===== */
+    /* ===== BOTTOM NAV MOBILE ===== */
     .bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 45;
-      background: var(--bg-dark);
+      background: rgba(17, 17, 17, 0.98);
+      backdrop-filter: blur(10px);
       border-top: 1.5px solid var(--gold);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -180,25 +189,26 @@
     .bottom-nav button {
       background: transparent;
       border: none;
-      color: #C9C2B6;
+      color: #BEB6A8;
       font-family: inherit;
       font-size: 0.7rem;
       font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 0.2rem;
-      padding: 0.35rem 0.15rem;
+      min-height: 48px;
       border-radius: 10px;
       cursor: pointer;
     }
     .bottom-nav button svg { width: 20px; height: 20px; }
-    .bottom-nav button.active { color: var(--gold-light); background: rgba(229, 193, 88, 0.12); }
+    .bottom-nav button.active { color: var(--gold-bright); background: rgba(229, 193, 88, 0.13); }
 
     /* ===== LOGIN GATE ===== */
     .auth-screen {
       max-width: 430px;
-      margin: 2.5rem auto;
+      margin: 2.2rem auto;
       padding: 0 1rem;
     }
     .auth-card {
@@ -212,33 +222,38 @@
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 1.4rem;
       margin: 0 0 0.35rem;
-      color: var(--bg-dark);
     }
 
-    /* ===== LAYOUT & CARDS ===== */
-    .tab-panel { display: none; padding: 1.15rem 0 2rem; }
-    .tab-panel.active { display: block; }
+    /* ===== WORKSPACE LAYOUT ===== */
+    .tab-panel { display: none; padding: 0.4rem 0 2rem; }
+    .tab-panel.active { display: block; animation: fadeUp 0.2s ease; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .top-bar-rt {
-      background: linear-gradient(145deg, #111111 0%, #241F18 100%);
+      background: linear-gradient(150deg, #0E0E0D 0%, #221D16 100%);
       color: #FFFFFF;
       border: 1.5px solid var(--gold);
       border-radius: var(--radius-lg);
       padding: 1.15rem 1.2rem;
-      margin-bottom: 1rem;
+      margin: 1rem 0;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 0.8rem;
+      box-shadow: var(--shadow-sm);
     }
     .top-bar-rt h1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.2rem, 3.2vw, 1.55rem);
+      font-size: clamp(1.18rem, 3.2vw, 1.52rem);
       margin: 0 0 0.15rem;
-      color: var(--gold-light);
+      color: var(--gold-bright);
     }
-    .top-bar-rt p { margin: 0; font-size: 0.86rem; color: #DCD6CA; }
+    .top-bar-rt p { margin: 0; font-size: 0.84rem; color: #DCD6CA; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
     .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-bottom: 1rem; }
@@ -266,25 +281,25 @@
       box-shadow: var(--shadow-sm);
     }
     .stat-card.highlight {
-      background: #171512;
+      background: linear-gradient(155deg, #131210 0%, #231E17 100%);
       color: #FFFFFF;
       border-color: var(--gold);
     }
-    .stat-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+    .stat-label { font-size: 0.74rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; }
     .stat-card.highlight .stat-label { color: #D8D0C3; }
     .stat-val {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 700;
-      margin-top: 0.15rem;
+      margin-top: 0.18rem;
       color: var(--bg-dark);
     }
-    .stat-card.highlight .stat-val { color: var(--gold-light); }
-    .stat-note { font-size: 0.74rem; color: var(--text-muted); margin-top: 0.15rem; }
+    .stat-card.highlight .stat-val { color: var(--gold-bright); }
+    .stat-note { font-size: 0.73rem; color: var(--text-muted); margin-top: 0.12rem; }
     .stat-card.highlight .stat-note { color: #C2B9A9; }
 
-    /* ===== FORMS & BUTTONS ===== */
-    .form-group { margin-bottom: 0.9rem; }
+    /* ===== FORMS & CONTROLS ===== */
+    .form-group { margin-bottom: 0.95rem; }
     .form-group label {
       display: block;
       font-size: 0.84rem;
@@ -292,11 +307,12 @@
       margin-bottom: 0.32rem;
       color: var(--bg-dark);
     }
-    .form-help { font-size: 0.76rem; color: var(--text-muted); margin-top: 0.25rem; }
+    .form-help { font-size: 0.77rem; color: var(--text-muted); margin-top: 0.25rem; }
 
-    .input, .select, .textarea {
+    .input, .select {
       width: 100%;
-      padding: 0.74rem 0.9rem;
+      min-height: 46px;
+      padding: 0.7rem 0.9rem;
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--border);
       background: #FFFFFF;
@@ -304,13 +320,87 @@
       font-family: inherit;
       font-size: 0.95rem;
     }
-    .textarea { resize: vertical; min-height: 70px; }
+
+    .pin-wrap { position: relative; }
+    .pin-wrap .input { padding-right: 4.4rem; }
+    .btn-toggle-pin {
+      position: absolute;
+      right: 0.45rem;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.32rem 0.56rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* Quick Pick Warga */
+    .quick-pick-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-top: 0.45rem;
+    }
+    .pick-chip {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.34rem 0.68rem;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .pick-chip:hover { border-color: var(--gold); background: var(--gold-soft); }
+
+    .selected-member-banner {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.85rem;
+      margin-top: 0.5rem;
+      font-size: 0.84rem;
+    }
+
+    /* Stepper Bulan (- [ 3 ] +) */
+    .stepper-row {
+      display: grid;
+      grid-template-columns: 48px 1fr 48px;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .stepper-btn {
+      min-height: 46px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--bg-dark);
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .stepper-btn:hover { background: var(--gold-soft); border-color: var(--gold); }
+    .stepper-row .input {
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
 
     .quick-months {
       display: flex;
       flex-wrap: wrap;
       gap: 0.4rem;
-      margin-top: 0.45rem;
+      margin-top: 0.5rem;
     }
     .chip-btn {
       background: var(--gold-soft);
@@ -319,84 +409,137 @@
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 0.32rem 0.68rem;
+      min-height: 34px;
+      padding: 0.28rem 0.72rem;
       border-radius: 999px;
       cursor: pointer;
     }
     .chip-btn.active, .chip-btn:hover { background: var(--gold); color: #111111; border-color: var(--gold); }
 
+    /* Box Rincian Bulan (Februari, Maret, April 2026) */
+    .month-preview-box {
+      background: #FFFDF8;
+      border: 1.5px solid #E4C983;
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 0.9rem;
+      margin: 0.75rem 0 0.9rem;
+    }
+    .month-preview-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #755214;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.25rem;
+    }
+    .month-preview-summary {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--bg-dark);
+      margin-bottom: 0.5rem;
+    }
+    .month-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .month-pill {
+      background: var(--bg-dark);
+      color: var(--gold-bright);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.58rem;
+      border-radius: 999px;
+    }
+
     .calc-box {
       background: var(--bg-page);
       border: 1.5px dashed var(--gold);
       border-radius: var(--radius-sm);
-      padding: 0.9rem;
+      padding: 0.95rem;
       margin: 0.9rem 0;
     }
     .calc-row {
       display: flex;
       justify-content: space-between;
-      font-size: 0.88rem;
-      margin-bottom: 0.3rem;
+      gap: 0.5rem;
+      font-size: 0.87rem;
+      margin-bottom: 0.35rem;
     }
     .calc-total {
       display: flex;
       justify-content: space-between;
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       font-weight: 700;
-      padding-top: 0.45rem;
+      padding-top: 0.5rem;
       margin-top: 0.45rem;
       border-top: 1px solid var(--border);
       color: var(--bg-dark);
     }
 
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.75rem;
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      color: var(--red-text);
+      margin-bottom: 0.9rem;
+    }
+    .checkbox-row input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; }
+
+    /* ===== BUTTONS ===== */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.45rem;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.91rem;
       font-weight: 700;
-      padding: 0.72rem 1.05rem;
+      min-height: 46px;
+      padding: 0.7rem 1.05rem;
       border-radius: var(--radius-sm);
-      border: none;
+      border: 1.5px solid transparent;
       cursor: pointer;
       text-decoration: none;
     }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-sm { padding: 0.46rem 0.75rem; font-size: 0.8rem; }
-    .btn-gold { background: var(--gold); color: #111111; }
-    .btn-gold:hover { background: var(--gold-light); }
-    .btn-dark { background: var(--bg-dark); color: var(--gold-light); border: 1px solid var(--gold); }
-    .btn-wa { background: var(--wa-green); color: #FFFFFF; }
-    .btn-wa:hover { background: var(--wa-green-hover); }
-    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text-main); }
-    .btn-danger { background: var(--red-bg); color: var(--red-text); border: 1px solid #FCA5A5; }
+    .btn-sm { min-height: 36px; padding: 0.42rem 0.75rem; font-size: 0.8rem; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: #111111; }
+    .btn-gold:hover { filter: brightness(1.05); }
+    .btn-dark { background: var(--bg-dark); color: var(--gold-bright); border-color: var(--gold); }
+    .btn-wa { background: var(--wa); color: #FFFFFF; }
+    .btn-wa:hover { background: var(--wa-hover); }
+    .btn-danger { background: var(--red-bg); color: var(--red-text); border-color: var(--red-border); }
 
     /* ===== BADGES & ALERTS ===== */
     .badge {
       display: inline-flex;
       align-items: center;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
-      padding: 0.2rem 0.6rem;
+      padding: 0.22rem 0.6rem;
       border-radius: 999px;
     }
-    .badge-hijau { background: var(--green-bg); color: var(--green-text); }
-    .badge-kuning { background: var(--amber-bg); color: var(--amber-text); }
-    .badge-merah { background: var(--red-bg); color: var(--red-text); }
-    .badge-abu { background: #E5E7EB; color: #374151; }
-    .badge-gold { background: var(--gold-soft); color: #7A5812; border: 1px solid #E7D19A; }
+    .badge-hijau { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
+    .badge-kuning { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+    .badge-merah { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
+    .badge-abu { background: #ECEAE4; color: #3F3C36; border: 1px solid #D5CFC4; }
+    .badge-gold { background: var(--gold-soft); color: #755214; border: 1px solid #E5CA8E; }
 
     .alert {
       padding: 0.85rem 0.95rem;
       border-radius: var(--radius-sm);
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       margin-bottom: 0.85rem;
     }
-    .alert-ok { background: var(--green-bg); color: var(--green-text); border: 1px solid #86EFAC; }
-    .alert-err { background: var(--red-bg); color: var(--red-text); border: 1px solid #FCA5A5; }
-    .alert-info { background: var(--gold-soft); color: #6E4F0E; border: 1px solid #E4C983; }
+    .alert-ok { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
+    .alert-err { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
+    .alert-info { background: var(--gold-soft); color: #6B4C12; border: 1px solid #E5CA8E; }
 
     /* ===== MEMBER CARDS & FILTERS ===== */
     .filter-bar {
@@ -412,15 +555,16 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 1rem;
+      padding: 0.95rem;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
+      gap: 0.65rem;
     }
     .member-item.lvl-kuning { border-left: 5px solid #D97706; }
     .member-item.lvl-merah { border-left: 5px solid #DC2626; }
     .member-item.lvl-hijau { border-left: 5px solid #16A34A; }
+    .member-item.lvl-abu { border-left: 5px solid #6B7280; opacity: 0.88; }
 
     .member-top {
       display: flex;
@@ -429,14 +573,9 @@
       gap: 0.5rem;
       flex-wrap: wrap;
     }
-    .member-name { font-weight: 700; font-size: 1rem; color: var(--bg-dark); }
-    .member-sub { font-size: 0.82rem; color: var(--text-muted); }
-
-    .member-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
+    .member-name { font-weight: 700; font-size: 0.98rem; color: var(--bg-dark); }
+    .member-sub { font-size: 0.81rem; color: var(--text-muted); }
+    .member-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
     /* ===== TABLE ===== */
     .table-wrap {
@@ -445,27 +584,14 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 560px; }
-    th, td { padding: 0.68rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
-    th { background: var(--bg-dark); color: var(--gold-light); font-size: 0.78rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 580px; }
+    th, td { padding: 0.68rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--bg-dark); color: var(--gold-bright); font-size: 0.78rem; }
     tr:last-child td { border-bottom: none; }
 
-    .checkbox-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.55rem;
-      padding: 0.7rem;
-      background: var(--red-bg);
-      border: 1px solid #FCA5A5;
-      border-radius: var(--radius-sm);
-      font-size: 0.85rem;
-      color: var(--red-text);
-      margin-bottom: 0.85rem;
-    }
-    .checkbox-row input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
-
+    /* ===== SLIP INSENTIF ===== */
     .slip-box {
-      background: #141311;
+      background: linear-gradient(155deg, #121110 0%, #211C15 100%);
       color: #F4EFE6;
       border: 1.5px solid var(--gold);
       border-radius: var(--radius-md);
@@ -474,7 +600,8 @@
     .slip-row {
       display: flex;
       justify-content: space-between;
-      padding: 0.42rem 0;
+      gap: 0.5rem;
+      padding: 0.45rem 0;
       border-bottom: 1px solid rgba(229, 193, 88, 0.2);
       font-size: 0.88rem;
     }
@@ -494,9 +621,7 @@
   </style>
 </head>
 <body>
-  <div id="demoBanner" class="demo-banner" role="status">
-    Mode Pratinjau Kolektor — Tempel URL Web App <code>/exec</code> di konstanta <code>API_URL</code> agar tersambung ke Google Sheets.
-  </div>
+  <div id="sysBanner" class="sys-banner" role="status"></div>
 
   <!-- HEADER -->
   <header class="site-header">
@@ -505,11 +630,11 @@
         <div class="brand-logo" aria-hidden="true">
           <img src="logo.png" alt="Logo Seksi Kematian RW 12" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
           <svg viewBox="0 0 120 120" style="display:none;" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="60" cy="60" r="57" fill="#0B0B0B" stroke="#C89B3C" stroke-width="3.5"/>
-            <path d="M60 24 C69 36 70 46 60 55 C50 46 51 36 60 24 Z" fill="none" stroke="#C89B3C" stroke-width="5.5" stroke-linejoin="round"/>
-            <path d="M60 55 L60 92" stroke="#C89B3C" stroke-width="5.5" stroke-linecap="round"/>
-            <path d="M51 60 C35 52 28 66 36 78 L51 91 Z" fill="none" stroke="#C89B3C" stroke-width="5" stroke-linejoin="round"/>
-            <path d="M69 60 C85 52 92 66 84 78 L69 91 Z" fill="none" stroke="#C89B3C" stroke-width="5" stroke-linejoin="round"/>
+            <circle cx="60" cy="60" r="57" fill="#090909" stroke="#C68E45" stroke-width="3.5"/>
+            <path d="M60 24 C69 36 70 46 60 55 C50 46 51 36 60 24 Z" fill="none" stroke="#C68E45" stroke-width="6"/>
+            <path d="M60 55 L60 92" stroke="#C68E45" stroke-width="6" stroke-linecap="round"/>
+            <path d="M51 60 C35 52 28 66 36 78 L51 91 Z" fill="none" stroke="#C68E45" stroke-width="5.5"/>
+            <path d="M69 60 C85 52 92 66 84 78 L69 91 Z" fill="none" stroke="#C68E45" stroke-width="5.5"/>
           </svg>
         </div>
         <div class="brand-text">
@@ -519,34 +644,37 @@
       </a>
 
       <nav id="desktopNav" class="desktop-nav hidden" aria-label="Menu kolektor">
-        <button class="nav-btn active" data-tab="input" onclick="pindahTab('input')">Input Setoran</button>
-        <button class="nav-btn" data-tab="warga" onclick="pindahTab('warga')">Warga &amp; Pengingat</button>
-        <button class="nav-btn" data-tab="riwayat" onclick="pindahTab('riwayat')">Riwayat</button>
-        <button class="nav-btn" data-tab="akun" onclick="pindahTab('akun')">Insentif &amp; Akun</button>
+        <button type="button" class="nav-btn active" data-tab="input" onclick="pindahTab('input')">Catat Setoran</button>
+        <button type="button" class="nav-btn" data-tab="warga" onclick="pindahTab('warga')">Warga &amp; Pengingat</button>
+        <button type="button" class="nav-btn" data-tab="riwayat" onclick="pindahTab('riwayat')">Riwayat</button>
+        <button type="button" class="nav-btn" data-tab="akun" onclick="pindahTab('akun')">Insentif &amp; Akun</button>
       </nav>
 
       <div class="header-actions">
-        <a id="btnKeAdmin" href="admin.html" class="btn-pill hidden">Panel Admin</a>
+        <a id="btnKeAdmin" href="admin.html" class="btn-pill hidden">Admin</a>
         <a href="index.html" class="btn-pill">Beranda</a>
       </div>
     </div>
   </header>
 
-  <!-- ==================== LAYAR LOGIN (JIKA BELUM MASUK) ==================== -->
+  <!-- ==================== LAYAR LOGIN KOLEKTOR ==================== -->
   <section id="authScreen" class="auth-screen hidden" aria-labelledby="authTitle">
     <div class="auth-card">
       <h1 id="authTitle">Masuk Ruang Kolektor</h1>
-      <p style="margin:0 0 1rem; font-size:0.88rem; color:var(--text-muted);">
+      <p style="margin:0 0 1rem; font-size:0.87rem; color:var(--text-muted);">
         Silakan masuk menggunakan username dan PIN kolektor RT Anda.
       </p>
       <form id="formLoginGate" onsubmit="loginLangsung(event)">
         <div class="form-group">
           <label for="gateUser">Username Kolektor</label>
-          <input id="gateUser" class="input" type="text" autocomplete="username" placeholder="Contoh: kol_rt05" required />
+          <input id="gateUser" class="input" type="text" autocomplete="username" placeholder="Contoh: kol_04 atau kol_rt05" required />
         </div>
         <div class="form-group">
-          <label for="gatePin">PIN</label>
-          <input id="gatePin" class="input" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Masukkan PIN" required />
+          <label for="gatePin">PIN Akses</label>
+          <div class="pin-wrap">
+            <input id="gatePin" class="input" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Masukkan PIN" required />
+            <button type="button" class="btn-toggle-pin" onclick="togglePinField('gatePin', this)">Lihat</button>
+          </div>
         </div>
         <div id="gateMsg"></div>
         <button type="submit" id="btnGateSubmit" class="btn btn-dark" style="width:100%;">Masuk</button>
@@ -556,14 +684,13 @@
 
   <!-- ==================== AREA KERJA KOLEKTOR ==================== -->
   <main id="appShell" class="container hidden">
-    <!-- Banner Identitas RT + Pemilih RT (Khusus Admin) -->
-    <div class="top-bar-rt" style="margin-top:1rem;">
+    <div class="top-bar-rt">
       <div>
-        <h1 id="judulRT">Kolektor RT —</h1>
+        <h1 id="judulRT">Wilayah Tugas: —</h1>
         <p id="subJudulRT">Memuat data wilayah tugas...</p>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
-        <select id="selectRtAdmin" class="select hidden" style="width:auto; padding:0.45rem 0.75rem; font-size:0.85rem;" onchange="muatDataKolektor()" aria-label="Pilih RT">
+        <select id="selectRtAdmin" class="select hidden" style="width:auto; min-height:38px; padding:0.35rem 0.7rem; font-size:0.84rem;" onchange="muatDataKolektor()" aria-label="Pilih RT">
           <option value="SEMUA">Semua RT</option>
           <option value="RT 01">RT 01</option>
           <option value="RT 02">RT 02</option>
@@ -578,7 +705,7 @@
           <option value="RT 11">RT 11</option>
           <option value="RT 12">RT 12</option>
         </select>
-        <button type="button" class="btn btn-gold btn-sm" onclick="muatDataKolektor()">Segarkan Data</button>
+        <button type="button" id="btnRefreshData" class="btn btn-gold btn-sm" onclick="muatDataKolektor()">Segarkan Data</button>
       </div>
     </div>
 
@@ -587,7 +714,7 @@
     <!-- Ringkasan 4 Kartu -->
     <div class="grid-4" aria-label="Ringkasan penagihan">
       <div class="stat-card">
-        <div class="stat-label">Total Warga RT</div>
+        <div class="stat-label">Warga RT</div>
         <div class="stat-val" id="sumTotalWarga">-</div>
         <div class="stat-note">KK terdaftar</div>
       </div>
@@ -608,55 +735,90 @@
       </div>
     </div>
 
-    <!-- ==================== TAB 1: INPUT SETORAN ==================== -->
+    <!-- ==================== TAB 1: CATAT SETORAN ==================== -->
     <section id="tab-input" class="tab-panel active">
       <div class="grid-2">
         <article class="card card-accent">
           <h2>Catat Setoran Iuran Warga</h2>
-          <p style="margin:0 0 1rem; font-size:0.85rem; color:var(--text-muted);">
-            Catat tanggal terima uang asli di lapangan agar warga yang membayar di akhir bulan tetap aman dari perhitungan denda.
+          <p style="margin:0 0 1rem; font-size:0.84rem; color:var(--text-muted);">
+            Pilih warga, tentukan jumlah bulan, lalu periksa rincian bulan yang dibayar sebelum menyimpan.
           </p>
 
           <form id="formSetoran" onsubmit="kirimSetoran(event)">
+            <!-- Pencarian Cepat Warga -->
             <div class="form-group">
-              <label for="pilihWarga">Pilih Warga / No. Kartu</label>
-              <select id="pilihWarga" class="select" required onchange="perbaruiInfoWargaTerpilih()">
-                <option value="">-- Pilih anggota --</option>
+              <label for="filterPilihWarga">1. Cari &amp; Pilih Warga</label>
+              <input
+                id="filterPilihWarga"
+                class="input"
+                type="search"
+                autocomplete="off"
+                placeholder="Ketik nama warga atau nomor kartu untuk menyaring..."
+                oninput="renderDropdownWarga()"
+                style="margin-bottom:0.45rem;"
+              />
+              <div id="quickPickWarga" class="quick-pick-list hidden"></div>
+
+              <select id="pilihWarga" class="select" required onchange="perbaruiInfoWargaTerpilih()" aria-label="Daftar warga">
+                <option value="">-- Pilih warga / nomor kartu --</option>
               </select>
-              <div id="infoWargaPilihan" class="form-help"></div>
+
+              <div id="infoWargaPilihan" class="selected-member-banner hidden"></div>
             </div>
 
+            <!-- Jumlah Bulan dengan Stepper - / + & Tombol Cepat -->
             <div class="form-group">
-              <label for="tglBayarFisik">Tanggal Terima Uang di Lapangan</label>
-              <input id="tglBayarFisik" class="input" type="date" required />
-              <div class="form-help">Tanggal input sistem otomatis direkam terpisah oleh server.</div>
-            </div>
-
-            <div class="form-group">
-              <label for="jumlahBulan">Jumlah Bulan Dibayar (1–24 Bulan)</label>
-              <input id="jumlahBulan" class="input" type="number" min="1" max="24" value="1" required oninput="hitungKalkulasi()" />
-              <div class="quick-months" aria-label="Pilihan cepat jumlah bulan">
-                <button type="button" class="chip-btn" onclick="setBulan(1)">1 Bln</button>
-                <button type="button" class="chip-btn" onclick="setBulan(3)">3 Bln</button>
-                <button type="button" class="chip-btn" onclick="setBulan(6)">6 Bln</button>
-                <button type="button" class="chip-btn" onclick="setBulan(12)">1 Tahun (12 Bln)</button>
+              <label for="jumlahBulan">2. Jumlah Bulan Dibayar (1–24 Bulan)</label>
+              <div class="stepper-row">
+                <button type="button" class="stepper-btn" onclick="ubahBulan(-1)" aria-label="Kurangi 1 bulan">&minus;</button>
+                <input id="jumlahBulan" class="input" type="number" inputmode="numeric" min="1" max="24" value="1" required oninput="sinkronBulan()" />
+                <button type="button" class="stepper-btn" onclick="ubahBulan(1)" aria-label="Tambah 1 bulan">+</button>
+              </div>
+              <div class="quick-months" role="group" aria-label="Pilihan cepat jumlah bulan">
+                <button type="button" class="chip-btn active" data-bln="1" onclick="setBulan(1)">1 Bln</button>
+                <button type="button" class="chip-btn" data-bln="2" onclick="setBulan(2)">2 Bln</button>
+                <button type="button" class="chip-btn" data-bln="3" onclick="setBulan(3)">3 Bln</button>
+                <button type="button" class="chip-btn" data-bln="6" onclick="setBulan(6)">6 Bln</button>
+                <button type="button" class="chip-btn" data-bln="12" onclick="setBulan(12)">1 Tahun (12 Bln)</button>
                 <button type="button" id="btnLunasTunggakan" class="chip-btn hidden" onclick="setSesuaiTunggakan()">Lunasi Tunggakan</button>
               </div>
             </div>
 
+            <!-- Preview Rincian Nama Bulan Otomatis -->
+            <div id="previewBulanBox" class="month-preview-box hidden" aria-live="polite">
+              <div class="month-preview-title">Rincian Bulan yang Dibayar</div>
+              <div id="previewBulanSummary" class="month-preview-summary"></div>
+              <div id="previewBulanPills" class="month-pills"></div>
+              <div id="previewLunasBaru" class="form-help" style="margin-top:0.45rem;"></div>
+            </div>
+
+            <!-- Tanggal Terima Fisik -->
+            <div class="form-group">
+              <label for="tglBayarFisik">3. Tanggal Terima Uang di Lapangan</label>
+              <input id="tglBayarFisik" class="input" type="date" required />
+              <div class="form-help">Tanggal input sistem dicatat terpisah otomatis oleh server.</div>
+            </div>
+
+            <!-- Opsi Denda (Otomatis muncul bila tunggakan > 6 bln) -->
             <div id="wrapDenda" class="checkbox-row hidden">
               <input id="cekDenda" type="checkbox" onchange="hitungKalkulasi()" />
               <label for="cekDenda" style="margin:0; font-weight:600; color:var(--red-text); cursor:pointer;">
-                Sertakan Denda Administrasi (<span id="lblNominalDenda">Rp500.000</span>) karena tunggakan melewati batas 6 bulan.
+                Sertakan Denda Administrasi (<span id="lblNominalDenda">Rp500.000</span>) karena tunggakan melewati batas <span id="lblBatasDenda">6</span> bulan.
               </label>
             </div>
 
+            <!-- Catatan Opsional -->
             <div class="form-group">
-              <label for="catatanSetoran">Catatan Tambahan (Opsional)</label>
-              <input id="catatanSetoran" class="input" type="text" placeholder="Misal: Tunai di rumah, titip tetangga, dll." />
+              <label for="catatanSetoran">4. Catatan Tambahan (Opsional)</label>
+              <input id="catatanSetoran" class="input" type="text" placeholder="Misal: Tunai di rumah, titip istri/tetangga" />
             </div>
 
+            <!-- Ringkasan Kalkulasi -->
             <div class="calc-box">
+              <div class="calc-row">
+                <span>Keterangan Bulan</span>
+                <strong id="calcPeriodeText" style="text-align:right;">Pilih warga terlebih dahulu</strong>
+              </div>
               <div class="calc-row">
                 <span>Iuran (<span id="calcJmlBln">1</span> bln &times; <span id="calcTarif">Rp5.000</span>)</span>
                 <strong id="calcSubIuran">Rp5.000</strong>
@@ -666,7 +828,7 @@
                 <strong id="calcSubDenda">Rp0</strong>
               </div>
               <div class="calc-total">
-                <span>Total Diterima</span>
+                <span>Total Uang Diterima</span>
                 <span id="calcTotal">Rp5.000</span>
               </div>
             </div>
@@ -679,11 +841,11 @@
           </form>
         </article>
 
-        <!-- Panel Bukti Struk Cepat & Prioritas Pengingat -->
+        <!-- Kolom Kanan: Struk WA Terakhir + Prioritas Pengingat -->
         <div style="display:flex; flex-direction:column; gap:1rem;">
           <article id="cardStrukTerakhir" class="card card-accent hidden">
             <h2>Bukti Setoran Terakhir</h2>
-            <div id="isiStrukTerakhir" style="font-size:0.88rem; margin-bottom:0.85rem;"></div>
+            <div id="isiStrukTerakhir" style="font-size:0.87rem; margin-bottom:0.85rem; line-height:1.6;"></div>
             <a id="btnKirimStrukWa" href="#" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%;">
               Kirim Bukti Bayar ke WA Warga
             </a>
@@ -718,23 +880,22 @@
     <section id="tab-riwayat" class="tab-panel">
       <article class="card card-accent">
         <h2>Riwayat Setoran Wilayah Tugas</h2>
-        <p style="margin:0 0 0.9rem; font-size:0.85rem; color:var(--text-muted);">
-          Status <strong>Menunggu</strong> akan berubah menjadi <strong>Terverifikasi</strong> setelah setoran fisik dikonfirmasi bendahara/admin RW 12.
+        <p style="margin:0 0 0.9rem; font-size:0.84rem; color:var(--text-muted);">
+          Status <strong>Menunggu</strong> berubah menjadi <strong>Terverifikasi</strong> setelah setoran fisik dikonfirmasi bendahara/admin RW 12.
         </p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Tgl Bayar Fisik</th>
-                <th>No. Kartu</th>
-                <th>Periode</th>
+                <th>Warga / No. Kartu</th>
+                <th>Keterangan Bulan</th>
                 <th>Nominal</th>
                 <th>Status</th>
-                <th>Input Sistem</th>
               </tr>
             </thead>
             <tbody id="tbodyRiwayat">
-              <tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Memuat riwayat...</td></tr>
+              <tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Memuat riwayat...</td></tr>
             </tbody>
           </table>
         </div>
@@ -744,14 +905,13 @@
     <!-- ==================== TAB 4: INSENTIF & AKUN ==================== -->
     <section id="tab-akun" class="tab-panel">
       <div class="grid-2">
-        <!-- Slip Insentif Siap Screenshot -->
         <article class="card card-accent">
           <h2>Rekap Hak Insentif Kolektor</h2>
           <p style="margin:0 0 0.9rem; font-size:0.84rem; color:var(--text-muted);">
             Ringkasan otomatis bulan berjalan (siap di-screenshot untuk pencocokan dengan bendahara RW 12).
           </p>
           <div class="slip-box">
-            <div style="font-family:'Playfair Display',serif; color:var(--gold-light); font-size:1.05rem; margin-bottom:0.65rem;">
+            <div style="font-family:'Playfair Display',serif; color:var(--gold-bright); font-size:1.05rem; margin-bottom:0.65rem;">
               Seksi Kematian RW 12 — Rekap Kolektor
             </div>
             <div class="slip-row"><span>Nama Petugas</span><strong id="slipNama">-</strong></div>
@@ -760,13 +920,12 @@
             <div class="slip-row"><span>Setoran Menunggu Verifikasi</span><strong id="slipMenunggu">Rp0</strong></div>
             <div class="slip-row"><span>Setoran Terverifikasi Bln Ini</span><strong id="slipVerif">Rp0</strong></div>
             <div class="slip-row"><span>Tarif Insentif</span><strong id="slipPersen">10%</strong></div>
-            <div class="slip-row" style="font-size:1.02rem; color:var(--gold-light); padding-top:0.65rem;">
+            <div class="slip-row" style="font-size:1.04rem; color:var(--gold-bright); padding-top:0.65rem;">
               <span>Estimasi Hak Insentif</span><strong id="slipHak">Rp0</strong>
             </div>
           </div>
         </article>
 
-        <!-- Ganti PIN & Logout -->
         <article class="card card-accent">
           <h2>Keamanan Akun &amp; Ganti PIN</h2>
           <p style="margin:0 0 0.9rem; font-size:0.84rem; color:var(--text-muted);">
@@ -775,11 +934,17 @@
           <form id="formGantiPin" onsubmit="simpanPinBaru(event)">
             <div class="form-group">
               <label for="pinLama">PIN Lama</label>
-              <input id="pinLama" class="input" type="password" inputmode="numeric" required />
+              <div class="pin-wrap">
+                <input id="pinLama" class="input" type="password" inputmode="numeric" required />
+                <button type="button" class="btn-toggle-pin" onclick="togglePinField('pinLama', this)">Lihat</button>
+              </div>
             </div>
             <div class="form-group">
               <label for="pinBaru">PIN Baru (minimal 4 angka/karakter)</label>
-              <input id="pinBaru" class="input" type="password" inputmode="numeric" minlength="4" required />
+              <div class="pin-wrap">
+                <input id="pinBaru" class="input" type="password" inputmode="numeric" minlength="4" required />
+                <button type="button" class="btn-toggle-pin" onclick="togglePinField('pinBaru', this)">Lihat</button>
+              </div>
             </div>
             <div id="pinMsg"></div>
             <button type="submit" id="btnGantiPin" class="btn btn-dark" style="width:100%;">Perbarui PIN</button>
@@ -797,60 +962,46 @@
   <!-- BOTTOM NAV MOBILE -->
   <nav id="bottomNav" class="bottom-nav hidden" aria-label="Navigasi cepat kolektor">
     <button type="button" class="active" data-tab="input" onclick="pindahTab('input')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
       <span>Setoran</span>
     </button>
     <button type="button" data-tab="warga" onclick="pindahTab('warga')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       <span>Warga</span>
     </button>
     <button type="button" data-tab="riwayat" onclick="pindahTab('riwayat')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
       <span>Riwayat</span>
     </button>
     <button type="button" data-tab="akun" onclick="pindahTab('akun')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       <span>Insentif</span>
     </button>
   </nav>
 
   <script>
     // =========================================================================
-    // KONFIGURASI UTAMA: TEMPEL URL WEB APP (/exec) YANG SAMA DENGAN index.html
+    // KONFIGURASI API PRODUKSI (/exec) — PORTAL SEKSI KEMATIAN RW 12
     // =========================================================================
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwcCqamhmqphHiIWR75pmNylfv6njTF9nFwxpnLdcF9/dev';
-    const MODE_DEMO = !API_URL || API_URL.includes('PASTE_URL_WEB_APP');
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxp9b9umI6POIK7E75xwoGUsb5XUDhokuZN9tm9FhDHe5wppf119ExlCcFg5OvBWiZutA/exec';
+    const FETCH_TIMEOUT_MS = 15000;
+
+    const IS_PLACEHOLDER = !API_URL || API_URL.includes('PASTE_URL_WEB_APP');
+    const IS_DEV_URL = /\/dev(\?|$)/i.test(API_URL);
+
+    const NAMA_BULAN_PENUH = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    const NAMA_BULAN_SINGKAT = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
     const STATE = {
       token: null,
       user: null,
       data: null,
-      filterWarga: 'semua'
-    };
-
-    const DEMO_STATE_DATA = {
-      rtAktif: 'RT 05',
-      bulanBerjalan: '2026-12',
-      pengaturan: { nominalIuran: 5000, batasDenda: 6, nominalDenda: 500000, persenInsentif: 10 },
-      ringkasan: {
-        totalWarga: 3,
-        perluPengingat: 2,
-        totalMenungguVerifikasi: 15000,
-        totalTerverifikasiBulanIni: 150000,
-        estimasiInsentifBulanIni: 15000
-      },
-      anggota: [
-        { idUnik: 'UID-0002', noKartu: '05-05001-0226', jabatan: 'Anggota', rt: 'RT 05', inisial: 'Bpk. A. S.', namaLengkap: 'Ahmad Suryana', noHp: '6281234564821', statusKeanggotaan: 'Aktif', bulanLunasTerakhir: '2026-12', bulanLunasLabel: 'Des 2026', jmlTunggakanBln: 0, level: 'hijau', estimasiTagihan: 0 },
-        { idUnik: 'UID-0003', noKartu: '05-05002-0226', jabatan: 'Anggota', rt: 'RT 05', inisial: 'Ibu S. R.', namaLengkap: 'Siti Rahmawati', noHp: '6281234567319', statusKeanggotaan: 'Aktif', bulanLunasTerakhir: '2026-07', bulanLunasLabel: 'Jul 2026', jmlTunggakanBln: 5, level: 'kuning', estimasiTagihan: 25000 },
-        { idUnik: 'UID-0004', noKartu: '05-05014-0226', jabatan: 'Anggota', rt: 'RT 05', inisial: 'Bpk. D. K.', namaLengkap: 'Dedi Kurniawan', noHp: '6281234569042', statusKeanggotaan: 'Tunggakan >6 Bln', bulanLunasTerakhir: '2026-04', bulanLunasLabel: 'Apr 2026', jmlTunggakanBln: 8, level: 'merah', estimasiTagihan: 540000 }
-      ],
-      transaksiTerbaru: [
-        { idTx: 'TX-202612-001', tglBayarFisik: '2026-12-05', tglInput: '2026-12-05 19:30', idUnik: 'UID-0002', noKartu: '05-05001-0226', rt: 'RT 05', periodeBulan: '2026-10 s/d 2026-12', jumlahBulan: 3, nominal: 15000, kolektor: 'kol_rt05', statusVerifikasi: 'Terverifikasi', catatan: 'Lunas tunai' }
-      ]
+      filterWarga: 'semua',
+      isLoading: false
     };
 
     // =========================================================================
-    // HELPER
+    // UTILITAS AMAN, TANGGAL & KETERANGAN BULAN
     // =========================================================================
     function escHtml(s) {
       return String(s ?? '')
@@ -864,25 +1015,165 @@
 
     function hariIniIso() {
       const d = new Date();
-      const tzOffset = d.getTimezoneOffset() * 60000;
-      return new Date(d - tzOffset).toISOString().slice(0, 10);
+      return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     }
 
-    async function apiPost(payload) {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      const json = await res.json();
-      if (!json.ok) {
-        if (json.code === 'AUTH_EXPIRED') {
-          hapusSesiLokal();
-          tampilkanLayarLogin('Sesi login telah berakhir. Silakan masuk kembali.');
-        }
-        throw new Error(json.error || 'Permintaan gagal diproses.');
+    function bulanSekarangIso() {
+      return (STATE.data && STATE.data.bulanBerjalan) ? STATE.data.bulanBerjalan : hariIniIso().slice(0, 7);
+    }
+
+    function formatTanggalId(str) {
+      const m = String(str || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return str || '-';
+      return `${parseInt(m[3], 10)} ${NAMA_BULAN_SINGKAT[parseInt(m[2], 10)] || m[2]} ${m[1]}`;
+    }
+
+    function tambahBulanIso(yyyyMm, tambah) {
+      const m = String(yyyyMm || '').trim().match(/^(\d{4})-(\d{2})$/);
+      let thn, bln;
+      if (m) {
+        thn = parseInt(m[1], 10);
+        bln = parseInt(m[2], 10);
+      } else {
+        const now = bulanSekarangIso().split('-').map(Number);
+        thn = now[0];
+        bln = now[1];
       }
-      return json.data;
+      const total = (thn * 12 + (bln - 1)) + tambah;
+      const thnBaru = Math.floor(total / 12);
+      const blnBaru = (total % 12) + 1;
+      return `${thnBaru}-${String(blnBaru).padStart(2, '0')}`;
+    }
+
+    /**
+     * Menghitung rincian bulan persis mengikuti logika Kode.gs:
+     * Jika bulanLunasTerakhir terisi -> mulai dari bulan berikutnya (+1)
+     * Jika kosong -> mulai dari bulan berjalan server
+     * Contoh hasil: "3 Bulan (Februari, Maret, April 2026)"
+     */
+    function hitungRincianBulan(blnLunasTerakhir, jumlahBulan) {
+      const jml = Math.min(24, Math.max(1, parseInt(jumlahBulan, 10) || 1));
+      const blnMulai = (blnLunasTerakhir && /^\d{4}-\d{2}$/.test(blnLunasTerakhir))
+        ? tambahBulanIso(blnLunasTerakhir, 1)
+        : bulanSekarangIso();
+
+      const daftarIso = [];
+      for (let i = 0; i < jml; i++) {
+        daftarIso.push(tambahBulanIso(blnMulai, i));
+      }
+
+      const tahunUnik = [...new Set(daftarIso.map(x => x.slice(0, 4)))];
+      const satuTahun = tahunUnik.length === 1;
+
+      const daftarNamaPenuh = daftarIso.map(iso => {
+        const [thn, bln] = iso.split('-');
+        const nama = NAMA_BULAN_PENUH[parseInt(bln, 10)] || bln;
+        return satuTahun ? nama : `${nama} ${thn}`;
+      });
+
+      const teksDaftar = satuTahun
+        ? `${daftarNamaPenuh.join(', ')} ${tahunUnik[0]}`
+        : daftarNamaPenuh.join(', ');
+
+      const chips = daftarIso.map(iso => {
+        const [thn, bln] = iso.split('-');
+        return `${NAMA_BULAN_SINGKAT[parseInt(bln, 10)] || bln} ${thn}`;
+      });
+
+      const isoAkhir = daftarIso[daftarIso.length - 1];
+      const [thnAkhir, blnAkhir] = isoAkhir.split('-');
+      const lunasBaruLabel = `${NAMA_BULAN_PENUH[parseInt(blnAkhir, 10)] || blnAkhir} ${thnAkhir}`;
+
+      return {
+        jml,
+        blnMulai,
+        blnAkhir: isoAkhir,
+        daftarIso,
+        chips,
+        teksDaftar,
+        ringkas: `${jml} Bulan (${teksDaftar})`,
+        lunasBaruLabel
+      };
+    }
+
+    /**
+     * Mengubah string Periode_Bulan dari Sheets (mis. "2026-02 s/d 2026-04" atau "2026-02")
+     * menjadi tampilan ramah pembaca: "3 Bulan (Februari, Maret, April 2026)"
+     */
+    function formatPeriodeRiwayat(periodeStr, jumlahBulan) {
+      const s = String(periodeStr || '').trim();
+      if (!s) return '-';
+      // Jika sudah ada keterangan dalam kurung dari Sheets, tampilkan langsung
+      if (s.includes('(') && s.includes(')')) return s;
+
+      const matchRange = s.match(/^(\d{4}-\d{2})\s*s\/d\s*(\d{4}-\d{2})$/);
+      const matchSingle = s.match(/^(\d{4}-\d{2})$/);
+
+      if (matchRange) {
+        const [thn1, bln1] = matchRange[1].split('-').map(Number);
+        const [thn2, bln2] = matchRange[2].split('-').map(Number);
+        const diff = Math.min(24, Math.max(1, ((thn2 - thn1) * 12) + (bln2 - bln1) + 1));
+        const sebelumMulai = tambahBulanIso(matchRange[1], -1);
+        return hitungRincianBulan(sebelumMulai, diff).ringkas;
+      }
+      if (matchSingle) {
+        const sebelumMulai = tambahBulanIso(matchSingle[1], -1);
+        return hitungRincianBulan(sebelumMulai, 1).ringkas;
+      }
+      return jumlahBulan ? `${s} (${jumlahBulan} bln)` : s;
+    }
+
+    function togglePinField(inputId, btnEl) {
+      const inp = document.getElementById(inputId);
+      const hidden = inp.type === 'password';
+      inp.type = hidden ? 'text' : 'password';
+      btnEl.textContent = hidden ? 'Tutup' : 'Lihat';
+    }
+
+    // =========================================================================
+    // API POST AMAN (REDIRECT FOLLOW + TIMEOUT 15 DETIK + GUARD JSON)
+    // =========================================================================
+    async function apiPost(payload) {
+      if (IS_PLACEHOLDER) throw new Error('API_URL belum dikonfigurasi.');
+      if (IS_DEV_URL) throw new Error('API_URL masih memakai tautan uji /dev. Gunakan URL produksi /exec.');
+
+      const controller = new AbortController();
+      const timerId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          signal: controller.signal,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const text = await res.text();
+        let json;
+        try {
+          json = JSON.parse(text);
+        } catch (_) {
+          throw new Error('Respons server bukan JSON valid. Pastikan Web App di-deploy dengan akses "Siapa saja (Anyone)".');
+        }
+        if (!json.ok) {
+          if (json.code === 'AUTH_EXPIRED') {
+            hapusSesiLokal();
+            tampilkanLayarLogin('Sesi login telah berakhir. Silakan masuk kembali.');
+          }
+          throw new Error(json.error || 'Permintaan ditolak oleh server.');
+        }
+        return json.data;
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          throw new Error('Koneksi ke server terlalu lama (timeout). Periksa jaringan lalu coba lagi.');
+        }
+        if (err && err.message === 'Failed to fetch') {
+          throw new Error('Gagal terhubung ke server API. Periksa internet atau pastikan izin Web App adalah "Siapa saja (Anyone)".');
+        }
+        throw err;
+      } finally {
+        clearTimeout(timerId);
+      }
     }
 
     function hapusSesiLokal() {
@@ -910,10 +1201,9 @@
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('desktopNav').classList.add('hidden');
       document.getElementById('bottomNav').classList.add('hidden');
+      document.getElementById('btnKeAdmin').classList.add('hidden');
       document.getElementById('authScreen').classList.remove('hidden');
-      if (pesan) {
-        document.getElementById('gateMsg').innerHTML = `<div class="alert alert-err">${escHtml(pesan)}</div>`;
-      }
+      document.getElementById('gateMsg').innerHTML = pesan ? `<div class="alert alert-err">${escHtml(pesan)}</div>` : '';
     }
 
     function tampilkanWorkspace() {
@@ -925,10 +1215,9 @@
       const u = STATE.user;
       document.getElementById('hdrUserInfo').textContent = `${u.namaLengkap} (${u.rtTugas})`;
 
-      if (u.role === 'admin') {
-        document.getElementById('btnKeAdmin').classList.remove('hidden');
-        document.getElementById('selectRtAdmin').classList.remove('hidden');
-      }
+      const isAdmin = u.role === 'admin';
+      document.getElementById('btnKeAdmin').classList.toggle('hidden', !isAdmin);
+      document.getElementById('selectRtAdmin').classList.toggle('hidden', !isAdmin);
     }
 
     async function loginLangsung(ev) {
@@ -943,18 +1232,13 @@
       msg.innerHTML = '';
 
       try {
-        if (MODE_DEMO) {
-          STATE.token = 'demo-token';
-          STATE.user = { username: username || 'kol_rt05', namaLengkap: 'Kolektor RT 05 (Demo)', role: 'kolektor', rtTugas: 'RT 05' };
-        } else {
-          const data = await apiPost({ action: 'login', username, pin });
-          STATE.token = data.token;
-          STATE.user = data.user;
-          localStorage.setItem('rw12_token', data.token);
-          localStorage.setItem('rw12_user', JSON.stringify(data.user));
-        }
+        const data = await apiPost({ action: 'login', username, pin });
+        STATE.token = data.token;
+        STATE.user = data.user;
+        localStorage.setItem('rw12_token', data.token);
+        localStorage.setItem('rw12_user', JSON.stringify(data.user));
         tampilkanWorkspace();
-        muatDataKolektor();
+        await muatDataKolektor();
       } catch (err) {
         msg.innerHTML = `<div class="alert alert-err">${escHtml(err.message)}</div>`;
       } finally {
@@ -964,37 +1248,49 @@
     }
 
     async function keluarSesi() {
-      if (!MODE_DEMO && STATE.token) {
+      if (STATE.token) {
         try { await apiPost({ action: 'logout', token: STATE.token }); } catch (_) {}
       }
       hapusSesiLokal();
-      tampilkanLayarLogin('Anda telah keluar dari sesi kolektor.');
+      tampilkanLayarLogin('Anda telah keluar dari ruang kolektor.');
     }
 
     // =========================================================================
     // MUAT & RENDER DATA KOLEKTOR
     // =========================================================================
     async function muatDataKolektor() {
+      if (STATE.isLoading) return;
+      STATE.isLoading = true;
+
       const alertBox = document.getElementById('globalAlert');
+      const btnRef = document.getElementById('btnRefreshData');
       alertBox.innerHTML = '';
+      btnRef.disabled = true;
+      btnRef.textContent = 'Memuat...';
 
       try {
-        if (MODE_DEMO) {
-          STATE.data = JSON.parse(JSON.stringify(DEMO_STATE_DATA));
-        } else {
-          const rtDipilih = (STATE.user.role === 'admin')
-            ? document.getElementById('selectRtAdmin').value
-            : STATE.user.rtTugas;
-          STATE.data = await apiPost({
-            action: 'getKolektorData',
-            token: STATE.token,
-            rt: rtDipilih
-          });
-        }
+        const rtDipilih = (STATE.user.role === 'admin')
+          ? document.getElementById('selectRtAdmin').value
+          : STATE.user.rtTugas;
+
+        STATE.data = await apiPost({
+          action: 'getKolektorData',
+          token: STATE.token,
+          rt: rtDipilih
+        });
         renderSemua();
       } catch (err) {
         alertBox.innerHTML = `<div class="alert alert-err">${escHtml(err.message)}</div>`;
+      } finally {
+        STATE.isLoading = false;
+        btnRef.disabled = false;
+        btnRef.textContent = 'Segarkan Data';
       }
+    }
+
+    function isNonAktifStatus(st) {
+      const s = String(st || '').toLowerCase();
+      return s === 'nonaktif' || s === 'pindah' || s === 'wafat';
     }
 
     function renderSemua() {
@@ -1016,6 +1312,7 @@
         `${p.persenInsentif || 10}% dari ${rp(r.totalTerverifikasiBulanIni || 0)} terverifikasi`;
 
       document.getElementById('lblNominalDenda').textContent = rp(p.nominalDenda || 500000);
+      document.getElementById('lblBatasDenda').textContent = p.batasDenda || 6;
       document.getElementById('calcTarif').textContent = rp(p.nominalIuran || 5000);
 
       // Slip Insentif
@@ -1027,25 +1324,72 @@
       document.getElementById('slipPersen').textContent = (p.persenInsentif || 10) + '%';
       document.getElementById('slipHak').textContent = rp(r.estimasiInsentifBulanIni || 0);
 
-      // Dropdown Pilih Warga
-      const select = document.getElementById('pilihWarga');
-      const prevVal = select.value;
-      select.innerHTML = '<option value="">-- Pilih warga / nomor kartu --</option>' +
-        (d.anggota || []).map(a => {
-          const tag = a.jmlTunggakanBln > 0 ? ` [Tunggak ${a.jmlTunggakanBln} bln]` : ' [Lancar]';
-          return `<option value="${escHtml(a.idUnik)}">${escHtml(a.namaLengkap)} — ${escHtml(a.noKartu)}${tag}</option>`;
-        }).join('');
-      if (prevVal) select.value = prevVal;
+      // Deteksi bila ada data Anggota tanpa ID_Unik
+      const adaTanpaId = (d.anggota || []).some(a => String(a.idUnik).startsWith('ROW-'));
+      if (adaTanpaId) {
+        document.getElementById('globalAlert').innerHTML =
+          '<div class="alert alert-info">Perhatian: Ada baris data di tab <code>Anggota</code> yang belum memiliki <code>ID_Unik</code>. Minta Admin menjalankan <code>perbaikiDatabaseRW12()</code> di Apps Script agar pencatatan setoran lancar untuk semua warga.</div>';
+      }
 
-      perbaruiInfoWargaTerpilih();
+      const prevSelected = document.getElementById('pilihWarga').value;
+      renderDropdownWarga(prevSelected);
       renderPrioritas();
       renderDaftarWarga();
       renderRiwayat();
     }
 
     // =========================================================================
-    // KALKULASI & INPUT SETORAN
+    // PENCARIAN & PILIH WARGA + RINCIAN BULAN OTOMATIS
     // =========================================================================
+    function renderDropdownWarga(preserveId = null) {
+      const listAll = STATE.data?.anggota || [];
+      const q = (document.getElementById('filterPilihWarga').value || '').trim().toLowerCase();
+      const qDig = q.replace(/[^0-9]/g, '');
+
+      const filtered = listAll.filter(a => {
+        if (!q) return true;
+        return a.namaLengkap.toLowerCase().includes(q) ||
+          a.noKartu.toLowerCase().includes(q) ||
+          (qDig && a.noKartu.replace(/[^0-9]/g, '').includes(qDig));
+      });
+
+      const select = document.getElementById('pilihWarga');
+      const targetVal = preserveId !== null ? preserveId : select.value;
+
+      select.innerHTML = `<option value="">-- Pilih warga (${filtered.length} KK) --</option>` +
+        filtered.map(a => {
+          const tag = isNonAktifStatus(a.statusKeanggotaan)
+            ? ` [${a.statusKeanggotaan}]`
+            : (a.jmlTunggakanBln > 0 ? ` [Tunggak ${a.jmlTunggakanBln} bln]` : ' [Lancar]');
+          return `<option value="${escHtml(a.idUnik)}">${escHtml(a.namaLengkap)} — ${escHtml(a.noKartu)}${tag}</option>`;
+        }).join('');
+
+      if (targetVal && filtered.some(a => a.idUnik === targetVal)) {
+        select.value = targetVal;
+      }
+
+      // Tampilkan chip klik cepat saat kolektor mengetik pencarian (maks 5 hasil)
+      const quickBox = document.getElementById('quickPickWarga');
+      if (q && filtered.length > 0) {
+        quickBox.classList.remove('hidden');
+        quickBox.innerHTML = filtered.slice(0, 5).map(a => `
+          <button type="button" class="pick-chip" onclick="pilihWargaCepat('${escHtml(a.idUnik)}')">
+            ${escHtml(a.namaLengkap)} <span style="color:var(--text-muted);">(${escHtml(a.noKartu)})</span>
+          </button>
+        `).join('');
+      } else {
+        quickBox.classList.add('hidden');
+        quickBox.innerHTML = '';
+      }
+
+      perbaruiInfoWargaTerpilih();
+    }
+
+    function pilihWargaCepat(idUnik) {
+      document.getElementById('filterPilihWarga').value = '';
+      renderDropdownWarga(idUnik);
+    }
+
     function getWargaTerpilih() {
       const id = document.getElementById('pilihWarga').value;
       return (STATE.data?.anggota || []).find(a => a.idUnik === id) || null;
@@ -1060,15 +1404,27 @@
       const batas = STATE.data?.pengaturan?.batasDenda || 6;
 
       if (!a) {
-        infoEl.textContent = '';
+        infoEl.classList.add('hidden');
         wrapDenda.classList.add('hidden');
         cekDenda.checked = false;
         btnLunas.classList.add('hidden');
-        hitungKalkulasi();
+        sinkronBulan();
         return;
       }
 
-      infoEl.innerHTML = `Lunas terakhir: <strong>${escHtml(a.bulanLunasLabel)}</strong> • Tunggakan: <strong>${a.jmlTunggakanBln} bulan</strong>`;
+      const nonAktifWarn = isNonAktifStatus(a.statusKeanggotaan)
+        ? `<div style="color:var(--red-text); font-weight:700; margin-top:0.25rem;">Perhatian: Status keanggotaan tercatat "${escHtml(a.statusKeanggotaan)}".</div>`
+        : '';
+      const rowIdWarn = String(a.idUnik).startsWith('ROW-')
+        ? `<div style="color:var(--red-text); font-weight:700; margin-top:0.25rem;">ID_Unik belum terbentuk di Sheets — jalankan perbaikiDatabaseRW12() dulu.</div>`
+        : '';
+
+      infoEl.classList.remove('hidden');
+      infoEl.innerHTML = `
+        <div><strong>${escHtml(a.namaLengkap)}</strong> (${escHtml(a.noKartu)} • ${escHtml(a.rt)})</div>
+        <div>Lunas terakhir: <strong>${escHtml(a.bulanLunasLabel || 'Belum pernah bayar')}</strong> &bull; Tunggakan: <strong>${a.jmlTunggakanBln} bulan</strong></div>
+        ${nonAktifWarn}${rowIdWarn}
+      `;
 
       if (a.jmlTunggakanBln > 0) {
         btnLunas.classList.remove('hidden');
@@ -1084,25 +1440,62 @@
         wrapDenda.classList.add('hidden');
         cekDenda.checked = false;
       }
-      hitungKalkulasi();
+
+      sinkronBulan();
+    }
+
+    function ubahBulan(delta) {
+      const inp = document.getElementById('jumlahBulan');
+      const cur = parseInt(inp.value, 10) || 1;
+      inp.value = Math.min(24, Math.max(1, cur + delta));
+      sinkronBulan();
     }
 
     function setBulan(n) {
-      document.getElementById('jumlahBulan').value = n;
-      hitungKalkulasi();
+      document.getElementById('jumlahBulan').value = Math.min(24, Math.max(1, n));
+      sinkronBulan();
     }
 
     function setSesuaiTunggakan() {
       const a = getWargaTerpilih();
       if (a && a.jmlTunggakanBln > 0) {
-        document.getElementById('jumlahBulan').value = Math.min(24, a.jmlTunggakanBln);
-        hitungKalkulasi();
+        setBulan(Math.min(24, a.jmlTunggakanBln));
       }
+    }
+
+    function sinkronBulan() {
+      const jml = Math.min(24, Math.max(1, parseInt(document.getElementById('jumlahBulan').value, 10) || 1));
+
+      // Tandai chip cepat yang sedang aktif
+      document.querySelectorAll('.quick-months .chip-btn[data-bln]').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.getAttribute('data-bln')) === jml);
+      });
+
+      const a = getWargaTerpilih();
+      const previewBox = document.getElementById('previewBulanBox');
+      const calcPeriode = document.getElementById('calcPeriodeText');
+
+      if (!a) {
+        previewBox.classList.add('hidden');
+        calcPeriode.textContent = 'Pilih warga terlebih dahulu';
+      } else {
+        const rincian = hitungRincianBulan(a.bulanLunasTerakhir, jml);
+        previewBox.classList.remove('hidden');
+        document.getElementById('previewBulanSummary').textContent = rincian.ringkas;
+        document.getElementById('previewBulanPills').innerHTML = rincian.chips
+          .map(c => `<span class="month-pill">${escHtml(c)}</span>`)
+          .join('');
+        document.getElementById('previewLunasBaru').innerHTML =
+          `Setelah dicatat, status lunas terakhir akan maju ke <strong>${escHtml(rincian.lunasBaruLabel)}</strong>.`;
+        calcPeriode.textContent = rincian.ringkas;
+      }
+
+      hitungKalkulasi();
     }
 
     function hitungKalkulasi() {
       const p = STATE.data?.pengaturan || { nominalIuran: 5000, nominalDenda: 500000 };
-      const jml = Math.max(1, parseInt(document.getElementById('jumlahBulan').value, 10) || 1);
+      const jml = Math.min(24, Math.max(1, parseInt(document.getElementById('jumlahBulan').value, 10) || 1));
       const dendaAktif = document.getElementById('cekDenda').checked;
 
       const subIuran = jml * (p.nominalIuran || 5000);
@@ -1114,6 +1507,9 @@
       document.getElementById('calcTotal').textContent = rp(subIuran + subDenda);
     }
 
+    // =========================================================================
+    // SIMPAN SETORAN & BUKTI WA
+    // =========================================================================
     async function kirimSetoran(ev) {
       ev.preventDefault();
       const a = getWargaTerpilih();
@@ -1121,46 +1517,47 @@
       const btn = document.getElementById('btnSimpanSetoran');
       if (!a) return;
 
-      const payload = {
-        action: 'catatSetoran',
-        token: STATE.token,
-        idUnik: a.idUnik,
-        tglBayarFisik: document.getElementById('tglBayarFisik').value,
-        jumlahBulan: parseInt(document.getElementById('jumlahBulan').value, 10),
-        termasukDenda: document.getElementById('cekDenda').checked,
-        catatan: document.getElementById('catatanSetoran').value.trim()
-      };
+      if (String(a.idUnik).startsWith('ROW-')) {
+        msg.innerHTML = '<div class="alert alert-err">Anggota ini belum punya ID_Unik di Google Sheets. Jalankan <code>perbaikiDatabaseRW12()</code> di Apps Script terlebih dahulu.</div>';
+        return;
+      }
+
+      const jml = Math.min(24, Math.max(1, parseInt(document.getElementById('jumlahBulan').value, 10) || 1));
+      const termasukDenda = document.getElementById('cekDenda').checked;
+      const tglBayarFisik = document.getElementById('tglBayarFisik').value || hariIniIso();
+      const catatanInput = document.getElementById('catatanSetoran').value.trim();
+
+      const p = STATE.data?.pengaturan || { nominalIuran: 5000, nominalDenda: 500000 };
+      const totalRp = (jml * (p.nominalIuran || 5000)) + (termasukDenda ? (p.nominalDenda || 500000) : 0);
+      const rincian = hitungRincianBulan(a.bulanLunasTerakhir, jml);
+
+      const konfirmasi = confirm(
+        `Konfirmasi Catat Setoran:\n\n` +
+        `Warga: ${a.namaLengkap} (${a.noKartu})\n` +
+        `Keterangan: ${rincian.ringkas}\n` +
+        `Tanggal Terima: ${formatTanggalId(tglBayarFisik)}\n` +
+        `Total Uang: ${rp(totalRp)}${termasukDenda ? ' (Termasuk Denda)' : ''}\n\n` +
+        `Simpan setoran ini sekarang?`
+      );
+      if (!konfirmasi) return;
 
       btn.disabled = true;
-      btn.textContent = 'Menyimpan...';
+      btn.textContent = 'Menyimpan ke Database...';
       msg.innerHTML = '';
 
       try {
-        let res;
-        if (MODE_DEMO) {
-          const p = STATE.data.pengaturan;
-          const nominal = (payload.jumlahBulan * p.nominalIuran) + (payload.termasukDenda ? p.nominalDenda : 0);
-          res = {
-            pesan: 'Simulasi setoran berhasil dicatat (Mode Demo).',
-            transaksi: {
-              idTx: 'TX-DEMO-' + Math.floor(1000 + Math.random() * 9000),
-              tglBayarFisik: payload.tglBayarFisik,
-              noKartu: a.noKartu,
-              rt: a.rt,
-              periodeBulan: payload.jumlahBulan + ' bulan ke depan',
-              jumlahBulan: payload.jumlahBulan,
-              nominal: nominal
-            }
-          };
-          DEMO_STATE_DATA.transaksiTerbaru.unshift({
-            ...res.transaksi, tglInput: hariIniIso() + ' (Demo)', kolektor: STATE.user.username, statusVerifikasi: 'Menunggu'
-          });
-        } else {
-          res = await apiPost(payload);
-        }
+        const res = await apiPost({
+          action: 'catatSetoran',
+          token: STATE.token,
+          idUnik: a.idUnik,
+          tglBayarFisik,
+          jumlahBulan: jml,
+          termasukDenda,
+          catatan: catatanInput
+        });
 
         msg.innerHTML = `<div class="alert alert-ok">${escHtml(res.pesan)}</div>`;
-        tampilkanStrukTerakhir(a, res.transaksi);
+        tampilkanStrukTerakhir(a, res.transaksi, rincian);
 
         document.getElementById('catatanSetoran').value = '';
         document.getElementById('jumlahBulan').value = 1;
@@ -1173,14 +1570,18 @@
       }
     }
 
-    function tampilkanStrukTerakhir(warga, tx) {
+    function tampilkanStrukTerakhir(warga, tx, rincian) {
       const card = document.getElementById('cardStrukTerakhir');
       card.classList.remove('hidden');
+
+      const periodeRamah = rincian ? rincian.ringkas : formatPeriodeRiwayat(tx.periodeBulan, tx.jumlahBulan);
+
       document.getElementById('isiStrukTerakhir').innerHTML = `
         <div><strong>${escHtml(warga.namaLengkap)}</strong> (${escHtml(tx.noKartu)})</div>
-        <div>ID Transaksi: <code>${escHtml(tx.idTx)}</code></div>
-        <div>Tgl Terima: ${escHtml(tx.tglBayarFisik)} • Periode: <strong>${escHtml(tx.periodeBulan)}</strong></div>
-        <div>Total Diterima: <strong>${rp(tx.nominal)}</strong> (Menunggu verifikasi bendahara)</div>
+        <div>No. Bukti: <code>${escHtml(tx.idTx)}</code></div>
+        <div>Tgl Terima: <strong>${escHtml(formatTanggalId(tx.tglBayarFisik))}</strong></div>
+        <div>Keterangan: <strong>${escHtml(periodeRamah)}</strong></div>
+        <div>Total Diterima: <strong>${rp(tx.nominal)}</strong> <span class="badge badge-kuning">Menunggu Verif</span></div>
       `;
 
       const noHp = String(warga.noHp || '').replace(/[^0-9]/g, '');
@@ -1188,29 +1589,34 @@
         `Assalamu'alaikum ${warga.namaLengkap}.\n\n` +
         `Terima kasih, setoran iuran Seksi Kematian RW 12 telah kami terima:\n` +
         `• No. Kartu: ${tx.noKartu}\n` +
-        `• Tanggal Bayar: ${tx.tglBayarFisik}\n` +
-        `• Periode: ${tx.periodeBulan} (${tx.jumlahBulan} bln)\n` +
+        `• Tanggal Bayar: ${formatTanggalId(tx.tglBayarFisik)}\n` +
+        `• Pembayaran: ${periodeRamah}\n` +
         `• Total: ${rp(tx.nominal)}\n` +
         `• No. Bukti: ${tx.idTx}\n\n` +
         `Jazakumullahu khairan.\n— Kolektor ${tx.rt} RW 12`
       );
-      const btnWa = document.getElementById('btnKirimStrukWa');
-      btnWa.href = noHp ? `https://wa.me/${noHp}?text=${teks}` : `https://wa.me/?text=${teks}`;
+      document.getElementById('btnKirimStrukWa').href = noHp
+        ? `https://wa.me/${noHp}?text=${teks}`
+        : `https://wa.me/?text=${teks}`;
     }
 
     // =========================================================================
     // DAFTAR WARGA & PENGINGAT WA
     // =========================================================================
     function pilihUntukBayar(idUnik) {
-      document.getElementById('pilihWarga').value = idUnik;
-      perbaruiInfoWargaTerpilih();
+      document.getElementById('filterPilihWarga').value = '';
+      renderDropdownWarga(idUnik);
       pindahTab('input');
-      document.getElementById('pilihWarga').focus();
+      document.getElementById('jumlahBulan').focus();
     }
 
     function buatLinkWaPengingat(a) {
-      const p = STATE.data?.pengaturan || { nominalIuran: 5000, batasDenda: 6, nominalDenda: 500000 };
+      const p = STATE.data?.pengaturan || { nominalIuran: 5000, batasDenda: 6 };
       const noHp = String(a.noHp || '').replace(/[^0-9]/g, '');
+      const rincianTunggak = a.jmlTunggakanBln > 0
+        ? hitungRincianBulan(a.bulanLunasTerakhir, Math.min(24, a.jmlTunggakanBln)).ringkas
+        : `${a.jmlTunggakanBln} bulan`;
+
       const tambahanDenda = a.jmlTunggakanBln > p.batasDenda
         ? `\nKarena melewati batas ${p.batasDenda} bulan, mohon koordinasi terkait pelunasan beserta ketentuan administrasi.`
         : `\nMohon berkenan menyelesaikan sebelum melewati batas ${p.batasDenda} bulan agar hak layanan tetap lancar.`;
@@ -1219,8 +1625,8 @@
         `Assalamu'alaikum ${a.namaLengkap}.\n\n` +
         `Izin mengingatkan secara kekeluargaan terkait iuran Seksi Kematian RW 12:\n` +
         `• No. Kartu: ${a.noKartu}\n` +
-        `• Lunas Terakhir: ${a.bulanLunasLabel}\n` +
-        `• Tunggakan: ${a.jmlTunggakanBln} bulan (${rp(a.jmlTunggakanBln * p.nominalIuran)})` +
+        `• Lunas Terakhir: ${a.bulanLunasLabel || '-'}\n` +
+        `• Belum Terbayar: ${rincianTunggak} (${rp(a.jmlTunggakanBln * p.nominalIuran)})` +
         `${tambahanDenda}\n\n` +
         `Bila sudah dibayarkan atau ada kekeliruan pencatatan, mohon kabari kami ya. Terima kasih.\n— Kolektor ${a.rt} RW 12`
       );
@@ -1228,22 +1634,26 @@
     }
 
     function buatKartuWargaHtml(a) {
-      const badgeLbl = a.level === 'merah'
-        ? `Tunggakan ${a.jmlTunggakanBln} Bln (>6 Bln)`
-        : (a.level === 'kuning' ? `Pengingat Bln ke-${a.jmlTunggakanBln}` : 'Lancar');
+      const nonAktif = isNonAktifStatus(a.statusKeanggotaan);
+      const lvl = nonAktif ? 'abu' : a.level;
+      const badgeLbl = nonAktif
+        ? a.statusKeanggotaan
+        : (lvl === 'merah'
+            ? `Tunggak ${a.jmlTunggakanBln} Bln (>6 Bln)`
+            : (lvl === 'kuning' ? `Pengingat Bln ke-${a.jmlTunggakanBln}` : 'Lancar'));
 
       return `
-        <article class="member-item lvl-${escHtml(a.level)}">
+        <article class="member-item lvl-${escHtml(lvl)}">
           <div class="member-top">
             <div>
               <div class="member-name">${escHtml(a.namaLengkap)}</div>
-              <div class="member-sub">${escHtml(a.noKartu)} • ${escHtml(a.rt)} • Lunas: <strong>${escHtml(a.bulanLunasLabel)}</strong></div>
+              <div class="member-sub">${escHtml(a.noKartu)} &bull; ${escHtml(a.rt)} &bull; Lunas: <strong>${escHtml(a.bulanLunasLabel || '-')}</strong></div>
             </div>
-            <span class="badge badge-${escHtml(a.level)}">${escHtml(badgeLbl)}</span>
+            <span class="badge badge-${escHtml(lvl)}">${escHtml(badgeLbl)}</span>
           </div>
           <div class="member-actions">
-            <button type="button" class="btn btn-gold btn-sm" onclick="pilihUntukBayar('${escHtml(a.idUnik)}')">Catat Bayar</button>
-            ${a.jmlTunggakanBln > 0 ? `<a href="${buatLinkWaPengingat(a)}" target="_blank" rel="noopener" class="btn btn-wa btn-sm">WA Pengingat</a>` : ''}
+            ${!nonAktif ? `<button type="button" class="btn btn-gold btn-sm" onclick="pilihUntukBayar('${escHtml(a.idUnik)}')">Catat Bayar</button>` : ''}
+            ${(!nonAktif && a.jmlTunggakanBln > 0) ? `<a href="${buatLinkWaPengingat(a)}" target="_blank" rel="noopener" class="btn btn-wa btn-sm">WA Pengingat</a>` : ''}
           </div>
         </article>
       `;
@@ -1252,11 +1662,11 @@
     function renderPrioritas() {
       const box = document.getElementById('listPrioritas');
       const list = (STATE.data?.anggota || [])
-        .filter(a => a.level === 'merah' || a.level === 'kuning')
+        .filter(a => !isNonAktifStatus(a.statusKeanggotaan) && (a.level === 'merah' || a.level === 'kuning'))
         .sort((x, y) => y.jmlTunggakanBln - x.jmlTunggakanBln);
 
       if (list.length === 0) {
-        box.innerHTML = '<div class="alert alert-ok" style="margin:0;">Alhamdulillah, seluruh warga di wilayah ini dalam status lancar.</div>';
+        box.innerHTML = '<div class="alert alert-ok" style="margin:0;">Alhamdulillah, seluruh warga aktif di wilayah ini dalam status lancar.</div>';
         return;
       }
       box.innerHTML = list.slice(0, 6).map(buatKartuWargaHtml).join('');
@@ -1275,9 +1685,10 @@
       const qDigits = q.replace(/[^0-9]/g, '');
 
       const filtered = (STATE.data?.anggota || []).filter(a => {
-        if (STATE.filterWarga === 'pengingat' && a.level !== 'kuning' && a.level !== 'merah') return false;
-        if (STATE.filterWarga === 'merah' && a.level !== 'merah') return false;
-        if (STATE.filterWarga === 'hijau' && a.level !== 'hijau') return false;
+        const nonAktif = isNonAktifStatus(a.statusKeanggotaan);
+        if (STATE.filterWarga === 'pengingat' && (nonAktif || (a.level !== 'kuning' && a.level !== 'merah'))) return false;
+        if (STATE.filterWarga === 'merah' && (nonAktif || a.level !== 'merah')) return false;
+        if (STATE.filterWarga === 'hijau' && (nonAktif || a.level !== 'hijau')) return false;
 
         if (!q) return true;
         const namaCocok = a.namaLengkap.toLowerCase().includes(q);
@@ -1299,21 +1710,39 @@
       const tbody = document.getElementById('tbodyRiwayat');
       const list = STATE.data?.transaksiTerbaru || [];
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Belum ada riwayat setoran tercatat.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Belum ada riwayat setoran tercatat.</td></tr>';
         return;
       }
+
+      // Peta cepat nama warga dari daftar anggota
+      const petaNama = {};
+      (STATE.data?.anggota || []).forEach(a => {
+        petaNama[a.idUnik] = a.namaLengkap;
+        petaNama[a.noKartu] = a.namaLengkap;
+      });
 
       tbody.innerHTML = list.map(tx => {
         const st = String(tx.statusVerifikasi || '').toLowerCase();
         const badgeCls = st === 'terverifikasi' ? 'badge-hijau' : (st === 'ditolak' ? 'badge-merah' : 'badge-kuning');
+        const namaWarga = petaNama[tx.idUnik] || petaNama[tx.noKartu] || '';
+        const periodeRamah = formatPeriodeRiwayat(tx.periodeBulan, tx.jumlahBulan);
+
         return `
           <tr>
-            <td><strong>${escHtml(tx.tglBayarFisik)}</strong></td>
-            <td>${escHtml(tx.noKartu)}</td>
-            <td>${escHtml(tx.periodeBulan)} (${tx.jumlahBulan} bln)</td>
+            <td>
+              <strong>${escHtml(formatTanggalId(tx.tglBayarFisik))}</strong>
+              <div style="font-size:0.74rem; color:var(--text-muted);">Input: ${escHtml(tx.tglInput)}</div>
+            </td>
+            <td>
+              ${namaWarga ? `<strong>${escHtml(namaWarga)}</strong><br>` : ''}
+              <span style="font-size:0.78rem; color:var(--text-muted);">${escHtml(tx.noKartu)}</span>
+            </td>
+            <td>
+              <strong>${escHtml(periodeRamah)}</strong>
+              ${tx.catatan ? `<div style="font-size:0.75rem; color:var(--text-muted);">${escHtml(tx.catatan)}</div>` : ''}
+            </td>
             <td><strong>${rp(tx.nominal)}</strong></td>
             <td><span class="badge ${badgeCls}">${escHtml(tx.statusVerifikasi)}</span></td>
-            <td style="font-size:0.78rem; color:var(--text-muted);">${escHtml(tx.tglInput)}</td>
           </tr>
         `;
       }).join('');
@@ -1325,11 +1754,6 @@
       const pinBaru = document.getElementById('pinBaru').value.trim();
       const msg = document.getElementById('pinMsg');
       const btn = document.getElementById('btnGantiPin');
-
-      if (MODE_DEMO) {
-        msg.innerHTML = '<div class="alert alert-info">Mode Demo: Tempel URL Web App untuk mengaktifkan ganti PIN di database.</div>';
-        return;
-      }
 
       btn.disabled = true;
       btn.textContent = 'Menyimpan...';
@@ -1353,19 +1777,16 @@
     (function init() {
       document.getElementById('tglBayarFisik').value = hariIniIso();
 
-      if (MODE_DEMO) {
-        document.getElementById('demoBanner').classList.add('show');
-        STATE.token = 'demo-token';
-        STATE.user = { username: 'kol_rt05', namaLengkap: 'Kolektor RT 05 (Demo)', role: 'kolektor', rtTugas: 'RT 05' };
-        tampilkanWorkspace();
-        muatDataKolektor();
-        return;
+      const banner = document.getElementById('sysBanner');
+      if (IS_PLACEHOLDER || IS_DEV_URL) {
+        banner.textContent = 'Peringatan: API_URL belum memakai tautan produksi /exec.';
+        banner.classList.add('show');
       }
 
       try {
         const tok = localStorage.getItem('rw12_token');
         const usr = JSON.parse(localStorage.getItem('rw12_user') || 'null');
-        if (tok && usr) {
+        if (tok && usr && usr.role) {
           STATE.token = tok;
           STATE.user = usr;
           tampilkanWorkspace();
