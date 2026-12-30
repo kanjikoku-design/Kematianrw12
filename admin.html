@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111111" />
+  <title>Panel Admin RW 12 — Seksi Kematian</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-page: #FAF8F4;
+      --bg-surface: #FFFFFF;
+      --bg-dark: #111111;
+      --bg-dark-soft: #1C1A17;
+      --gold: #C89B3C;
+      --gold-light: #E5C158;
+      --gold-soft: #F7EFE0;
+      --text-main: #1E1D1B;
+      --text-muted: #5C574F;
+      --border: #E6DFD1;
+      --green-bg: #E8F5EC;
+      --green-text: #166534;
+      --amber-bg: #FEF3C7;
+      --amber-text: #92400E;
+      --red-bg: #FEE2E2;
+      --red-text: #991B1B;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 10px rgba(17, 17, 17, 0.05);
+      --shadow-md: 0 10px 28px rgba(17, 17, 17, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding-bottom: 5.5rem;
+      overflow-x: hidden;
+    }
+
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .demo-banner {
+      display: none;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-bottom: 1px solid #F59E0B;
+      padding: 0.55rem 1rem;
+      font-size: 0.82rem;
+      text-align: center;
+      font-weight: 600;
+    }
+    .demo-banner.show { display: block; }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      min-height: 4.1rem;
+      padding: 0.45rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1.5px solid var(--gold);
+      background: #0B0B0B;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .brand-logo img, .brand-logo svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 0.74rem;
+      color: #D4CEC3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .desktop-nav { display: none; align-items: center; gap: 0.2rem; }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: #E5E0D8;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.46rem 0.8rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .nav-btn:hover { background: rgba(229, 193, 88, 0.14); color: var(--gold-light); }
+    .nav-btn.active { background: var(--gold); color: #111111; }
+
+    .count-pill {
+      background: #DC2626;
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.08rem 0.42rem;
+      border-radius: 999px;
+    }
+    .nav-btn.active .count-pill { background: #111111; color: var(--gold-light); }
+
+    .header-actions { display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0; }
+    .btn-pill {
+      background: transparent;
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.36rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-pill:hover { background: var(--gold); color: #111111; }
+
+    /* ===== BOTTOM NAV MOBILE (5 MENU) ===== */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: var(--bg-dark);
+      border-top: 1.5px solid var(--gold);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 0.35rem 0.15rem calc(0.35rem + env(safe-area-inset-bottom));
+    }
+    .bottom-nav button {
+      background: transparent;
+      border: none;
+      color: #C9C2B6;
+      font-family: inherit;
+      font-size: 0.67rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.18rem;
+      padding: 0.3rem 0.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      position: relative;
+    }
+    .bottom-nav button svg { width: 19px; height: 19px; }
+    .bottom-nav button.active { color: var(--gold-light); background: rgba(229, 193, 88, 0.12); }
+    .mob-dot {
+      position: absolute;
+      top: 2px;
+      right: 16%;
+      background: #DC2626;
+      color: #FFFFFF;
+      font-size: 0.62rem;
+      font-weight: 700;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      padding: 0 3px;
+    }
+
+    /* ===== AUTH SCREEN ===== */
+    .auth-screen {
+      max-width: 430px;
+      margin: 2.5rem auto;
+      padding: 0 1rem;
+    }
+    .auth-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+    .auth-card h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.4rem;
+      margin: 0 0 0.35rem;
+    }
+
+    /* ===== TOP BANNER & STATS ===== */
+    .top-bar {
+      background: linear-gradient(145deg, #111111 0%, #241F18 100%);
+      color: #FFFFFF;
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.2rem;
+      margin: 1rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .top-bar h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.2rem, 3vw, 1.55rem);
+      margin: 0 0 0.15rem;
+      color: var(--gold-light);
+    }
+    .top-bar p { margin: 0; font-size: 0.84rem; color: #DCD6CA; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-bottom: 1rem; }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-card.dark { background: #171512; color: #FFFFFF; border-color: var(--gold); }
+    .stat-label { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; }
+    .stat-card.dark .stat-label { color: #D8D0C3; }
+    .stat-val {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      margin-top: 0.15rem;
+      color: var(--bg-dark);
+    }
+    .stat-card.dark .stat-val { color: var(--gold-light); }
+    .stat-note { font-size: 0.73rem; color: var(--text-muted); margin-top: 0.15rem; }
+    .stat-card.dark .stat-note { color: #C2B9A9; }
+
+    /* ===== CARDS & TABS ===== */
+    .tab-panel { display: none; padding-bottom: 2rem; }
+    .tab-panel.active { display: block; }
+
+    .sub-tabs {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .sub-tab-btn {
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .sub-tab-btn.active { background: var(--bg-dark); color: var(--gold-light); border-color: var(--gold); }
+    .sub-pane { display: none; }
+    .sub-pane.active { display: block; }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1rem;
+    }
+    .card-accent { border-top: 4px solid var(--gold); }
+    .card h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.15rem;
+      margin: 0 0 0.3rem;
+      color: var(--bg-dark);
+    }
+
+    /* ===== FORMS & BUTTONS ===== */
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 0.8rem; }
+    .form-group { margin-bottom: 0.8rem; }
+    .form-grid .form-group { margin-bottom: 0; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .form-help { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.22rem; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .textarea { resize: vertical; min-height: 78px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.68rem 1rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-sm { padding: 0.42rem 0.72rem; font-size: 0.78rem; }
+    .btn-gold { background: var(--gold); color: #111111; }
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-dark { background: var(--bg-dark); color: var(--gold-light); border: 1px solid var(--gold); }
+    .btn-ok { background: #16A34A; color: #FFFFFF; }
+    .btn-ok:hover { background: #15803D; }
+    .btn-danger { background: var(--red-bg); color: var(--red-text); border: 1px solid #FCA5A5; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text-main); }
+
+    /* ===== BADGES & ALERTS ===== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.2rem 0.58rem;
+      border-radius: 999px;
+    }
+    .badge-hijau { background: var(--green-bg); color: var(--green-text); }
+    .badge-kuning { background: var(--amber-bg); color: var(--amber-text); }
+    .badge-merah { background: var(--red-bg); color: var(--red-text); }
+    .badge-abu { background: #E5E7EB; color: #374151; }
+    .badge-gold { background: var(--gold-soft); color: #7A5812; border: 1px solid #E7D19A; }
+
+    .alert {
+      padding: 0.8rem 0.95rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      margin-bottom: 0.85rem;
+    }
+    .alert-ok { background: var(--green-bg); color: var(--green-text); border: 1px solid #86EFAC; }
+    .alert-err { background: var(--red-bg); color: var(--red-text); border: 1px solid #FCA5A5; }
+    .alert-info { background: var(--gold-soft); color: #6E4F0E; border: 1px solid #E4C983; }
+
+    /* ===== LISTS & ITEMS ===== */
+    .item-list { display: grid; gap: 0.75rem; }
+    .item-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .item-card.pending { border-left: 5px solid #D97706; background: #FFFDF8; }
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .item-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+    /* ===== TABLE ===== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 600px; }
+    th, td { padding: 0.65rem 0.72rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-dark); color: var(--gold-light); font-size: 0.77rem; }
+    tr:last-child td { border-bottom: none; }
+
+    /* ===== TPU GRID ===== */
+    .tpu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .tpu-tile {
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.5rem;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid transparent;
+      font-family: inherit;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+    .tpu-tile:hover { transform: translateY(-2px); }
+    .tpu-tile.kosong { background: var(--green-bg); color: var(--green-text); border-color: #86EFAC; }
+    .tpu-tile.terisi { background: #1C1A17; color: var(--gold-light); border-color: var(--gold); }
+    .tpu-tile.selected { box-shadow: 0 0 0 3px var(--gold); }
+    .tpu-code { font-weight: 700; font-size: 0.95rem; }
+    .tpu-sub { font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 0.15rem; opacity: 0.9; }
+
+    .filter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 1.5rem; }
+      .desktop-nav { display: flex; }
+      .bottom-nav { display: none; }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .form-grid { grid-template-columns: repeat(2, 1fr); }
+      .filter-row { flex-direction: row; align-items: center; }
+      .filter-row .input { max-width: 300px; }
+      .filter-row .select { max-width: 170px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="demoBanner" class="demo-banner" role="status">
+    Mode Pratinjau Admin — Tempel URL Web App <code>/exec</code> di konstanta <code>API_URL</code> agar tersambung ke Google Sheets.
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <img src="logo.png" alt="Logo Seksi Kematian RW 12" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <svg viewBox="0 0 120 120" style="display:none;" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="57" fill="#0B0B0B" stroke="#C89B3C" stroke-width="3.5"/>
+            <path d="M60 24 C69 36 70 46 60 55 C50 46 51 36 60 24 Z" fill="none" stroke="#C89B3C" stroke-width="5.5" stroke-linejoin="round"/>
+            <path d="M60 55 L60 92" stroke="#C89B3C" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M51 60 C35 52 28 66 36 78 L51 91 Z" fill="none" stroke="#C89B3C" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M69 60 C85 52 92 66 84 78 L69 91 Z" fill="none" stroke="#C89B3C" stroke-width="5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Panel Admin RW 12</div>
+          <div class="brand-sub" id="hdrAdminInfo">Pengurus Inti Seksi Kematian</div>
+        </div>
+      </a>
+
+      <nav id="desktopNav" class="desktop-nav hidden" aria-label="Menu admin">
+        <button class="nav-btn active" data-tab="verif" onclick="pindahTab('verif')">
+          Verifikasi <span id="badgePendingDesk" class="count-pill hidden">0</span>
+        </button>
+        <button class="nav-btn" data-tab="anggota" onclick="pindahTab('anggota')">Anggota</button>
+        <button class="nav-btn" data-tab="kas" onclick="pindahTab('kas')">Kas</button>
+        <button class="nav-btn" data-tab="tpu" onclick="pindahTab('tpu')">TPU Wakaf</button>
+        <button class="nav-btn" data-tab="lainnya" onclick="pindahTab('lainnya')">Ucapan &amp; Sistem</button>
+      </nav>
+
+      <div class="header-actions">
+        <a href="kolektor.html" class="btn-pill">Kolektor</a>
+        <a href="index.html" class="btn-pill">Publik</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== LAYAR LOGIN ADMIN ==================== -->
+  <section id="authScreen" class="auth-screen hidden" aria-labelledby="authTitle">
+    <div class="auth-card">
+      <h1 id="authTitle">Masuk Panel Admin RW 12</h1>
+      <p style="margin:0 0 1rem; font-size:0.86rem; color:var(--text-muted);">
+        Khusus akun berhak akses <strong>Admin</strong> (Ketua / Sekretaris / Bendahara RW 12).
+      </p>
+      <form id="formLoginGate" onsubmit="loginAdmin(event)">
+        <div class="form-group">
+          <label for="gateUser">Username Admin</label>
+          <input id="gateUser" class="input" type="text" autocomplete="username" placeholder="Contoh: admin_rw12" required />
+        </div>
+        <div class="form-group">
+          <label for="gatePin">PIN Akses</label>
+          <input id="gatePin" class="input" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Masukkan PIN" required />
+        </div>
+        <div id="gateMsg"></div>
+        <button type="submit" id="btnGateSubmit" class="btn btn-dark" style="width:100%;">Masuk Panel Admin</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== AREA KERJA ADMIN ==================== -->
+  <main id="appShell" class="container hidden">
+    <div class="top-bar">
+      <div>
+        <h1>Kendali Operasional RW 12</h1>
+        <p id="subInfoAdmin">Memuat ringkasan sistem...</p>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button type="button" class="btn btn-gold btn-sm" onclick="muatDataAdmin()">Segarkan Data</button>
+      </div>
+    </div>
+
+    <div id="globalMsg"></div>
+
+    <!-- 4 Kartu Ringkasan -->
+    <div class="grid-4" aria-label="Ringkasan admin">
+      <div class="stat-card">
+        <div class="stat-label">Menunggu Verifikasi</div>
+        <div class="stat-val" id="sumPending" style="color:var(--amber-text);">-</div>
+        <div class="stat-note">Setoran kolektor RT</div>
+      </div>
+      <div class="stat-card dark">
+        <div class="stat-label">Saldo Kas Layanan</div>
+        <div class="stat-val" id="sumSaldo">-</div>
+        <div class="stat-note" id="sumKasSub">Masuk / Keluar</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Anggota</div>
+        <div class="stat-val" id="sumAnggota">-</div>
+        <div class="stat-note" id="sumAnggotaSub">Lancar &amp; perhatian</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Petak TPU Wakaf</div>
+        <div class="stat-val" id="sumTpu">-</div>
+        <div class="stat-note" id="sumTpuSub">Siap pakai / terisi</div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: VERIFIKASI SETORAN ==================== -->
+    <section id="tab-verif" class="tab-panel active">
+      <article class="card card-accent">
+        <h2>Antrean Verifikasi Setoran Kolektor</h2>
+        <p style="margin:0 0 0.9rem; font-size:0.85rem; color:var(--text-muted);">
+          Saat disetujui, status berubah menjadi <strong>Terverifikasi</strong> dan nominal otomatis dicatat sebagai pemasukan di tab <code>Kas_Layanan</code>. Jika ditolak, bulan lunas anggota otomatis dikembalikan.
+        </p>
+        <div id="listMenunggu" class="item-list"></div>
+      </article>
+
+      <article class="card">
+        <h2>Riwayat Transaksi Iuran Terbaru</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID / Tgl Bayar</th>
+                <th>No. Kartu</th>
+                <th>RT</th>
+                <th>Periode</th>
+                <th>Nominal</th>
+                <th>Kolektor</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyAllTx"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: KELOLA DATA ANGGOTA ==================== -->
+    <section id="tab-anggota" class="tab-panel">
+      <article class="card card-accent">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+          <h2 id="judulFormAnggota" style="margin:0;">Tambah / Edit Anggota RW 12</h2>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetFormAnggota()">Reset Form</button>
+        </div>
+
+        <form id="formAnggota" onsubmit="simpanAnggota(event)">
+          <input type="hidden" id="angIdUnik" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="angNoKartu">No. Kartu (Format SS-RRNNN-MMYY)</label>
+              <input id="angNoKartu" class="input" type="text" placeholder="Contoh: 05-05003-0226" required oninput="previewKodeKartu()" />
+              <div id="previewKartuBox" class="form-help">01 Ketua • 02 Sekretaris • 03 Bendahara • 04 Tim • 05 Anggota</div>
+            </div>
+            <div class="form-group">
+              <label for="angNama">Nama Lengkap KK</label>
+              <input id="angNama" class="input" type="text" placeholder="Nama lengkap kepala keluarga" required />
+            </div>
+            <div class="form-group">
+              <label for="angInisial">Inisial Publik (Opsional — Otomatis bila kosong)</label>
+              <input id="angInisial" class="input" type="text" placeholder="Contoh: Bpk. A. S." />
+            </div>
+            <div class="form-group">
+              <label for="angHp">Nomor WhatsApp (Format 628xxx)</label>
+              <input id="angHp" class="input" type="tel" inputmode="numeric" placeholder="62812xxxxxxxx" />
+            </div>
+            <div class="form-group">
+              <label for="angStatus">Status Keanggotaan</label>
+              <select id="angStatus" class="select">
+                <option value="Aktif">Aktif</option>
+                <option value="Tunggakan >6 Bln">Tunggakan &gt;6 Bln</option>
+                <option value="Pindah">Pindah</option>
+                <option value="Nonaktif">Nonaktif</option>
+                <option value="Wafat">Wafat</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="angBulanLunas">Bulan Lunas Terakhir (YYYY-MM)</label>
+              <input id="angBulanLunas" class="input" type="month" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:0.8rem;">
+            <label for="angCatatan">Catatan (Opsional)</label>
+            <input id="angCatatan" class="input" type="text" placeholder="Keterangan tambahan alamat/status" />
+          </div>
+          <div id="angMsg"></div>
+          <button type="submit" id="btnSimpanAnggota" class="btn btn-gold">Simpan Data Anggota</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <h2>Daftar Anggota Terdaftar</h2>
+        <div class="filter-row">
+          <input id="cariAnggota" class="input" type="search" placeholder="Cari nama, inisial, atau nomor kartu..." oninput="renderDaftarAnggota()" />
+          <select id="filterRtAnggota" class="select" onchange="renderDaftarAnggota()" aria-label="Filter RT">
+            <option value="">Semua RT</option>
+          </select>
+          <select id="filterLvlAnggota" class="select" onchange="renderDaftarAnggota()" aria-label="Filter status">
+            <option value="">Semua Status</option>
+            <option value="hijau">Lancar</option>
+            <option value="kuning">Pengingat (4–6 bln)</option>
+            <option value="merah">&gt;6 Bln (Denda)</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No. Kartu / Jabatan</th>
+                <th>Nama &amp; RT</th>
+                <th>Lunas Terakhir</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyAnggota"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 3: KAS LAYANAN ==================== -->
+    <section id="tab-kas" class="tab-panel">
+      <div class="grid-2">
+        <article class="card card-accent">
+          <h2>Catat Transaksi Kas Manual</h2>
+          <p style="margin:0 0 0.9rem; font-size:0.84rem; color:var(--text-muted);">
+            Gunakan untuk mencatat pemasukan non-anggota (Rp2.500.000), donasi subsidi silang, atau pengeluaran ambulans, pemulasaran, dan insentif kolektor.
+          </p>
+          <form id="formKas" onsubmit="simpanKas(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="kasTgl">Tanggal</label>
+                <input id="kasTgl" class="input" type="date" required />
+              </div>
+              <div class="form-group">
+                <label for="kasJenis">Jenis Arus Kas</label>
+                <select id="kasJenis" class="select" required>
+                  <option value="Masuk">Masuk (+)</option>
+                  <option value="Keluar">Keluar (-)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid" style="margin-top:0.8rem;">
+              <div class="form-group">
+                <label for="kasKategori">Kategori</label>
+                <select id="kasKategori" class="select">
+                  <option value="Setoran Iuran RT">Setoran Iuran RT</option>
+                  <option value="Layanan Non-Anggota">Layanan Non-Anggota</option>
+                  <option value="Donasi / Orang Tua Asuh">Donasi / Orang Tua Asuh</option>
+                  <option value="Operasional Ambulans">Operasional Ambulans</option>
+                  <option value="Perlengkapan Pemulasaran">Perlengkapan Pemulasaran</option>
+                  <option value="Insentif Kolektor">Insentif Kolektor</option>
+                  <option value="Perawatan TPU Wakaf">Perawatan TPU Wakaf</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="kasNominal">Nominal (Rp)</label>
+                <input id="kasNominal" class="input" type="number" min="500" step="500" placeholder="Contoh: 150000" required />
+              </div>
+            </div>
+            <div class="form-group" style="margin-top:0.8rem;">
+              <label for="kasUraian">Uraian Transaksi</label>
+              <input id="kasUraian" class="input" type="text" placeholder="Keterangan singkat dan jelas" required />
+            </div>
+            <div id="kasMsg"></div>
+            <button type="submit" id="btnSimpanKas" class="btn btn-gold" style="width:100%;">Simpan Catatan Kas</button>
+          </form>
+        </article>
+
+        <article class="card card-accent">
+          <h2>Ringkasan Arus Kas</h2>
+          <div class="item-list">
+            <div class="item-card">
+              <div class="stat-label">Total Pemasukan</div>
+              <div class="stat-val" id="kasTotalMasuk" style="color:var(--green-text);">Rp0</div>
+            </div>
+            <div class="item-card">
+              <div class="stat-label">Total Pengeluaran</div>
+              <div class="stat-val" id="kasTotalKeluar" style="color:var(--red-text);">Rp0</div>
+            </div>
+            <div class="item-card" style="background:#171512; color:#FFFFFF; border-color:var(--gold);">
+              <div class="stat-label" style="color:#D8D0C3;">Saldo Akhir Kas Layanan RW 12</div>
+              <div class="stat-val" id="kasSaldoAkhir" style="color:var(--gold-light);">Rp0</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <article class="card">
+        <h2>Buku Kas Terbaru</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Kategori</th>
+                <th>Uraian</th>
+                <th>Masuk</th>
+                <th>Keluar</th>
+                <th>Petugas</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyKas"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 4: PETA GRID TPU WAKAF ==================== -->
+    <section id="tab-tpu" class="tab-panel">
+      <div class="grid-2">
+        <article class="card card-accent">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+            <h2 style="margin:0;">Peta Grid Blok TPU Wakaf RW 12</h2>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetFormTpu()">+ Blok Baru</button>
+          </div>
+          <p style="margin:0 0 0.8rem; font-size:0.83rem; color:var(--text-muted);">
+            Ketuk salah satu petak makam untuk melihat atau memperbarui data. <strong>Hijau</strong> = Kosong (siap pakai), <strong>Hitam-Emas</strong> = Terisi.
+          </p>
+          <div id="tpuGridBox" class="tpu-grid"></div>
+        </article>
+
+        <article class="card card-accent">
+          <h2 id="judulFormTpu">Detail / Tambah Petak Makam</h2>
+          <form id="formTpu" onsubmit="simpanTpu(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="tpuKode">Kode Blok (Contoh: A-01, B-04)</label>
+                <input id="tpuKode" class="input" type="text" placeholder="A-04" required />
+              </div>
+              <div class="form-group">
+                <label for="tpuStatus">Status Lahan</label>
+                <select id="tpuStatus" class="select">
+                  <option value="Kosong">Kosong (Siap Pakai)</option>
+                  <option value="Terisi">Terisi</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="tpuNama">Nama Almarhum / Almarhumah</label>
+                <input id="tpuNama" class="input" type="text" placeholder="Kosongkan jika lahan belum terisi" />
+              </div>
+              <div class="form-group">
+                <label for="tpuRt">RT</label>
+                <input id="tpuRt" class="input" type="text" placeholder="Contoh: RT 05" />
+              </div>
+              <div class="form-group">
+                <label for="tpuTgl">Tanggal Wafat</label>
+                <input id="tpuTgl" class="input" type="date" />
+              </div>
+              <div class="form-group">
+                <label for="tpuStatusAng">Status Layanan</label>
+                <select id="tpuStatusAng" class="select">
+                  <option value="">-- Pilih --</option>
+                  <option value="Anggota Aktif">Anggota Aktif</option>
+                  <option value="Anggota (Pelunasan Denda)">Anggota (Pelunasan Denda)</option>
+                  <option value="Non-Anggota">Non-Anggota (Rp2.500.000)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="tpuWaris">Nama Ahli Waris</label>
+                <input id="tpuWaris" class="input" type="text" placeholder="Nama kontak keluarga" />
+              </div>
+              <div class="form-group">
+                <label for="tpuHpWaris">No. HP Ahli Waris</label>
+                <input id="tpuHpWaris" class="input" type="tel" inputmode="numeric" placeholder="628xxx" />
+              </div>
+            </div>
+            <div class="form-grid" style="margin-top:0.8rem;">
+              <div class="form-group">
+                <label for="tpuPetugas">Petugas Lapangan</label>
+                <input id="tpuPetugas" class="input" type="text" placeholder="Misal: Tim RW 12" />
+              </div>
+              <div class="form-group">
+                <label for="tpuCatatan">Patokan Lokasi / Catatan</label>
+                <input id="tpuCatatan" class="input" type="text" placeholder="Misal: Dekat gapura utara" />
+              </div>
+            </div>
+            <div id="tpuMsg" style="margin-top:0.8rem;"></div>
+            <button type="submit" id="btnSimpanTpu" class="btn btn-gold" style="width:100%; margin-top:0.5rem;">Simpan Data Petak Makam</button>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: UCAPAN, PENGATURAN, LOG & AKUN ==================== -->
+    <section id="tab-lainnya" class="tab-panel">
+      <div class="sub-tabs" role="tablist">
+        <button class="sub-tab-btn active" onclick="pindahSub('ucapan', this)">Ucapan Keluarga</button>
+        <button class="sub-tab-btn" onclick="pindahSub('pengaturan', this)">Pengaturan Portal</button>
+        <button class="sub-tab-btn" onclick="pindahSub('log', this)">Log Audit</button>
+        <button class="sub-tab-btn" onclick="pindahSub('akun', this)">Ganti PIN &amp; Keluar</button>
+      </div>
+
+      <!-- Sub 1: Ucapan Keluarga -->
+      <div id="sub-ucapan" class="sub-pane active">
+        <div class="grid-2">
+          <article class="card card-accent">
+            <h2>Tambah Ucapan Keluarga (Terkurasi)</h2>
+            <form id="formUcapan" onsubmit="simpanUcapanBaru(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="ucpNama">Nama Tampil (Samarkan Inisial)</label>
+                  <input id="ucpNama" class="input" type="text" placeholder="Contoh: Keluarga Alm. Bpk. H. S." required />
+                </div>
+                <div class="form-group">
+                  <label for="ucpRt">Wilayah RT</label>
+                  <input id="ucpRt" class="input" type="text" placeholder="Contoh: RT 05" required />
+                </div>
+              </div>
+              <div class="form-group" style="margin-top:0.8rem;">
+                <label for="ucpPesan">Isi Ucapan / Kesan Penanganan</label>
+                <textarea id="ucpPesan" class="textarea" placeholder="Tulis pesan ucapan dari keluarga..." required></textarea>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="ucpIzin">Sudah Ada Izin Keluarga?</label>
+                  <select id="ucpIzin" class="select">
+                    <option value="Ya">Ya (Sudah diizinkan)</option>
+                    <option value="Belum">Belum</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="ucpStatus">Status Tayang</label>
+                  <select id="ucpStatus" class="select">
+                    <option value="Tayang">Tayang di Beranda Publik</option>
+                    <option value="Disembunyikan">Disembunyikan (Draf)</option>
+                  </select>
+                </div>
+              </div>
+              <div id="ucpMsg" style="margin-top:0.8rem;"></div>
+              <button type="submit" id="btnSimpanUcapan" class="btn btn-gold" style="width:100%; margin-top:0.5rem;">Simpan Ucapan</button>
+            </form>
+          </article>
+
+          <article class="card card-accent">
+            <h2>Moderasi Ucapan Publik</h2>
+            <div id="listUcapan" class="item-list"></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Sub 2: Pengaturan Portal -->
+      <div id="sub-pengaturan" class="sub-pane">
+        <article class="card card-accent">
+          <h2>Pengaturan Portal &amp; Tarif Layanan</h2>
+          <p style="margin:0 0 0.9rem; font-size:0.84rem; color:var(--text-muted);">
+            Perubahan di sini otomatis memperbarui tombol WA darurat, status kesiapan armada, dan ketentuan tarif di halaman publik <code>index.html</code>.
+          </p>
+          <form id="formPengaturan" onsubmit="simpanPengaturan(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="cfgWa">No. WhatsApp Darurat (Format 628xxx)</label>
+                <input id="cfgWa" class="input" type="tel" inputmode="numeric" required />
+              </div>
+              <div class="form-group">
+                <label for="cfgIuran">Iuran Wajib per Bulan (Rp)</label>
+                <input id="cfgIuran" class="input" type="number" required />
+              </div>
+              <div class="form-group">
+                <label for="cfgBatas">Batas Tunggakan Denda (Bulan)</label>
+                <input id="cfgBatas" class="input" type="number" required />
+              </div>
+              <div class="form-group">
+                <label for="cfgDenda">Nominal Denda Administrasi (Rp)</label>
+                <input id="cfgDenda" class="input" type="number" required />
+              </div>
+              <div class="form-group">
+                <label for="cfgNonAng">Tarif Non-Anggota (Rp)</label>
+                <input id="cfgNonAng" class="input" type="number" required />
+              </div>
+              <div class="form-group">
+                <label for="cfgInsentif">Insentif Kolektor (%)</label>
+                <input id="cfgInsentif" class="input" type="number" required />
+              </div>
+              <div class="form-group">
+                <label for="cfgAmbulans">Status Kesiapan Ambulans</label>
+                <input id="cfgAmbulans" class="input" type="text" required />
+              </div>
+              <div class="form-group">
+                <label for="cfgPerlengkapan">Status Stok Perlengkapan</label>
+                <input id="cfgPerlengkapan" class="input" type="text" required />
+              </div>
+            </div>
+            <div id="cfgMsg" style="margin-top:0.85rem;"></div>
+            <button type="submit" id="btnSimpanCfg" class="btn btn-gold" style="margin-top:0.5rem;">Simpan Semua Pengaturan</button>
+          </form>
+        </article>
+      </div>
+
+      <!-- Sub 3: Log Audit -->
+      <div id="sub-log" class="sub-pane">
+        <article class="card card-accent">
+          <h2>Log Aktivitas Audit (60 Terbaru)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Waktu</th>
+                  <th>Akun</th>
+                  <th>Aksi</th>
+                  <th>Detail</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyLog"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <!-- Sub 4: Ganti PIN & Keluar -->
+      <div id="sub-akun" class="sub-pane">
+        <article class="card card-accent" style="max-width:480px;">
+          <h2>Ganti PIN Admin &amp; Logout</h2>
+          <form id="formGantiPin" onsubmit="simpanPinBaru(event)">
+            <div class="form-group">
+              <label for="pinLama">PIN Lama</label>
+              <input id="pinLama" class="input" type="password" inputmode="numeric" required />
+            </div>
+            <div class="form-group">
+              <label for="pinBaru">PIN Baru (minimal 4 karakter)</label>
+              <input id="pinBaru" class="input" type="password" inputmode="numeric" minlength="4" required />
+            </div>
+            <div id="pinMsg"></div>
+            <button type="submit" id="btnGantiPin" class="btn btn-dark" style="width:100%;">Perbarui PIN Admin</button>
+          </form>
+          <hr style="border:none; border-top:1px solid var(--border); margin:1.2rem 0;" />
+          <button type="button" class="btn btn-danger" style="width:100%;" onclick="keluarSesi()">Keluar (Logout)</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAV MOBILE -->
+  <nav id="bottomNav" class="bottom-nav hidden" aria-label="Navigasi cepat admin">
+    <button type="button" class="active" data-tab="verif" onclick="pindahTab('verif')">
+      <span id="badgePendingMob" class="mob-dot hidden">0</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+      <span>Verif</span>
+    </button>
+    <button type="button" data-tab="anggota" onclick="pindahTab('anggota')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      <span>Anggota</span>
+    </button>
+    <button type="button" data-tab="kas" onclick="pindahTab('kas')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      <span>Kas</span>
+    </button>
+    <button type="button" data-tab="tpu" onclick="pindahTab('tpu')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      <span>TPU</span>
+    </button>
+    <button type="button" data-tab="lainnya" onclick="pindahTab('lainnya')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Sistem</span>
+    </button>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI UTAMA: TEMPEL URL WEB APP (/exec) YANG SAMA DENGAN index.html
+    // =========================================================================
+    const API_URL = 'PASTE_URL_WEB_APP_ANDA_DI_SINI';
+    const MODE_DEMO = !API_URL || API_URL.includes('PASTE_URL_WEB_APP');
+
+    const STATE = { token: null, user: null, data: null, selectedTpu: null };
+
+    const DEMO_ADMIN_DATA = {
+      ringkasanKas: { totalMasuk: 250000, totalKeluar: 150000, saldo: 100000 },
+      pengaturan: {
+        NO_WA_DARURAT: '6281200000000', NOMINAL_IURAN: 5000, BATAS_TUNGGAKAN_BLN: 6,
+        NOMINAL_DENDA: 500000, TARIF_NON_ANGGOTA: 2500000, PERSEN_INSENTIF: 10,
+        STATUS_AMBULANS: 'Siaga 24 Jam', STATUS_PERLENGKAPAN: 'Lengkap & Tersedia'
+      },
+      anggota: [
+        { idUnik: 'UID-0001', noKartu: '01-01001-0226', kodeStatus: '01', jabatan: 'Ketua', rt: 'RT 01', inisial: 'Bpk. E. B. A.', namaLengkap: 'Eko Budi Aji', noHp: '6281200000001', tglDaftarMMYY: '0226', statusKeanggotaan: 'Aktif', bulanLunasTerakhir: '2026-12', jmlTunggakanBln: 0, level: 'hijau', catatan: 'Ketua' },
+        { idUnik: 'UID-0003', noKartu: '05-05002-0226', kodeStatus: '05', jabatan: 'Anggota', rt: 'RT 05', inisial: 'Ibu S. R.', namaLengkap: 'Siti Rahmawati', noHp: '6281234567319', tglDaftarMMYY: '0226', statusKeanggotaan: 'Aktif', bulanLunasTerakhir: '2026-07', jmlTunggakanBln: 5, level: 'kuning', catatan: '' }
+      ],
+      transaksiMenunggu: [
+        { idTx: 'TX-202612-8821', tglBayarFisik: '2026-12-29', tglInput: '2026-12-29 20:15', idUnik: 'UID-0003', noKartu: '05-05002-0226', rt: 'RT 05', periodeBulan: '2026-08 s/d 2026-10', jumlahBulan: 3, nominal: 15000, kolektor: 'kol_rt05', statusVerifikasi: 'Menunggu', catatan: 'Tunai' }
+      ],
+      transaksiTerbaru: [
+        { idTx: 'TX-202612-8821', tglBayarFisik: '2026-12-29', tglInput: '2026-12-29 20:15', noKartu: '05-05002-0226', rt: 'RT 05', periodeBulan: '2026-08 s/d 2026-10', jumlahBulan: 3, nominal: 15000, kolektor: 'kol_rt05', statusVerifikasi: 'Menunggu' },
+        { idTx: 'TX-202612-001', tglBayarFisik: '2026-12-05', tglInput: '2026-12-05 19:30', noKartu: '05-05001-0226', rt: 'RT 05', periodeBulan: '2026-10 s/d 2026-12', jumlahBulan: 3, nominal: 15000, kolektor: 'kol_rt05', statusVerifikasi: 'Terverifikasi' }
+      ],
+      kasTerbaru: [
+        { idKas: 'KAS-202612-002', tanggal: '2026-12-10', jenis: 'Keluar', kategori: 'Operasional Ambulans', uraian: 'BBM & servis rutin armada ambulans', masuk: 0, keluar: 150000, dicatatOleh: 'admin_rw12' },
+        { idKas: 'KAS-202612-001', tanggal: '2026-12-06', jenis: 'Masuk', kategori: 'Setoran Iuran RT', uraian: 'Setoran kolektor RT 05 periode Desember', masuk: 250000, keluar: 0, dicatatOleh: 'admin_rw12' }
+      ],
+      tpu: [
+        { kodeBlok: 'A-01', statusLahan: 'Terisi', namaAlmarhum: 'Alm. H. Sutisna', rt: 'RT 05', tglWafat: '2026-08-14', statusAnggota: 'Anggota Aktif', ahliWaris: 'Bpk. Hendra', noHpWaris: '6281200001111', petugas: 'Tim RW 12', catatan: 'Dekat gapura utara' },
+        { kodeBlok: 'A-02', statusLahan: 'Kosong', namaAlmarhum: '', rt: '', tglWafat: '', statusAnggota: '', ahliWaris: '', noHpWaris: '', petugas: '', catatan: 'Siap pakai' },
+        { kodeBlok: 'A-03', statusLahan: 'Kosong', namaAlmarhum: '', rt: '', tglWafat: '', statusAnggota: '', ahliWaris: '', noHpWaris: '', petugas: '', catatan: 'Siap pakai' }
+      ],
+      ucapan: [
+        { idUcapan: 'UCP-001', tanggal: '2026-08-20', namaTampil: 'Keluarga Alm. H. S.', rt: 'RT 05', isiPesan: 'Terima kasih kepada seluruh pengurus Seksi Kematian RW 12 yang sigap membantu.', izinKeluarga: 'Ya', statusTayang: 'Tayang' }
+      ],
+      log: [
+        { timestamp: '2026-12-30 09:00:00', username: 'admin_rw12', role: 'admin', aksi: 'LOGIN', detail: 'Mode Pratinjau Panel Admin RW 12' }
+      ]
+    };
+
+    // =========================================================================
+    // HELPER
+    // =========================================================================
+    function escHtml(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function rp(n) { return 'Rp' + (Number(n) || 0).toLocaleString('id-ID'); }
+
+    function hariIniIso() {
+      const d = new Date();
+      return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (!json.ok) {
+        if (json.code === 'AUTH_EXPIRED' || json.code === 'FORBIDDEN') {
+          hapusSesiLokal();
+          tampilkanLayarLogin(json.error);
+        }
+        throw new Error(json.error || 'Gagal memproses permintaan.');
+      }
+      return json.data;
+    }
+
+    function hapusSesiLokal() {
+      STATE.token = null;
+      STATE.user = null;
+      try {
+        localStorage.removeItem('rw12_token');
+        localStorage.removeItem('rw12_user');
+      } catch (_) {}
+    }
+
+    function notifGlobal(teks, tipe = 'ok') {
+      const box = document.getElementById('globalMsg');
+      box.innerHTML = `<div class="alert alert-${tipe === 'err' ? 'err' : 'ok'}">${escHtml(teks)}</div>`;
+      setTimeout(() => { if (box.textContent === teks) box.innerHTML = ''; }, 5000);
+    }
+
+    // =========================================================================
+    // NAVIGASI & AUTENTIKASI
+    // =========================================================================
+    function pindahTab(nama) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + nama)?.classList.add('active');
+      document.querySelectorAll('[data-tab]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-tab') === nama);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function pindahSub(nama, btnEl) {
+      document.querySelectorAll('.sub-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById('sub-' + nama)?.classList.add('active');
+      document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+    }
+
+    function tampilkanLayarLogin(pesan) {
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('desktopNav').classList.add('hidden');
+      document.getElementById('bottomNav').classList.add('hidden');
+      document.getElementById('authScreen').classList.remove('hidden');
+      if (pesan) {
+        document.getElementById('gateMsg').innerHTML = `<div class="alert alert-err">${escHtml(pesan)}</div>`;
+      }
+    }
+
+    function tampilkanWorkspace() {
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      document.getElementById('desktopNav').classList.remove('hidden');
+      document.getElementById('bottomNav').classList.remove('hidden');
+      document.getElementById('hdrAdminInfo').textContent = STATE.user.namaLengkap;
+    }
+
+    async function loginAdmin(ev) {
+      ev.preventDefault();
+      const username = document.getElementById('gateUser').value.trim();
+      const pin = document.getElementById('gatePin').value.trim();
+      const msg = document.getElementById('gateMsg');
+      const btn = document.getElementById('btnGateSubmit');
+
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa...';
+      msg.innerHTML = '';
+
+      try {
+        if (MODE_DEMO) {
+          STATE.token = 'demo-admin';
+          STATE.user = { username: 'admin_rw12', namaLengkap: 'Ketua Seksi Kematian RW 12 (Demo)', role: 'admin', rtTugas: 'SEMUA' };
+        } else {
+          const data = await apiPost({ action: 'login', username, pin });
+          if (data.user.role !== 'admin') {
+            throw new Error('Akun ini adalah Kolektor RT, bukan Admin. Silakan masuk melalui halaman kolektor.html.');
+          }
+          STATE.token = data.token;
+          STATE.user = data.user;
+          localStorage.setItem('rw12_token', data.token);
+          localStorage.setItem('rw12_user', JSON.stringify(data.user));
+        }
+        tampilkanWorkspace();
+        muatDataAdmin();
+      } catch (err) {
+        msg.innerHTML = `<div class="alert alert-err">${escHtml(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk Panel Admin';
+      }
+    }
+
+    async function keluarSesi() {
+      if (!MODE_DEMO && STATE.token) {
+        try { await apiPost({ action: 'logout', token: STATE.token }); } catch (_) {}
+      }
+      hapusSesiLokal();
+      tampilkanLayarLogin('Anda telah keluar dari Panel Admin.');
+    }
+
+    // =========================================================================
+    // MUAT & RENDER DATA ADMIN
+    // =========================================================================
+    async function muatDataAdmin() {
+      try {
+        if (MODE_DEMO) {
+          STATE.data = JSON.parse(JSON.stringify(DEMO_ADMIN_DATA));
+        } else {
+          STATE.data = await apiPost({ action: 'getAdminData', token: STATE.token });
+        }
+        renderSemua();
+      } catch (err) {
+        notifGlobal(err.message, 'err');
+      }
+    }
+
+    function renderSemua() {
+      const d = STATE.data;
+      if (!d) return;
+
+      const jmlPending = (d.transaksiMenunggu || []).length;
+      const kas = d.ringkasanKas || { totalMasuk: 0, totalKeluar: 0, saldo: 0 };
+      const anggota = d.anggota || [];
+      const tpu = d.tpu || [];
+      const tpuKosong = tpu.filter(t => String(t.statusLahan).toLowerCase() === 'kosong').length;
+      const tpuTerisi = tpu.filter(t => String(t.statusLahan).toLowerCase() === 'terisi').length;
+
+      document.getElementById('subInfoAdmin').textContent =
+        `${STATE.user.namaLengkap} • ${anggota.length} KK terdaftar • ${jmlPending} setoran menunggu verifikasi`;
+
+      document.getElementById('sumPending').textContent = jmlPending + ' Tx';
+      document.getElementById('sumSaldo').textContent = rp(kas.saldo);
+      document.getElementById('sumKasSub').textContent = `Masuk ${rp(kas.totalMasuk)} • Keluar ${rp(kas.totalKeluar)}`;
+      document.getElementById('sumAnggota').textContent = anggota.length + ' KK';
+      document.getElementById('sumAnggotaSub').textContent =
+        `${anggota.filter(a => a.level === 'hijau').length} lancar • ${anggota.filter(a => a.level !== 'hijau').length} pengingat/denda`;
+      document.getElementById('sumTpu').textContent = tpuKosong + ' Kosong';
+      document.getElementById('sumTpuSub').textContent = `${tpuTerisi} terisi dari ${tpu.length} petak`;
+
+      // Badge pending
+      ['badgePendingDesk', 'badgePendingMob'].forEach(id => {
+        const el = document.getElementById(id);
+        el.textContent = jmlPending;
+        el.classList.toggle('hidden', jmlPending === 0);
+      });
+
+      // Isi opsi filter RT anggota
+      const selRt = document.getElementById('filterRtAnggota');
+      const curRt = selRt.value;
+      const daftarRT = [...new Set(anggota.map(a => a.rt).filter(Boolean))].sort();
+      selRt.innerHTML = '<option value="">Semua RT</option>' +
+        daftarRT.map(rt => `<option value="${escHtml(rt)}">${escHtml(rt)}</option>`).join('');
+      selRt.value = curRt;
+
+      renderVerifikasi();
+      renderDaftarAnggota();
+      renderKas();
+      renderTpuGrid();
+      renderUcapan();
+      isiFormPengaturan();
+      renderLog();
+    }
+
+    // =========================================================================
+    // 1. VERIFIKASI SETORAN
+    // =========================================================================
+    function renderVerifikasi() {
+      const box = document.getElementById('listMenunggu');
+      const pending = STATE.data?.transaksiMenunggu || [];
+
+      if (pending.length === 0) {
+        box.innerHTML = '<div class="alert alert-ok" style="margin:0;">Tidak ada antrean setoran. Seluruh setoran kolektor sudah terverifikasi.</div>';
+      } else {
+        box.innerHTML = pending.map(tx => `
+          <div class="item-card pending">
+            <div class="item-head">
+              <div>
+                <strong>${escHtml(tx.noKartu)}</strong> <span class="badge badge-gold">${escHtml(tx.rt)}</span>
+                <div style="font-size:0.83rem; color:var(--text-muted); margin-top:0.2rem;">
+                  Periode: <strong>${escHtml(tx.periodeBulan)}</strong> (${tx.jumlahBulan} bln) • Tgl Bayar Fisik: <strong>${escHtml(tx.tglBayarFisik)}</strong>
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-muted);">
+                  Kolektor: ${escHtml(tx.kolektor)} • ID: <code>${escHtml(tx.idTx)}</code> ${tx.catatan ? '• ' + escHtml(tx.catatan) : ''}
+                </div>
+              </div>
+              <div style="font-size:1.1rem; font-weight:700; color:var(--bg-dark);">${rp(tx.nominal)}</div>
+            </div>
+            <div class="item-actions">
+              <button type="button" class="btn btn-ok btn-sm" onclick="aksiVerifikasi('${escHtml(tx.idTx)}')">Setujui &amp; Masuk Kas</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="aksiTolak('${escHtml(tx.idTx)}')">Tolak &amp; Kembalikan</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const tbody = document.getElementById('tbodyAllTx');
+      const allTx = STATE.data?.transaksiTerbaru || [];
+      tbody.innerHTML = allTx.length === 0
+        ? '<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Belum ada transaksi.</td></tr>'
+        : allTx.map(tx => {
+            const st = String(tx.statusVerifikasi || '').toLowerCase();
+            const cls = st === 'terverifikasi' ? 'badge-hijau' : (st === 'ditolak' ? 'badge-merah' : 'badge-kuning');
+            return `
+              <tr>
+                <td><strong>${escHtml(tx.tglBayarFisik)}</strong><br><span style="font-size:0.74rem; color:var(--text-muted);">${escHtml(tx.idTx)}</span></td>
+                <td>${escHtml(tx.noKartu)}</td>
+                <td>${escHtml(tx.rt)}</td>
+                <td>${escHtml(tx.periodeBulan)}</td>
+                <td><strong>${rp(tx.nominal)}</strong></td>
+                <td>${escHtml(tx.kolektor)}</td>
+                <td><span class="badge ${cls}">${escHtml(tx.statusVerifikasi)}</span></td>
+              </tr>
+            `;
+          }).join('');
+    }
+
+    async function aksiVerifikasi(idTx) {
+      if (!confirm(`Setujui setoran ${idTx} dan catat otomatis ke Kas Layanan?`)) return;
+      try {
+        if (MODE_DEMO) {
+          notifGlobal('Simulasi verifikasi berhasil (Mode Demo).');
+          return;
+        }
+        const res = await apiPost({ action: 'verifikasiSetoran', token: STATE.token, idTx, catatKeKas: true });
+        notifGlobal(res.pesan);
+        await muatDataAdmin();
+      } catch (err) {
+        notifGlobal(err.message, 'err');
+      }
+    }
+
+    async function aksiTolak(idTx) {
+      const alasan = prompt(`Masukkan alasan penolakan untuk ${idTx}:`, 'Nominal / data belum cocok');
+      if (alasan === null) return;
+      try {
+        if (MODE_DEMO) {
+          notifGlobal('Simulasi penolakan berhasil (Mode Demo).');
+          return;
+        }
+        const res = await apiPost({ action: 'tolakSetoran', token: STATE.token, idTx, alasan: alasan.trim() || 'Ditolak admin' });
+        notifGlobal(res.pesan);
+        await muatDataAdmin();
+      } catch (err) {
+        notifGlobal(err.message, 'err');
+      }
+    }
+
+    // =========================================================================
+    // 2. KELOLA DATA ANGGOTA (FORMAT SS-RRNNN-MMYY)
+    // =========================================================================
+    function previewKodeKartu() {
+      const val = document.getElementById('angNoKartu').value.replace(/[^0-9]/g, '');
+      const box = document.getElementById('previewKartuBox');
+      if (val.length !== 11) {
+        box.textContent = 'Masukkan 11 digit (contoh: 01-01001-0226). Saat ini: ' + val.length + ' digit.';
+        box.style.color = 'var(--text-muted)';
+        return;
+      }
+      const mapSt = { '01': 'Ketua', '02': 'Sekretaris', '03': 'Bendahara', '04': 'Tim', '05': 'Anggota' };
+      const mapBln = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const st = mapSt[val.slice(0, 2)] || 'Anggota';
+      const rt = 'RT ' + val.slice(2, 4);
+      const urut = val.slice(4, 7);
+      const bln = mapBln[parseInt(val.slice(7, 9), 10)] || val.slice(7, 9);
+      const thn = '20' + val.slice(9, 11);
+      box.textContent = `Valid: ${val.slice(0,2)}-${val.slice(2,7)}-${val.slice(7,11)} → ${st} • ${rt} • Urut #${urut} • Daftar ${bln} ${thn}`;
+      box.style.color = 'var(--green-text)';
+    }
+
+    function resetFormAnggota() {
+      document.getElementById('formAnggota').reset();
+      document.getElementById('angIdUnik').value = '';
+      document.getElementById('judulFormAnggota').textContent = 'Tambah Anggota Baru RW 12';
+      document.getElementById('angMsg').innerHTML = '';
+      previewKodeKartu();
+    }
+
+    function editAnggota(idUnik) {
+      const a = (STATE.data?.anggota || []).find(x => x.idUnik === idUnik);
+      if (!a) return;
+      document.getElementById('angIdUnik').value = a.idUnik;
+      document.getElementById('angNoKartu').value = a.noKartu;
+      document.getElementById('angNama').value = a.namaLengkap;
+      document.getElementById('angInisial').value = a.inisial;
+      document.getElementById('angHp').value = a.noHp;
+      document.getElementById('angStatus').value = a.statusKeanggotaan || 'Aktif';
+      document.getElementById('angBulanLunas').value = a.bulanLunasTerakhir || '';
+      document.getElementById('angCatatan').value = a.catatan || '';
+      document.getElementById('judulFormAnggota').textContent = 'Edit Anggota: ' + a.noKartu;
+      previewKodeKartu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function simpanAnggota(ev) {
+      ev.preventDefault();
+      const msg = document.getElementById('angMsg');
+      const btn = document.getElementById('btnSimpanAnggota');
+      msg.innerHTML = '';
+
+      const payload = {
+        action: 'simpanAnggota',
+        token: STATE.token,
+        idUnik: document.getElementById('angIdUnik').value.trim(),
+        noKartu: document.getElementById('angNoKartu').value.trim(),
+        namaLengkap: document.getElementById('angNama').value.trim(),
+        inisial: document.getElementById('angInisial').value.trim(),
+        noHp: document.getElementById('angHp').value.trim(),
+        statusKeanggotaan: document.getElementById('angStatus').value,
+        bulanLunasTerakhir: document.getElementById('angBulanLunas').value,
+        catatan: document.getElementById('angCatatan').value.trim()
+      };
+
+      if (MODE_DEMO) {
+        msg.innerHTML = '<div class="alert alert-info">Mode Demo: Tempel URL Web App untuk menyimpan data anggota ke Sheets.</div>';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      try {
+        const res = await apiPost(payload);
+        msg.innerHTML = `<div class="alert alert-ok">${escHtml(res.pesan)}</div>`;
+        resetFormAnggota();
+        await muatDataAdmin();
+      } catch (err) {
+        msg.innerHTML = `<div class="alert alert-err">${escHtml(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Data Anggota';
+      }
+    }
+
+    function renderDaftarAnggota() {
+      const tbody = document.getElementById('tbodyAnggota');
+      const q = (document.getElementById('cariAnggota').value || '').trim().toLowerCase();
+      const qDig = q.replace(/[^0-9]/g, '');
+      const rtF = document.getElementById('filterRtAnggota').value;
+      const lvlF = document.getElementById('filterLvlAnggota').value;
+
+      const list = (STATE.data?.anggota || []).filter(a => {
+        if (rtF && a.rt !== rtF) return false;
+        if (lvlF && a.level !== lvlF) return false;
+        if (!q) return true;
+        return a.namaLengkap.toLowerCase().includes(q) ||
+          a.inisial.toLowerCase().includes(q) ||
+          a.noKartu.toLowerCase().includes(q) ||
+          (qDig && a.noKartu.replace(/[^0-9]/g, '').includes(qDig));
+      });
+
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Tidak ada anggota yang cocok.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(a => `
+        <tr>
+          <td><strong>${escHtml(a.noKartu)}</strong><br><span class="badge badge-gold">${escHtml(a.jabatan)}</span></td>
+          <td><strong>${escHtml(a.namaLengkap)}</strong><br><span style="font-size:0.78rem; color:var(--text-muted);">${escHtml(a.rt)} • ${escHtml(a.inisial)}</span></td>
+          <td>${escHtml(a.bulanLunasTerakhir || '-')}<br><span style="font-size:0.76rem; color:var(--text-muted);">Tunggak ${a.jmlTunggakanBln} bln</span></td>
+          <td><span class="badge badge-${escHtml(a.level)}">${escHtml(a.statusKeanggotaan)}</span></td>
+          <td><button type="button" class="btn btn-outline btn-sm" onclick="editAnggota('${escHtml(a.idUnik)}')">Edit</button></td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 3. KAS LAYANAN
+    // =========================================================================
+    function renderKas() {
+      const k = STATE.data?.ringkasanKas || { totalMasuk: 0, totalKeluar: 0, saldo: 0 };
+      document.getElementById('kasTotalMasuk').textContent = rp(k.totalMasuk);
+      document.getElementById('kasTotalKeluar').textContent = rp(k.totalKeluar);
+      document.getElementById('kasSaldoAkhir').textContent = rp(k.saldo);
+
+      const tbody = document.getElementById('tbodyKas');
+      const list = STATE.data?.kasTerbaru || [];
+      tbody.innerHTML = list.length === 0
+        ? '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Belum ada catatan kas.</td></tr>'
+        : list.map(x => `
+            <tr>
+              <td>${escHtml(x.tanggal)}</td>
+              <td><span class="badge ${x.jenis === 'Masuk' ? 'badge-hijau' : 'badge-merah'}">${escHtml(x.kategori)}</span></td>
+              <td>${escHtml(x.uraian)}</td>
+              <td style="color:var(--green-text); font-weight:700;">${x.masuk > 0 ? rp(x.masuk) : '-'}</td>
+              <td style="color:var(--red-text); font-weight:700;">${x.keluar > 0 ? rp(x.keluar) : '-'}</td>
+              <td>${escHtml(x.dicatatOleh)}</td>
+            </tr>
+          `).join('');
+    }
+
+    async function simpanKas(ev) {
+      ev.preventDefault();
+      const msg = document.getElementById('kasMsg');
+      const btn = document.getElementById('btnSimpanKas');
+      msg.innerHTML = '';
+
+      if (MODE_DEMO) {
+        msg.innerHTML = '<div class="alert alert-info">Mode Demo: Tempel URL Web App untuk mencatat kas ke Sheets.</div>';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      try {
+        const res = await apiPost({
+          action: 'tambahKas',
+          token: STATE.token,
+          tanggal: document.getElementById('kasTgl').value,
+          jenis: document.getElementById('kasJenis').value,
+          kategori: document.getElementById('kasKategori').value,
+          nominal: Number(document.getElementById('kasNominal').value),
+          uraian: document.getElementById('kasUraian').value.trim()
+        });
+        msg.innerHTML = `<div class="alert alert-ok">${escHtml(res.pesan)}</div>`;
+        document.getElementById('kasNominal').value = '';
+        document.getElementById('kasUraian').value = '';
+        await muatDataAdmin();
+      } catch (err) {
+        msg.innerHTML = `<div class="alert alert-err">${escHtml(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Catatan Kas';
+      }
+    }
+
+    // =========================================================================
+    // 4. PETA GRID TPU WAKAF
+    // =========================================================================
+    function renderTpuGrid() {
+      const box = document.getElementById('tpuGridBox');
+      const list = STATE.data?.tpu || [];
+      if (list.length === 0) {
+        box.innerHTML = '<div class="alert alert-info">Belum ada data blok makam. Tambahkan lewat form di samping.</div>';
+        return;
+      }
+      box.innerHTML = list.map(t => {
+        const isTerisi = String(t.statusLahan).toLowerCase() === 'terisi';
+        const sel = STATE.selectedTpu === t.kodeBlok ? 'selected' : '';
+        return `
+          <button type="button" class="tpu-tile ${isTerisi ? 'terisi' : 'kosong'} ${sel}" onclick="pilihBlokTpu('${escHtml(t.kodeBlok)}')">
+            <div class="tpu-code">${escHtml(t.kodeBlok)}</div>
+            <div class="tpu-sub">${isTerisi ? escHtml(t.namaAlmarhum || 'Terisi') : 'Kosong'}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function pilihBlokTpu(kodeBlok) {
+      const t = (STATE.data?.tpu || []).find(x => x.kodeBlok === kodeBlok);
+      if (!t) return;
+      STATE.selectedTpu = kodeBlok;
+      document.getElementById('judulFormTpu').textContent = 'Edit Petak Makam: ' + kodeBlok;
+      document.getElementById('tpuKode').value = t.kodeBlok;
+      document.getElementById('tpuStatus').value = t.statusLahan || 'Kosong';
+      document.getElementById('tpuNama').value = t.namaAlmarhum || '';
+      document.getElementById('tpuRt').value = t.rt || '';
+      document.getElementById('tpuTgl').value = t.tglWafat || '';
+      document.getElementById('tpuStatusAng').value = t.statusAnggota || '';
+      document.getElementById('tpuWaris').value = t.ahliWaris || '';
+      document.getElementById('tpuHpWaris').value = t.noHpWaris || '';
+      document.getElementById('tpuPetugas').value = t.petugas || '';
+      document.getElementById('tpuCatatan').value = t.catatan || '';
+      document.getElementById('tpuMsg').innerHTML = '';
+      renderTpuGrid();
+    }
+
+    function resetFormTpu() {
+      STATE.selectedTpu = null;
+      document.getElementById('formTpu').reset();
+      document.getElementById('judulFormTpu').textContent = 'Tambah Petak Makam Baru';
+      document.getElementById('tpuMsg').innerHTML = '';
+      renderTpuGrid();
+    }
+
+    async function simpanTpu(ev) {
+      ev.preventDefault();
+      const msg = document.getElementById('tpuMsg');
+      const btn = document.getElementById('btnSimpanTpu');
+      msg.innerHTML = '';
+
+      if (MODE_DEMO) {
+        msg.innerHTML = '<div class="alert alert-info">Mode Demo: Tempel URL Web App untuk menyimpan data TPU Wakaf.</div>';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      try {
+        const res = await apiPost({
+          action: 'updateTpu',
+          token: STATE.token,
+          kodeBlok: document.getElementById('tpuKode').value.trim().toUpperCase(),
+          statusLahan: document.getElementById('tpuStatus').value,
+          namaAlmarhum: document.getElementById('tpuNama').value.trim(),
+          rt: document.getElementById('tpuRt').value.trim(),
+          tglWafat: document.getElementById('tpuTgl').value,
+          statusAnggota: document.getElementById('tpuStatusAng').value,
+          ahliWaris: document.getElementById('tpuWaris').value.trim(),
+          noHpWaris: document.getElementById('tpuHpWaris').value.trim(),
+          petugas: document.getElementById('tpuPetugas').value.trim(),
+          catatan: document.getElementById('tpuCatatan').value.trim()
+        });
+        msg.innerHTML = `<div class="alert alert-ok">${escHtml(res.pesan)}</div>`;
+        await muatDataAdmin();
+      } catch (err) {
+        msg.innerHTML = `<div class="alert alert-err">${escHtml(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Data Petak Makam';
+      }
+    }
+
+    // =========================================================================
+    // 5. UCAPAN KELUARGA, PENGATURAN, LOG & GANTI PIN
+    // =========================================================================
+    function renderUcapan() {
+      const box = document.getElementById('listUcapan');
+      const list = STATE.data?.ucapan || [];
+      if (list.length === 0) {
+        box.innerHTML = '<div class="alert alert-info">Belum ada ucapan keluarga.</div>';
+        return;
+      }
+      box.innerHTML = list.map(u => {
+        const tayang = String(u.statusTayang).toLowerCase() === 'tayang';
+        const statusTarget = tayang ? 'Disembunyikan' : 'Tayang';
+        return `
+          <div class="item-card">
+            <div class="item-head">
+              <div>
+                <strong>${escHtml(u.namaTampil)}</strong> (${escHtml(u.rt)})
+                <div style="font-size:0.76rem; color:var(--text-muted);">${escHtml(u.tanggal)} • Izin Keluarga: <strong>${escHtml(u.izinKeluarga)}</strong></div>
+              </div>
+              <span class="badge ${tayang ? 'badge-hijau' : 'badge-abu'}">${escHtml(u.statusTayang)}</span>
+            </div>
+            <p style="margin:0; font-size:0.86rem; font-style:italic;">"${escHtml(u.isiPesan)}"</p>
+            <div class="item-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="toggleUcapan('${escHtml(u.idUcapan)}', '${escHtml(u.izinKeluarga)}', '${statusTarget}')">
+                ${tayang ? 'Sembunyikan' : 'Tayangkan ke Beranda'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function simpanUcapanBaru(ev) {
+      ev.preventDefault();
+      const msg = document.getElementById('ucpMsg');
+      const btn = document.getElementById('btnSimpanUcapan');
+      msg.innerHTML = '';
+
+      if (MODE_DEMO) {
+        msg.innerHTML = '<div class="alert alert-info">Mode Demo: Tempel URL Web App untuk menyimpan ucapan keluarga.</div>';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      try {
+        const res = await apiPost({
+          action: 'simpanUcapan',
+          token: STATE.token,
+          namaTampil: document.getElementById('ucpNama').value.trim(),
+          rt: document.getElementById('ucpRt').value.trim(),
+          isiPesan: document.getElementById('ucpPesan').value.trim(),
+          izinKeluarga: document.getElementById('ucpIzin').value,
+          statusTayang: document.getElementById('ucpStatus').value
+        });
+        msg.innerHTML = `<div class="alert alert-ok">${escHtml(res.pesan)}</div>`;
+        document.getElementById('formUcapan').reset();
+        await muatDataAdmin();
+      } catch (err) {
+        msg.innerHTML = `<div class="alert alert-err">${escHtml(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Ucapan';
+      }
+    }
+
+    async function toggleUcapan(idUcapan, izinKeluarga, statusBaru) {
+      if (MODE_DEMO) {
+        notifGlobal('Simulasi ubah status ucapan (Mode Demo).');
+        return;
+      }
+      try {
+        const res = await apiPost({
+          action: 'simpanUcapan',
+          token: STATE.token,
+          idUcapan,
+          izinKeluarga,
+          statusTayang: statusBaru,
+          hanyaToggleStatus: true
+        });
+        notifGlobal(res.pesan);
+        await muatDataAdmin();
+      } catch (err) {
+        notifGlobal(err.message, 'err');
+      }
+    }
+
+    function isiFormPengaturan() {
+      const c = STATE.data?.pengaturan || {};
+      document.getElementById('cfgWa').value = c.NO_WA_DARURAT || '';
+      document.getElementById('cfgIuran').value = c.NOMINAL_IURAN || 5000;
+      document.getElementById('cfgBatas').value = c.BATAS_TUNGGAKAN_BLN || 6;
+      document.getElementById('cfgDenda').value = c.NOMINAL_DENDA || 500000;
+      document.getElementById('cfgNonAng').value = c.TARIF_NON_ANGGOTA || 2500000;
+      document.getElementById('cfgInsentif').value = c.PERSEN_INSENTIF || 10;
+      document.getElementById('cfgAmbulans').value = c.STATUS_AMBULANS || '';
+      document.getElementById('cfgPerlengkapan').value = c.STATUS_PERLENGKAPAN || '';
+    }
+
+    async function simpanPengaturan(ev) {
+      ev.preventDefault();
+      const msg = document.getElementById('cfgMsg');
+      const btn = document.getElementById('btnSimpanCfg');
+      msg.innerHTML = '';
+
+      if (MODE_DEMO) {
+        msg.innerHTML = '<div class="alert alert-info">Mode Demo: Tempel URL Web App untuk menyimpan pengaturan.</div>';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      try {
+        const res = await apiPost({
+          action: 'updatePengaturan',
+          token: STATE.token,
+          updates: {
+            NO_WA_DARURAT: document.getElementById('cfgWa').value.trim(),
+            NOMINAL_IURAN: Number(document.getElementById('cfgIuran').value),
+            BATAS_TUNGGAKAN_BLN: Number(document.getElementById('cfgBatas').value),
+            NOMINAL_DENDA: Number(document.getElementById('cfgDenda').value),
+            TARIF_NON_ANGGOTA: Number(document.getElementById('cfgNonAng').value),
+            PERSEN_INSENTIF: Number(document.getElementById('cfgInsentif').value),
+            STATUS_AMBULANS: document.getElementById('cfgAmbulans').value.trim(),
+            STATUS_PERLENGKAPAN: document.getElementById('cfgPerlengkapan').value.trim()
+          }
+        });
+        msg.innerHTML = `<div class="alert alert-ok">${escHtml(res.pesan)}</div>`;
+        await muatDataAdmin();
+      } catch (err) {
+        msg.innerHTML = `<div class="alert alert-err">${escHtml(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Semua Pengaturan';
+      }
+    }
+
+    function renderLog() {
+      const tbody = document.getElementById('tbodyLog');
+      const list = STATE.data?.log || [];
+      tbody.innerHTML = list.length === 0
+        ? '<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Belum ada log aktivitas.</td></tr>'
+        : list.map(l => `
+            <tr>
+              <td style="white-space:nowrap; font-size:0.78rem;">${escHtml(l.timestamp)}</td>
+              <td><strong>${escHtml(l.username)}</strong> <span class="badge badge-abu">${escHtml(l.role)}</span></td>
+              <td><code>${escHtml(l.aksi)}</code></td>
+              <td>${escHtml(l.detail)}</td>
+            </tr>
+          `).join('');
+    }
+
+    async function simpanPinBaru(ev) {
+      ev.preventDefault();
+      const msg = document.getElementById('pinMsg');
+      const btn = document.getElementById('btnGantiPin');
+      msg.innerHTML = '';
+
+      if (MODE_DEMO) {
+        msg.innerHTML = '<div class="alert alert-info">Mode Demo: Tempel URL Web App untuk memperbarui PIN.</div>';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      try {
+        const res = await apiPost({
+          action: 'gantiPin',
+          token: STATE.token,
+          pinLama: document.getElementById('pinLama').value.trim(),
+          pinBaru: document.getElementById('pinBaru').value.trim()
+        });
+        msg.innerHTML = `<div class="alert alert-ok">${escHtml(res.pesan)}</div>`;
+        document.getElementById('formGantiPin').reset();
+      } catch (err) {
+        msg.innerHTML = `<div class="alert alert-err">${escHtml(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Perbarui PIN Admin';
+      }
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    (function init() {
+      document.getElementById('kasTgl').value = hariIniIso();
+
+      if (MODE_DEMO) {
+        document.getElementById('demoBanner').classList.add('show');
+        STATE.token = 'demo-admin';
+        STATE.user = { username: 'admin_rw12', namaLengkap: 'Ketua Seksi Kematian RW 12 (Demo)', role: 'admin', rtTugas: 'SEMUA' };
+        tampilkanWorkspace();
+        muatDataAdmin();
+        return;
+      }
+
+      try {
+        const tok = localStorage.getItem('rw12_token');
+        const usr = JSON.parse(localStorage.getItem('rw12_user') || 'null');
+        if (tok && usr && usr.role === 'admin') {
+          STATE.token = tok;
+          STATE.user = usr;
+          tampilkanWorkspace();
+          muatDataAdmin();
+          return;
+        }
+      } catch (_) {}
+
+      tampilkanLayarLogin();
+    })();
+  </script>
+</body>
+</html>
