@@ -83,9 +83,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    main.container {
-      flex: 1 0 auto;
-    }
+    main.container { flex: 1 0 auto; }
 
     :focus-visible {
       outline: 3px solid var(--gold-bright);
@@ -441,10 +439,7 @@
       gap: 0.6rem;
       margin-top: 1rem;
     }
-    .sync-pill {
-      font-size: 0.75rem;
-      color: var(--text-on-dark-muted);
-    }
+    .sync-pill { font-size: 0.75rem; color: var(--text-on-dark-muted); }
     .sync-retry-btn {
       background: rgba(229, 193, 88, 0.16);
       border: 1px solid rgba(229, 193, 88, 0.5);
@@ -493,10 +488,7 @@
     }
     .btn-tel:hover { background: rgba(255, 255, 255, 0.16); }
 
-    .btn-contact-unset {
-      opacity: 0.78;
-      border-style: dashed;
-    }
+    .btn-contact-unset { opacity: 0.78; border-style: dashed; }
 
     .btn-gold {
       background: linear-gradient(135deg, var(--gold), var(--gold-bright));
@@ -543,11 +535,7 @@
       margin: 0 0 0.22rem;
       color: var(--bg-dark);
     }
-    .section-head p {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
+    .section-head p { margin: 0; color: var(--text-muted); font-size: 0.92rem; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
     .grid-3 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
@@ -566,27 +554,11 @@
       box-shadow: var(--shadow-sm);
     }
     .card-accent { border-top: 4px solid var(--gold); }
-    .card h3 {
-      margin: 0 0 0.5rem;
-      font-size: 1.06rem;
-      color: var(--bg-dark);
-    }
-    .card-sub {
-      margin: 0 0 0.85rem;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-    .card-body-copy {
-      margin: 0.65rem 0 0;
-      font-size: 0.9rem;
-      color: var(--text-main);
-    }
+    .card h3 { margin: 0 0 0.5rem; font-size: 1.06rem; color: var(--bg-dark); }
+    .card-sub { margin: 0 0 0.85rem; font-size: 0.86rem; color: var(--text-muted); }
+    .card-body-copy { margin: 0.65rem 0 0; font-size: 0.9rem; color: var(--text-main); }
     .card-title-top { margin-top: 0.55rem; }
-    .card-muted-note {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
+    .card-muted-note { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
 
     .stat-card {
       background: var(--bg-surface);
@@ -649,41 +621,12 @@
     .quick-step-card h3 { margin: 0.2rem 0 0; font-size: 1rem; }
     .quick-step-card p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
 
-    .check-list {
-      list-style: none;
-      margin: 0.6rem 0 0;
-      padding: 0;
-      display: grid;
-      gap: 0.65rem;
-    }
-    .check-list li {
-      position: relative;
-      padding-left: 1.65rem;
-      font-size: 0.93rem;
-    }
-    .check-list li::before {
-      content: '✦';
-      position: absolute;
-      left: 0;
-      top: 0.04rem;
-      color: var(--gold);
-      font-size: 0.95rem;
-    }
+    .check-list { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.65rem; }
+    .check-list li { position: relative; padding-left: 1.65rem; font-size: 0.93rem; }
+    .check-list li::before { content: '✦'; position: absolute; left: 0; top: 0.04rem; color: var(--gold); font-size: 0.95rem; }
 
-    .step-list {
-      counter-reset: step;
-      list-style: none;
-      margin: 0.6rem 0 0;
-      padding: 0;
-      display: grid;
-      gap: 0.85rem;
-    }
-    .step-list li {
-      counter-increment: step;
-      position: relative;
-      padding-left: 2.35rem;
-      font-size: 0.94rem;
-    }
+    .step-list { counter-reset: step; list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.85rem; }
+    .step-list li { counter-increment: step; position: relative; padding-left: 2.35rem; font-size: 0.94rem; }
     .step-list li::before {
       content: counter(step);
       position: absolute;
@@ -712,18 +655,9 @@
       justify-content: space-between;
       gap: 1rem;
     }
-    .trust-box h3 {
-      font-family: 'Playfair Display', Georgia, serif;
-      color: var(--gold-bright);
-      font-size: 1.18rem;
-      margin: 0 0 0.35rem;
-    }
+    .trust-box h3 { font-family: 'Playfair Display', Georgia, serif; color: var(--gold-bright); font-size: 1.18rem; margin: 0 0 0.35rem; }
     .trust-box p { margin: 0; font-size: 0.9rem; color: #DFD8CC; }
-    .trust-metrics {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.65rem;
-    }
+    .trust-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
     .trust-metric-item {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(229, 193, 88, 0.28);
@@ -731,13 +665,7 @@
       padding: 0.7rem 0.8rem;
     }
     .trust-metric-lbl { font-size: 0.73rem; color: var(--text-on-dark-muted); }
-    .trust-metric-val {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      margin-top: 0.12rem;
-    }
+    .trust-metric-val { font-family: 'Playfair Display', Georgia, serif; font-size: 1.15rem; font-weight: 700; color: var(--gold-bright); margin-top: 0.12rem; }
 
     /* =========================================================================
        8. BADGES, ALERTS & SEARCH PANEL
@@ -802,12 +730,7 @@
       font-weight: 600;
       letter-spacing: 0.04em;
     }
-    .input-dark::placeholder {
-      color: #9C9385;
-      font-weight: 400;
-      letter-spacing: normal;
-      font-size: 0.92rem;
-    }
+    .input-dark::placeholder { color: #9C9385; font-weight: 400; letter-spacing: normal; font-size: 0.92rem; }
 
     .input-clear {
       position: absolute;
@@ -857,25 +780,12 @@
     }
 
     .search-row { display: flex; flex-direction: column; gap: 0.65rem; }
-
-    .live-decode {
-      margin-top: 0.6rem;
-      min-height: 1.35rem;
-      font-size: 0.82rem;
-      color: var(--text-on-dark-muted);
-    }
+    .live-decode { margin-top: 0.6rem; min-height: 1.35rem; font-size: 0.82rem; color: var(--text-on-dark-muted); }
     .live-decode.valid { color: #86EFAC; font-weight: 600; }
     .live-decode.warn { color: #FCD34D; font-weight: 600; }
 
-    .hint-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.85rem;
-      align-items: center;
-    }
+    .hint-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.85rem; align-items: center; }
     .hint-chips span { font-size: 0.78rem; color: var(--text-on-dark-muted); }
-
     .chip-btn {
       background: rgba(229, 193, 88, 0.14);
       border: 1px solid rgba(229, 193, 88, 0.45);
@@ -892,10 +802,9 @@
     .chip-btn:hover { background: var(--gold); color: #111111; }
 
     /* =========================================================================
-       9. MEMBER RESULT CARD & TABLE
+       9. MEMBER RESULT, KETERANGAN LUNAS & REKAP BULANAN
     ========================================================================= */
     .result-area { margin-top: 1.2rem; }
-
     .member-banner {
       display: flex;
       flex-wrap: wrap;
@@ -910,70 +819,60 @@
     .member-name { margin: 0; font-size: 1.25rem; color: var(--bg-dark); }
     .member-meta-sub { font-size: 0.86rem; color: var(--text-muted); margin-top: 0.15rem; }
 
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.75rem;
-      margin: 1rem 0;
-    }
-    .meta-item {
-      background: var(--bg-page);
-      padding: 0.8rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-    }
+    .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin: 1rem 0; }
+    .meta-item { background: var(--bg-page); padding: 0.8rem; border-radius: var(--radius-sm); border: 1px solid var(--border); }
     .meta-item .lbl { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
     .meta-item .val { font-weight: 700; font-size: 1rem; color: var(--bg-dark); margin-top: 0.14rem; }
     .meta-item .val--ok { color: var(--green-text); }
     .meta-item .val--due { color: var(--red-text); }
 
-    .result-subhead { margin: 1.15rem 0 0.55rem; font-size: 0.95rem; color: var(--bg-dark); }
-    .result-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 1rem;
+    .note-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      margin-bottom: 1rem;
     }
 
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+    .monthly-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.45rem;
+      margin: 0.65rem 0 1.1rem;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      min-width: 480px;
-    }
-    th, td {
-      padding: 0.72rem 0.85rem;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    th {
-      background: var(--bg-dark);
-      color: var(--gold-bright);
+    .month-chip {
+      border-radius: 8px;
+      padding: 0.48rem 0.4rem;
+      text-align: center;
+      font-size: 0.78rem;
       font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.02em;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
     }
+    .month-chip--lunas {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    .result-subhead { margin: 1.15rem 0 0.55rem; font-size: 0.95rem; color: var(--bg-dark); }
+    .result-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 480px; }
+    th, td { padding: 0.72rem 0.85rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--bg-dark); color: var(--gold-bright); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.02em; }
     tr:last-child td { border-bottom: none; }
     .td-empty { text-align: center; color: var(--text-muted); padding: 1.1rem; }
 
     /* =========================================================================
        10. PANDUAN, SHALAT & DOA
     ========================================================================= */
-    .sub-tabs {
-      display: flex;
-      gap: 0.45rem;
-      overflow-x: auto;
-      padding-bottom: 0.45rem;
-      margin-bottom: 1rem;
-      scrollbar-width: thin;
-    }
+    .sub-tabs { display: flex; gap: 0.45rem; overflow-x: auto; padding-bottom: 0.45rem; margin-bottom: 1rem; scrollbar-width: thin; }
     .sub-tab-btn {
       flex-shrink: 0;
       background: var(--bg-surface);
@@ -987,139 +886,38 @@
       border-radius: 999px;
       cursor: pointer;
     }
-    .sub-tab-btn.active {
-      background: var(--bg-dark);
-      color: var(--gold-bright);
-      border-color: var(--gold);
-    }
-
+    .sub-tab-btn.active { background: var(--bg-dark); color: var(--gold-bright); border-color: var(--gold); }
     .guide-pane { display: none; }
     .guide-pane.active { display: block; animation: fadeUp 0.2s ease; }
+    .guide-header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
 
-    .guide-header-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-    }
+    .gender-switch { display: inline-flex; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 3px; }
+    .gender-switch button { border: none; background: transparent; font-family: inherit; font-size: 0.82rem; font-weight: 700; color: var(--text-muted); padding: 0.4rem 0.9rem; border-radius: 999px; cursor: pointer; }
+    .gender-switch button.active { background: var(--bg-dark); color: var(--gold-bright); }
 
-    .gender-switch {
-      display: inline-flex;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 3px;
-    }
-    .gender-switch button {
-      border: none;
-      background: transparent;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      padding: 0.4rem 0.9rem;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .gender-switch button.active {
-      background: var(--bg-dark);
-      color: var(--gold-bright);
-    }
-
-    .arabic-box {
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      border-right: 4px solid var(--gold);
-      border-radius: var(--radius-sm);
-      padding: 1rem 1.05rem;
-      margin-top: 0.75rem;
-    }
-    .arabic-text {
-      font-family: 'Amiri', 'Traditional Arabic', serif;
-      font-size: 1.72rem;
-      line-height: 2.2;
-      text-align: right;
-      direction: rtl;
-      color: var(--bg-dark);
-      margin: 0 0 0.5rem;
-    }
-    .latin-text {
-      font-size: 0.89rem;
-      font-style: italic;
-      color: #6E5119;
-      margin: 0 0 0.35rem;
-      font-weight: 500;
-    }
+    .arabic-box { background: var(--bg-page); border: 1px solid var(--border); border-right: 4px solid var(--gold); border-radius: var(--radius-sm); padding: 1rem 1.05rem; margin-top: 0.75rem; }
+    .arabic-text { font-family: 'Amiri', 'Traditional Arabic', serif; font-size: 1.72rem; line-height: 2.2; text-align: right; direction: rtl; color: var(--bg-dark); margin: 0 0 0.5rem; }
+    .latin-text { font-size: 0.89rem; font-style: italic; color: #6E5119; margin: 0 0 0.35rem; font-weight: 500; }
     .arti-text { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
-
-    .copy-bar {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 0.8rem;
-    }
+    .copy-bar { display: flex; justify-content: flex-end; margin-top: 0.8rem; }
 
     /* =========================================================================
        11. KINERJA & UCAPAN KELUARGA
     ========================================================================= */
     .rt-row { margin-bottom: 0.9rem; }
     .rt-row:last-child { margin-bottom: 0; }
-    .rt-row-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 0.3rem;
-      gap: 0.5rem;
-    }
+    .rt-row-top { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.3rem; gap: 0.5rem; }
+    .rt-progress { appearance: none; -webkit-appearance: none; width: 100%; height: 10px; border: none; border-radius: 999px; overflow: hidden; background: #EAE4D8; display: block; }
+    .rt-progress::-webkit-progress-bar { background: #EAE4D8; border-radius: 999px; }
+    .rt-progress::-webkit-progress-value { background: linear-gradient(90deg, var(--gold), var(--gold-bright)); border-radius: 999px; }
+    .rt-progress::-moz-progress-bar { background: linear-gradient(90deg, var(--gold), var(--gold-bright)); border-radius: 999px; }
 
-    .rt-progress {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 100%;
-      height: 10px;
-      border: none;
-      border-radius: 999px;
-      overflow: hidden;
-      background: #EAE4D8;
-      display: block;
-    }
-    .rt-progress::-webkit-progress-bar {
-      background: #EAE4D8;
-      border-radius: 999px;
-    }
-    .rt-progress::-webkit-progress-value {
-      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
-      border-radius: 999px;
-    }
-    .rt-progress::-moz-progress-bar {
-      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
-      border-radius: 999px;
-    }
-
-    .quote-card {
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--gold);
-      border-radius: var(--radius-md);
-      padding: 1.05rem 1.1rem;
-      margin: 0;
-    }
-    .quote-text {
-      margin: 0 0 0.65rem;
-      font-style: italic;
-      color: var(--text-main);
-      font-size: 0.93rem;
-    }
-    .quote-meta {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--gold-ink);
-    }
+    .quote-card { background: var(--bg-page); border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: var(--radius-md); padding: 1.05rem 1.1rem; margin: 0; }
+    .quote-text { margin: 0 0 0.65rem; font-style: italic; color: var(--text-main); font-size: 0.93rem; }
+    .quote-meta { font-size: 0.8rem; font-weight: 700; color: var(--gold-ink); }
 
     /* =========================================================================
-       12. MODAL LOGIN & SKELETON
+       12. MODAL LOGIN + PEMILIH ROLE (ADMIN RW 12 / KOLEKTOR RT)
     ========================================================================= */
     .modal-backdrop {
       position: fixed;
@@ -1136,24 +934,15 @@
 
     .modal-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       background: var(--bg-surface);
       border-radius: var(--radius-lg);
       border: 2px solid var(--gold);
       padding: 1.45rem;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
     }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.8rem;
-    }
-    .modal-head h2 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.28rem;
-      margin: 0;
-    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+    .modal-head h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.28rem; margin: 0; }
     .btn-close {
       background: var(--bg-subtle);
       border: 1px solid var(--border);
@@ -1165,24 +954,40 @@
       display: grid;
       place-items: center;
     }
-    .modal-desc {
-      margin: 0 0 1rem;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
+    .modal-desc { margin: 0 0 1rem; font-size: 0.85rem; color: var(--text-muted); }
     .form-group { margin-bottom: 0.9rem; }
-    .form-group label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
-    }
+    .form-group label, .field-label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--bg-dark); }
     .login-msg-slot { margin-bottom: 0.85rem; }
-    .login-hint-note {
-      margin-top: 0.35rem;
-      font-size: 0.76rem;
-      color: var(--text-muted);
+    .login-hint-note { margin-top: 0.35rem; font-size: 0.76rem; color: var(--text-muted); }
+
+    .role-switch {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
     }
+    .role-option {
+      background: var(--bg-page);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.72rem;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.16s, border-color 0.16s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+    .role-option strong { font-size: 0.88rem; color: var(--bg-dark); }
+    .role-option span { font-size: 0.72rem; color: var(--text-muted); line-height: 1.25; }
+    .role-option:hover { border-color: var(--gold); }
+    .role-option.active {
+      background: var(--bg-dark);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(198, 142, 69, 0.25);
+    }
+    .role-option.active strong { color: var(--gold-bright); }
+    .role-option.active span { color: #D4CEC3; }
 
     .skeleton {
       display: inline-block;
@@ -1197,10 +1002,7 @@
       background: linear-gradient(90deg, #27221B 25%, #373026 50%, #27221B 75%);
       background-size: 200% 100%;
     }
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
     /* =========================================================================
        13. FOOTER & RESPONSIVE BREAKPOINTS
@@ -1214,28 +1016,10 @@
       border-top: 2px solid var(--gold);
       font-size: 0.86rem;
     }
-    .footer-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .footer-title {
-      color: var(--gold-bright);
-      font-family: 'Playfair Display', Georgia, serif;
-      font-weight: 700;
-      font-size: 1.02rem;
-    }
-    .footer-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      align-items: center;
-    }
+    .footer-inner { display: flex; flex-direction: column; gap: 1rem; }
+    .footer-brand { display: flex; align-items: center; gap: 0.75rem; }
+    .footer-title { color: var(--gold-bright); font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1.02rem; }
+    .footer-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
 
     @media (max-width: 400px) {
       .brand-sub { display: none; }
@@ -1258,6 +1042,7 @@
       .search-row { flex-direction: row; }
       .search-row .btn { flex-shrink: 0; min-width: 175px; }
       .meta-grid { grid-template-columns: repeat(4, 1fr); }
+      .monthly-grid { grid-template-columns: repeat(6, 1fr); }
       .footer-inner { flex-direction: row; justify-content: space-between; align-items: center; }
     }
   </style>
@@ -1265,7 +1050,7 @@
 <body>
   <a class="skip-link" href="#mainContent">Lewati ke konten utama</a>
 
-  <!-- Banner Peringatan Konfigurasi -->
+  <!-- Banner Peringatan Konfigurasi (Hanya muncul bila API_URL bermasalah) -->
   <div id="sysBanner" class="sys-banner is-hidden" role="status"></div>
 
   <!-- HEADER -->
@@ -1447,11 +1232,11 @@
         </article>
       </div>
 
-      <!-- Struktur Kode Kartu -->
+      <!-- Struktur Kode Kartu (SS-MMYY-RRNNN) -->
       <div class="section-head">
         <div>
           <h2>Memahami Kode Kartu Keanggotaan RW 12</h2>
-          <p>Format 11 digit <code>SS-RRNNN-MMYY</code> (contoh: <code>01-01001-0226</code>) memudahkan identifikasi otomatis.</p>
+          <p>Format 11 digit <code>SS-MMYY-RRNNN</code> (contoh: <code>05-1226-03008</code>) memudahkan identifikasi otomatis.</p>
         </div>
       </div>
 
@@ -1463,15 +1248,15 @@
           </p>
         </div>
         <div class="card">
-          <span class="badge badge-gold">5 Digit Tengah &bull; RT &amp; Urut</span>
+          <span class="badge badge-gold">4 Digit Tengah &bull; Terdaftar</span>
           <p class="card-body-copy">
-            Dua digit pertama menunjukkan nomor <strong>RT</strong>, diikuti tiga digit <strong>nomor urut</strong> anggota di RT tersebut.
+            Menunjukkan <strong>bulan &amp; tahun pendaftaran</strong> (contoh: <code>1226</code> berarti Desember 2026).
           </p>
         </div>
         <div class="card">
-          <span class="badge badge-gold">4 Digit Akhir &bull; Terdaftar</span>
+          <span class="badge badge-gold">5 Digit Akhir &bull; RT &amp; Urut</span>
           <p class="card-body-copy">
-            Menunjukkan <strong>bulan &amp; tahun pendaftaran</strong> (contoh: <code>0226</code> berarti Februari 2026).
+            Dua digit pertama menunjukkan nomor <strong>RT</strong> (<code>03</code> = RT 03), diikuti tiga digit <strong>nomor urut</strong> (<code>008</code>).
           </p>
         </div>
       </div>
@@ -1520,7 +1305,7 @@
       <div class="section-head section-head--top">
         <div>
           <h2 id="cekHeading">Cek Status Keanggotaan &amp; Riwayat Iuran</h2>
-          <p>Masukkan nomor kartu anggota sesuai kartu fisik Anda. Demi privasi warga, nama lengkap dan nomor HP otomatis disamarkan.</p>
+          <p>Masukkan nomor kartu anggota (contoh: <code>05-1226-03008</code>). Tanda strip dapat diketik manual maupun tanpa strip.</p>
         </div>
       </div>
 
@@ -1537,7 +1322,7 @@
                 autocapitalize="characters"
                 spellcheck="false"
                 maxlength="32"
-                placeholder="Contoh: 05-05001-0226"
+                placeholder="Contoh: 05-1226-03008"
                 oninput="tanganiInputKartu(this)"
                 required
               />
@@ -1545,7 +1330,7 @@
             </div>
             <button type="submit" id="btnCariKartu" class="btn btn-gold">Periksa Status</button>
           </div>
-          <div id="liveDecode" class="live-decode">Ketik nomor kartu sesuai kartu fisik (contoh: 05-05001-0226) — dapat memakai strip maupun tanpa strip.</div>
+          <div id="liveDecode" class="live-decode">Ketik atau tempel nomor kartu sesuai kartu fisik (contoh: 05-1226-03008) — tanda strip bebas diketik tanpa bergeser.</div>
         </form>
 
         <div id="recentCardWrap" class="hint-chips is-hidden">
@@ -1780,7 +1565,7 @@
           Portal Pengurus &amp; Kolektor
         </button>
         <button type="button" id="btnGantiAkun" class="btn btn-tel btn--sm is-hidden" onclick="bukaModalLogin()">
-          Ganti Akun
+          Ganti Akun / Role
         </button>
       </div>
     </div>
@@ -1806,17 +1591,31 @@
     </button>
   </nav>
 
-  <!-- MODAL LOGIN PENGURUS & KOLEKTOR -->
+  <!-- MODAL LOGIN PENGURUS & KOLEKTOR (DENGAN PEMILIH ROLE) -->
   <div id="modalLogin" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
     <div class="modal-card">
       <div class="modal-head">
         <h2 id="loginTitle">Login Pengurus &amp; Kolektor</h2>
         <button type="button" class="btn-close" aria-label="Tutup jendela login" onclick="tutupModalLogin()">&times;</button>
       </div>
-      <p class="modal-desc">
-        Khusus Ketua, Bendahara/Admin RW 12, dan Kolektor RT resmi yang terdaftar.
-      </p>
+      <p class="modal-desc">Pilih peran akses Anda, lalu masukkan Username dan PIN resmi RW 12.</p>
+
       <form id="formLogin" onsubmit="prosesLogin(event)" autocomplete="off">
+        <div class="form-group">
+          <span class="field-label">Pilih Role / Tujuan Masuk</span>
+          <div class="role-switch" role="radiogroup" aria-label="Pilih role login">
+            <button type="button" id="roleBtnAdmin" class="role-option active" role="radio" aria-checked="true" onclick="pilihRoleLogin('admin')">
+              <strong>Admin RW 12</strong>
+              <span>Panel Pengurus &amp; Verifikasi</span>
+            </button>
+            <button type="button" id="roleBtnKolektor" class="role-option" role="radio" aria-checked="false" onclick="pilihRoleLogin('kolektor')">
+              <strong>Kolektor RT</strong>
+              <span>Catat Setoran Iuran Warga</span>
+            </button>
+          </div>
+          <input type="hidden" id="loginRole" value="admin" />
+        </div>
+
         <div class="form-group">
           <label for="loginUser">Username</label>
           <input
@@ -1826,10 +1625,11 @@
             autocomplete="off"
             autocapitalize="none"
             spellcheck="false"
-            placeholder="Contoh: admin_rw12 atau kol_04"
+            placeholder="Contoh: admin atau admin_rw12"
             required
           />
         </div>
+
         <div class="form-group">
           <label for="loginPin">PIN Akses</label>
           <div class="pin-wrap">
@@ -1843,14 +1643,14 @@
             />
             <button type="button" id="btnTogglePin" class="btn-toggle-pin" onclick="toggleLihatPin()" aria-label="Tampilkan atau sembunyikan PIN">Lihat</button>
           </div>
-          <div class="login-hint-note">Tekan <strong>Lihat</strong> untuk memastikan PIN tidak terisi otomatis (autofill) yang salah oleh browser.</div>
+          <div class="login-hint-note">Tekan <strong>Lihat</strong> untuk memastikan PIN tidak tertimpa autofill browser.</div>
         </div>
+
         <div id="loginMsg" class="login-msg-slot"></div>
-        <button type="submit" id="btnSubmitLogin" class="btn btn-dark btn--full">Masuk ke Ruang Kerja</button>
+        <button type="submit" id="btnSubmitLogin" class="btn btn-dark btn--full">Masuk ke Panel Admin</button>
       </form>
     </div>
   </div>
-
   <script>
     // =========================================================================
     // 1. KONFIGURASI API PRODUKSI (/exec) & KONSTANTA
@@ -1858,8 +1658,8 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbxp9b9umI6POIK7E75xwoGUsb5XUDhokuZN9tm9FhDHe5wppf119ExlCcFg5OvBWiZutA/exec';
     const FETCH_TIMEOUT_MS = 15000;
     const SESSION_TTL_MS = 6 * 60 * 60 * 1000;
-    const PUBLIC_CACHE_KEY = 'rw12_public_cache_v1';
-    const PUBLIC_CACHE_VER = 1;
+    const PUBLIC_CACHE_KEY = 'rw12_public_cache_v2';
+    const PUBLIC_CACHE_VER = 2;
 
     const IS_PLACEHOLDER = !API_URL || API_URL.includes('PASTE_URL_WEB_APP') || API_URL.includes('GANTI_ID_DEPLOYMENT');
     const IS_DEV_URL = /\/dev(\?|$)/i.test(API_URL);
@@ -1943,9 +1743,7 @@
       if (!ts) return '';
       try {
         const d = new Date(ts);
-        const tgl = `${d.getDate()} ${NAMA_BULAN_SINGKAT[d.getMonth() + 1]} ${d.getFullYear()}`;
-        const jam = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-        return `${tgl}, ${jam}`;
+        return `${d.getDate()} ${NAMA_BULAN_SINGKAT[d.getMonth() + 1]} ${d.getFullYear()}, ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
       } catch (_) {
         return '';
       }
@@ -1979,7 +1777,6 @@
 
       const matchRange = s.match(/^(\d{4}-\d{2})\s*s\/d\s*(\d{4}-\d{2})$/);
       const matchSingle = s.match(/^(\d{4}-\d{2})$/);
-
       let startIso = '';
       let count = 0;
 
@@ -2132,8 +1929,7 @@
       if (!TAB_VALID.includes(namaTab)) namaTab = 'beranda';
 
       document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
-      const target = document.getElementById('tab-' + namaTab);
-      if (target) target.classList.add('active');
+      document.getElementById('tab-' + namaTab)?.classList.add('active');
 
       document.querySelectorAll('[data-tab]').forEach(btn => {
         const aktif = btn.getAttribute('data-tab') === namaTab;
@@ -2150,8 +1946,7 @@
     function bukaTabCekKartu() {
       pindahTab('cekkartu');
       setTimeout(() => {
-        const inp = document.getElementById('inputNoKartu');
-        if (inp) inp.focus({ preventScroll: true });
+        document.getElementById('inputNoKartu')?.focus({ preventScroll: true });
       }, 220);
     }
 
@@ -2244,9 +2039,9 @@
         APP.hasLoadedPublicOnce = true;
         btnHomeRetry.classList.remove('is-hidden');
         if (APP.cachedSavedAt) {
-          const waktuSimpan = formatWaktuCache(APP.cachedSavedAt);
-          syncEl.textContent = `Menampilkan data tersimpan (${waktuSimpan}) — koneksi terputus`;
-          document.getElementById('kinerjaUpdated').textContent = `Menampilkan data tersimpan per ${waktuSimpan} (gagal menyegarkan).`;
+          const w = formatWaktuCache(APP.cachedSavedAt);
+          syncEl.textContent = `Menampilkan data tersimpan (${w}) — koneksi terputus`;
+          document.getElementById('kinerjaUpdated').textContent = `Menampilkan data tersimpan per ${w} (gagal menyegarkan).`;
         } else {
           document.getElementById('homeAmbulans').textContent = 'Siaga 24 Jam';
           document.getElementById('homePerlengkapan').textContent = 'Tersedia';
@@ -2304,16 +2099,12 @@
       document.getElementById('homeSaldoRingkas').textContent = rp(saldoKas);
       document.getElementById('homeLancarRingkas').textContent = `${totalLancar}/${totalAnggota} KK`;
 
-      const homeSync = document.getElementById('homeSyncStatus');
-      const kinerjaUpd = document.getElementById('kinerjaUpdated');
-      if (fromCache) {
-        homeSync.textContent = 'Menampilkan data tersimpan (sedang memperbarui...)';
-        kinerjaUpd.textContent = 'Menampilkan data tersimpan (sedang memperbarui...)';
-      } else {
-        const labelWaktu = data.diperbarui ? `Diperbarui ${data.diperbarui}` : 'Tersinkronisasi dengan database RW 12';
-        homeSync.textContent = labelWaktu;
-        kinerjaUpd.textContent = 'Terakhir diperbarui: ' + (data.diperbarui || '-');
-      }
+      document.getElementById('homeSyncStatus').textContent = fromCache
+        ? 'Menampilkan data tersimpan (sedang memperbarui...)'
+        : (data.diperbarui ? `Diperbarui ${data.diperbarui}` : 'Tersinkronisasi dengan database RW 12');
+      document.getElementById('kinerjaUpdated').textContent = fromCache
+        ? 'Menampilkan data tersimpan (sedang memperbarui...)'
+        : 'Terakhir diperbarui: ' + (data.diperbarui || '-');
 
       document.getElementById('statSaldoKas').textContent = rp(saldoKas);
       document.getElementById('statLancar').textContent = `${totalLancar} KK`;
@@ -2346,76 +2137,67 @@
         </blockquote>
       `;
 
-      const homeUcpEl = document.getElementById('homeUcapanList');
-      homeUcpEl.innerHTML = ucapan.length === 0
+      document.getElementById('homeUcapanList').innerHTML = ucapan.length === 0
         ? '<p class="card-muted-note">Belum ada ucapan keluarga yang ditayangkan.</p>'
         : ucapan.slice(0, 2).map(buatKartuUcapan).join('');
 
-      const allUcpEl = document.getElementById('daftarUcapan');
-      allUcpEl.innerHTML = ucapan.length === 0
+      document.getElementById('daftarUcapan').innerHTML = ucapan.length === 0
         ? '<p class="card-muted-note">Belum ada ucapan keluarga yang ditayangkan.</p>'
         : ucapan.map(buatKartuUcapan).join('');
     }
 
     // =========================================================================
-    // 8. CEK KARTU FLEKSIBEL (TIDAK MEMOTONG INPUT >11 DIGIT / FORMAT KHUSUS)
+    // 8. CEK KARTU (BEBAS KETIK "-" & PASTE TANPA GESER, FORMAT SS-MMYY-RRNNN)
     // =========================================================================
     function tanganiInputKartu(inputEl) {
-      const raw = inputEl.value;
-      const hanyaAngkaDanStrip = /^[0-9-\s]*$/.test(raw);
-      const digits = raw.replace(/[^0-9]/g, '');
-
-      // Auto-format SS-RRNNN-MMYY hanya jika murni angka <= 11 digit;
-      // jika > 11 digit atau mengandung huruf/titik, biarkan utuh tanpa dipotong
-      if (hanyaAngkaDanStrip && digits.length <= 11 && !/[a-zA-Z.]/.test(raw)) {
-        let formatted = digits;
-        if (digits.length > 7) {
-          formatted = digits.slice(0, 2) + '-' + digits.slice(2, 7) + '-' + digits.slice(7);
-        } else if (digits.length > 2) {
-          formatted = digits.slice(0, 2) + '-' + digits.slice(2);
-        }
-        if (raw !== formatted) inputEl.value = formatted;
+      const pos = inputEl.selectionStart;
+      const asli = inputEl.value;
+      const bersih = asli.replace(/[^0-9a-zA-Z-]/g, '');
+      if (asli !== bersih) {
+        inputEl.value = bersih;
+        try {
+          const newPos = Math.max(0, (pos || 0) - (asli.length - bersih.length));
+          inputEl.setSelectionRange(newPos, newPos);
+        } catch (_) {}
       }
-
-      document.getElementById('btnClearKartu').classList.toggle('is-hidden', inputEl.value.trim().length === 0);
-      updateDecodeHint(inputEl.value);
+      document.getElementById('btnClearKartu').classList.toggle('is-hidden', bersih.length === 0);
+      updateDecodeHint(bersih);
     }
 
     function updateDecodeHint(val) {
       const el = document.getElementById('liveDecode');
       const trimmed = String(val || '').trim();
-      const hanyaAngkaStrip = /^[0-9-\s]+$/.test(trimmed);
+      const hanyaAngkaStrip = /^[0-9-]+$/.test(trimmed);
       const d = trimmed.replace(/[^0-9]/g, '');
       el.classList.remove('valid', 'warn');
 
       if (!trimmed) {
-        el.textContent = 'Ketik nomor kartu sesuai kartu fisik (contoh: 05-05001-0226) — dapat memakai strip maupun tanpa strip.';
+        el.textContent = 'Ketik atau tempel nomor kartu sesuai kartu fisik (contoh: 05-1226-03008) — tanda strip bebas diketik tanpa bergeser.';
         return;
       }
 
-      // Format standar RW 12: 11 digit angka murni
       if (hanyaAngkaStrip && d.length === 11) {
         const mapSt = { '01': 'Ketua', '02': 'Sekretaris', '03': 'Bendahara', '04': 'Tim', '05': 'Anggota' };
-        const kodeSt = d.slice(0, 2);
-        const rtNum = parseInt(d.slice(2, 4), 10);
-        const blnNum = parseInt(d.slice(7, 9), 10);
-        const thn = '20' + d.slice(9, 11);
+        const st = d.slice(0, 2);
+        const blnNum = parseInt(d.slice(2, 4), 10);
+        const thn = '20' + d.slice(4, 6);
+        const rtNum = parseInt(d.slice(6, 8), 10);
+        const urut = d.slice(8, 11);
+        const formatResmi = `${st}-${d.slice(2, 6)}-${d.slice(6, 11)}`;
 
-        if (mapSt[kodeSt] && rtNum >= 1 && rtNum <= 12 && blnNum >= 1 && blnNum <= 12) {
-          el.textContent = `Format standar 11 digit: ${mapSt[kodeSt]} • RT ${d.slice(2, 4)} • Terdaftar ${NAMA_BULAN_SINGKAT[blnNum]} ${thn}`;
+        if (mapSt[st] && blnNum >= 1 && blnNum <= 12 && rtNum >= 1 && rtNum <= 12) {
+          el.textContent = `Format resmi: ${formatResmi} • ${mapSt[st]} • Daftar ${NAMA_BULAN_SINGKAT[blnNum]} ${thn} • RT ${d.slice(6, 8)} #${urut}`;
           el.classList.add('valid');
           return;
         }
-        el.textContent = 'Nomor kartu 11 digit siap diperiksa ke database RW 12.';
-        return;
       }
 
-      if (hanyaAngkaStrip && d.length < 11) {
-        el.textContent = `Terisi ${d.length} digit — lanjutkan mengetik atau tekan Periksa Status bila nomor kartu Anda lebih pendek.`;
+      const alnum = trimmed.replace(/[^0-9a-zA-Z]/g, '');
+      if (alnum.length < 4) {
+        el.textContent = `Terisi ${alnum.length} karakter — lanjutkan mengetik nomor kartu Anda.`;
         return;
       }
-
-      el.textContent = `Nomor kartu (${trimmed.replace(/[\s-]+/g, '').length} karakter) siap diperiksa ke database RW 12.`;
+      el.textContent = `Nomor kartu (${alnum.length} karakter) siap diperiksa ke database RW 12.`;
     }
 
     function bersihkanInputKartu() {
@@ -2458,7 +2240,7 @@
 
     function isiDanCariKartu(nomor) {
       const inp = document.getElementById('inputNoKartu');
-      inp.value = nomor;
+      inp.value = String(nomor || '').trim();
       tanganiInputKartu(inp);
       cariKartu(null);
     }
@@ -2471,7 +2253,7 @@
       const btn = document.getElementById('btnCariKartu');
 
       if (!input || bersih.length < 4) {
-        box.innerHTML = '<div class="alert alert-error"><span>Masukkan minimal 4 digit/karakter nomor kartu anggota.</span></div>';
+        box.innerHTML = '<div class="alert alert-error"><span>Masukkan minimal 4 digit nomor kartu anggota.</span></div>';
         return;
       }
 
@@ -2481,8 +2263,7 @@
       box.innerHTML = '<div class="alert alert-info"><span>Memeriksa data keanggotaan RW 12...</span></div>';
 
       try {
-        const url = API_URL + '?action=cekKartu&noKartu=' + encodeURIComponent(input);
-        const hasil = await fetchGas(url);
+        const hasil = await fetchGas(API_URL + '?action=cekKartu&noKartu=' + encodeURIComponent(input));
         if (mySeq !== APP.activeSearchSeq) return;
         APP.lastCardResult = hasil;
         simpanKartuTerakhir(hasil.noKartu || input);
@@ -2506,9 +2287,9 @@
       const teks =
         `*STATUS KEANGGOTAAN SEKSI KEMATIAN RW 12*\n` +
         `• No. Kartu: ${d.noKartu || '-'}\n` +
-        `• Inisial: ${d.inisial || '-'} (${d.jabatan || 'Anggota'} • ${d.rt || '-'})\n` +
+        `• Nama / Inisial: ${d.inisial || '-'} (${d.jabatan || 'Anggota'} • ${d.rt || '-'})\n` +
         `• Status: ${d.labelStatus || '-'}\n` +
-        `• Lunas Terakhir: ${d.bulanLunasLabel || '-'}\n` +
+        `• Keterangan Lunas: ${d.bulanLunasLabel || '-'}\n` +
         `• Tunggakan: ${d.jmlTunggakanBln || 0} bulan\n` +
         `• Total Kewajiban: ${rp(t.totalKewajiban || 0)}\n\n` +
         `Dicek melalui Portal Resmi Seksi Kematian RW 12.`;
@@ -2523,9 +2304,34 @@
       const t = d.rincianTagihan || {};
       const totalKewajiban = Number(t.totalKewajiban) || 0;
       const riwayat = Array.isArray(d.riwayatBayar) ? d.riwayatBayar : [];
+      const rekapBulanan = Array.isArray(d.rekapBulanan) ? d.rekapBulanan : [];
+      const lunasLabel = d.bulanLunasLabel || 'Belum tercatat';
+
+      let rekapBulananHtml = '';
+      if (rekapBulanan.length > 0) {
+        rekapBulananHtml = `
+          <h4 class="result-subhead">Rekap Keterangan Lunas per Bulan</h4>
+          <div class="monthly-grid">
+            ${rekapBulanan.map(b => `
+              <div class="month-chip ${b.lunas ? 'month-chip--lunas' : ''}">
+                ${escHtml(b.kode)} ${b.lunas ? '&#10003;' : '&mdash;'}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      const infoCatatan = [d.keteranganLunas, d.catatan ? ('Catatan: ' + d.catatan) : ''].filter(Boolean).join(' • ');
+      const catatanHtml = infoCatatan
+        ? `<div class="note-box"><strong>Keterangan Lunas:</strong> ${escHtml(infoCatatan)}</div>`
+        : '';
+
+      const pesanKosongRiwayat = (lunasLabel && lunasLabel !== '-' && lunasLabel !== 'Belum tercatat')
+        ? `Status lunas tercatat sampai <strong>${escHtml(lunasLabel)}</strong> pada rekap iuran. Rincian transaksi setoran terbaru akan tampil di sini saat dicatat melalui menu Kolektor/Admin.`
+        : 'Belum ada riwayat setoran tercatat di sistem.';
 
       const barisRiwayat = riwayat.length === 0
-        ? '<tr><td colspan="4" class="td-empty">Belum ada riwayat setoran tercatat di sistem.</td></tr>'
+        ? `<tr><td colspan="4" class="td-empty">${pesanKosongRiwayat}</td></tr>`
         : riwayat.map(r => {
             const verif = String(r.statusVerifikasi || '').toLowerCase() === 'terverifikasi';
             const periodeRamah = formatPeriodeRiwayat(r.periodeBulan, r.jumlahBulan);
@@ -2543,7 +2349,7 @@
       if ((level === 'kuning' || level === 'merah') && APP.noDaruratValid) {
         const pesanKonf = encodeURIComponent(
           `Assalamu'alaikum Pengurus Seksi Kematian RW 12.\n` +
-          `Saya ingin mengonfirmasi status iuran untuk nomor kartu ${d.noKartu} (${d.rt}, lunas terakhir: ${d.bulanLunasLabel}). Terima kasih.`
+          `Saya ingin mengonfirmasi status iuran untuk nomor kartu ${d.noKartu} (${d.rt}, lunas terakhir: ${lunasLabel}). Terima kasih.`
         );
         tombolWaHtml = `
           <a href="https://wa.me/${APP.noDaruratValid}?text=${pesanKonf}" target="_blank" rel="noopener" class="btn btn-wa btn--sm">
@@ -2563,12 +2369,10 @@
               </div>
               <h3 class="member-name">${escHtml(d.inisial || 'Warga RW 12')}</h3>
               <div class="member-meta-sub">
-                No. Kartu: <strong>${escHtml(d.noKartu || '-')}</strong> &bull; Terdaftar: ${escHtml(d.terdaftarLabel || '-')}
+                No. Kartu: <strong>${escHtml(d.noKartu || '-')}</strong> &bull; Terdaftar: <strong>${escHtml(d.terdaftarLabel || '-')}</strong>
               </div>
             </div>
-            <button type="button" class="btn btn-subtle btn--sm" onclick="salinRingkasanStatus(this)">
-              Salin Ringkasan Status
-            </button>
+            <button type="button" class="btn btn-subtle btn--sm" onclick="salinRingkasanStatus(this)">Salin Ringkasan Status</button>
           </div>
 
           <div class="alert ${alertClass} mb-1">
@@ -2577,8 +2381,8 @@
 
           <div class="meta-grid">
             <div class="meta-item">
-              <div class="lbl">Lunas Terakhir</div>
-              <div class="val">${escHtml(d.bulanLunasLabel || '-')}</div>
+              <div class="lbl">Keterangan Lunas Terakhir</div>
+              <div class="val">${escHtml(lunasLabel)}</div>
             </div>
             <div class="meta-item">
               <div class="lbl">Tunggakan</div>
@@ -2593,6 +2397,9 @@
               <div class="val ${totalKewajiban > 0 ? 'val--due' : 'val--ok'}">${rp(totalKewajiban)}</div>
             </div>
           </div>
+
+          ${catatanHtml}
+          ${rekapBulananHtml}
 
           <h4 class="result-subhead">Riwayat Pembayaran Terbaru</h4>
           <div class="table-wrap">
@@ -2614,7 +2421,7 @@
     }
 
     // =========================================================================
-    // 9. SESI LOGIN (TTL 6 JAM + GANTI AKUN)
+    // 9. SESI LOGIN & PEMILIH ROLE (ADMIN RW 12 / KOLEKTOR RT)
     // =========================================================================
     function hapusSesiLokal() {
       try {
@@ -2667,6 +2474,26 @@
       bukaModalLogin();
     }
 
+    function pilihRoleLogin(role) {
+      const isAdmin = role === 'admin';
+      document.getElementById('loginRole').value = isAdmin ? 'admin' : 'kolektor';
+
+      const btnAdmin = document.getElementById('roleBtnAdmin');
+      const btnKol = document.getElementById('roleBtnKolektor');
+      btnAdmin.classList.toggle('active', isAdmin);
+      btnAdmin.setAttribute('aria-checked', String(isAdmin));
+      btnKol.classList.toggle('active', !isAdmin);
+      btnKol.setAttribute('aria-checked', String(!isAdmin));
+
+      document.getElementById('loginUser').placeholder = isAdmin
+        ? 'Contoh: admin atau admin_rw12'
+        : 'Contoh: kol_04 atau kol_rt05';
+      document.getElementById('btnSubmitLogin').textContent = isAdmin
+        ? 'Masuk ke Panel Admin'
+        : 'Masuk ke Ruang Kolektor';
+      document.getElementById('loginMsg').innerHTML = '';
+    }
+
     function toggleLihatPin() {
       const inp = document.getElementById('loginPin');
       const btn = document.getElementById('btnTogglePin');
@@ -2681,6 +2508,7 @@
       document.getElementById('loginMsg').innerHTML = '';
       document.getElementById('loginPin').type = 'password';
       document.getElementById('btnTogglePin').textContent = 'Lihat';
+      pilihRoleLogin(document.getElementById('loginRole').value || 'admin');
       setTimeout(() => document.getElementById('loginUser').focus(), 60);
     }
 
@@ -2703,6 +2531,7 @@
 
     async function prosesLogin(ev) {
       ev.preventDefault();
+      const roleDipilih = document.getElementById('loginRole').value || 'admin';
       const username = document.getElementById('loginUser').value.trim();
       const pin = document.getElementById('loginPin').value.trim();
       const msg = document.getElementById('loginMsg');
@@ -2719,21 +2548,31 @@
           body: JSON.stringify({ action: 'login', username, pin })
         });
 
+        const roleAkun = String(data.user.role || '').toLowerCase();
+
+        // Cegah akun Kolektor RT masuk ke Panel Admin saat role "Admin RW 12" dipilih
+        if (roleDipilih === 'admin' && roleAkun !== 'admin') {
+          throw new Error('Akun ini terdaftar sebagai Kolektor RT, bukan Admin RW 12. Pilih role "Kolektor RT" di atas untuk masuk.');
+        }
+
         localStorage.setItem('rw12_token', data.token);
         localStorage.setItem('rw12_user', JSON.stringify(data.user));
         localStorage.setItem('rw12_token_exp', String(Date.now() + SESSION_TTL_MS));
         perbaruiTombolAuth();
 
-        const tujuan = data.user.role === 'admin' ? 'admin.html' : 'kolektor.html';
-        msg.innerHTML = `<div class="alert alert-ok"><span>Berhasil masuk sebagai <strong>${escHtml(data.user.namaLengkap)}</strong>. Mengarahkan ke ${tujuan}...</span></div>`;
-        setTimeout(() => { window.location.href = tujuan; }, 600);
+        // Admin bebas memilih masuk Panel Admin atau Ruang Kolektor; Kolektor selalu ke kolektor.html
+        const tujuan = (roleDipilih === 'admin' && roleAkun === 'admin') ? 'admin.html' : 'kolektor.html';
+        const labelTujuan = tujuan === 'admin.html' ? 'Panel Admin' : 'Ruang Kolektor';
+
+        msg.innerHTML = `<div class="alert alert-ok"><span>Berhasil masuk sebagai <strong>${escHtml(data.user.namaLengkap)}</strong>. Mengarahkan ke ${labelTujuan}...</span></div>`;
+        setTimeout(() => { window.location.href = tujuan; }, 550);
       } catch (err) {
         const isSalahPin = String(err.message || '').toLowerCase().includes('pin salah');
         const extra = isSalahPin ? ' Periksa kembali ketikan PIN dengan tombol "Lihat".' : '';
         msg.innerHTML = `<div class="alert alert-error"><span>${escHtml(err.message + extra)}</span></div>`;
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Masuk ke Ruang Kerja';
+        btn.textContent = roleDipilih === 'admin' ? 'Masuk ke Panel Admin' : 'Masuk ke Ruang Kolektor';
       }
     }
 
