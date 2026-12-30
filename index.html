@@ -25,7 +25,6 @@
       --gold: #C68E45;
       --gold-bright: #E5C158;
       --gold-soft: #F7EFE0;
-      --gold-border: rgba(198, 142, 69, 0.35);
       --text-main: #1C1A17;
       --text-muted: #5C564E;
       --text-on-dark: #F5F1E9;
@@ -128,7 +127,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem;
+      gap: 0.55rem;
       min-height: 4.3rem;
       padding: 0.45rem 0;
     }
@@ -136,15 +135,16 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.65rem;
       text-decoration: none;
       color: inherit;
       min-width: 0;
+      flex: 1;
     }
 
     .brand-logo {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       flex-shrink: 0;
       border: 1.5px solid var(--gold);
@@ -164,7 +164,7 @@
     .brand-text { min-width: 0; }
     .brand-title {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1rem;
+      font-size: clamp(0.88rem, 2.5vw, 1rem);
       font-weight: 700;
       color: var(--gold-bright);
       line-height: 1.2;
@@ -173,7 +173,7 @@
       text-overflow: ellipsis;
     }
     .brand-sub {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       color: var(--text-on-dark-muted);
       white-space: nowrap;
       overflow: hidden;
@@ -210,7 +210,7 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       flex-shrink: 0;
     }
 
@@ -226,10 +226,10 @@
       border: none;
       color: #DDD6C9;
       font-family: inherit;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      min-width: 30px;
-      min-height: 30px;
+      min-width: 28px;
+      min-height: 28px;
       border-radius: 999px;
       cursor: pointer;
       transition: background 0.15s, color 0.15s;
@@ -244,10 +244,10 @@
       border: 1.5px solid var(--gold);
       color: var(--gold-bright);
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      min-height: 36px;
-      padding: 0.35rem 0.85rem;
+      min-height: 34px;
+      padding: 0.3rem 0.75rem;
       border-radius: 999px;
       cursor: pointer;
       transition: background 0.18s, color 0.18s;
@@ -391,6 +391,18 @@
       flex-wrap: wrap;
       gap: 0.65rem;
     }
+
+    .hero-wa-notice {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: rgba(254, 244, 219, 0.14);
+      border: 1px solid rgba(229, 193, 88, 0.5);
+      color: var(--gold-bright);
+      font-size: 0.84rem;
+    }
+    .hero-wa-notice.show { display: block; }
 
     .hero-quick-check {
       margin-top: 1.25rem;
@@ -671,7 +683,7 @@
       height: 34px;
       border-radius: 50%;
       border: none;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       color: #E2DBD0;
       font-size: 1.1rem;
       cursor: pointer;
@@ -692,6 +704,28 @@
       font-size: 0.98rem;
     }
 
+    .pin-wrap {
+      position: relative;
+    }
+    .pin-wrap .input-light {
+      padding-right: 4.4rem;
+    }
+    .btn-toggle-pin {
+      position: absolute;
+      right: 0.45rem;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.32rem 0.58rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
     .search-row {
       display: flex;
       flex-direction: column;
@@ -705,6 +739,7 @@
       color: var(--text-on-dark-muted);
     }
     .live-decode.valid { color: #86EFAC; font-weight: 600; }
+    .live-decode.warn { color: #FCD34D; font-weight: 600; }
 
     .hint-chips {
       display: flex;
@@ -1009,9 +1044,19 @@
       font-size: 1.02rem;
     }
 
+    .hidden { display: none !important; }
+
+    /* ===== RESPONSIVE MOBILE SMALL (<=400px) ===== */
+    @media (max-width: 400px) {
+      .brand-sub { display: none; }
+      .brand-logo { width: 38px; height: 38px; }
+      .font-toggle button { min-width: 25px; min-height: 26px; font-size: 0.7rem; }
+    }
+
     /* ===== RESPONSIVE DESKTOP ===== */
     @media (min-width: 768px) {
       body { padding-bottom: 0; }
+      .brand { flex: 0 1 auto; }
       .desktop-nav { display: flex; }
       .bottom-nav { display: none; }
       .hero { padding: 2.25rem 2.5rem; }
@@ -1032,7 +1077,7 @@
 <body>
   <a class="skip-link" href="#mainContent">Lewati ke konten utama</a>
 
-  <!-- Banner Peringatan Sistem (Hanya tampil bila URL salah/placeholder) -->
+  <!-- Banner Peringatan Sistem (Hanya tampil jika URL konfigurasi bermasalah) -->
   <div id="sysBanner" class="sys-banner" role="status"></div>
 
   <!-- HEADER -->
@@ -1089,7 +1134,7 @@
               Satu pintu informasi resmi Seksi Kematian RW 12: pelaporan musibah cepat ke tim siaga, pengecekan status keanggotaan &amp; riwayat iuran, panduan pengurusan jenazah, serta laporan transparansi kas warga.
             </p>
             <div class="hero-cta-row">
-              <a id="btnWaDarurat" href="#" target="_blank" rel="noopener" class="btn btn-wa">
+              <a id="btnWaDarurat" href="#lapor-wa" target="_blank" rel="noopener" class="btn btn-wa" onclick="return cekKlikWaDarurat(event)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                 <span>Lapor Musibah / Ambulans (WA)</span>
               </a>
@@ -1097,6 +1142,7 @@
                 <span>Panduan Shalat &amp; Doa</span>
               </button>
             </div>
+            <div id="heroWaNotice" class="hero-wa-notice" role="status"></div>
 
             <!-- Cek Kartu Cepat Langsung dari Beranda -->
             <div class="hero-quick-check">
@@ -1109,6 +1155,7 @@
                     type="text"
                     inputmode="numeric"
                     autocomplete="off"
+                    maxlength="13"
                     placeholder="Ketik nomor kartu, misal: 05-05001-0226"
                     oninput="formatInputKartu(this)"
                   />
@@ -1240,6 +1287,7 @@
                 type="text"
                 inputmode="numeric"
                 autocomplete="off"
+                maxlength="13"
                 placeholder="Contoh: 05-05001-0226"
                 oninput="formatInputKartu(this); updateDecodeHint(this.value);"
                 required
@@ -1248,14 +1296,13 @@
             </div>
             <button type="submit" id="btnCariKartu" class="btn btn-gold">Periksa Status</button>
           </div>
-          <div id="liveDecode" class="live-decode">Ketik 11 digit angka — tanda strip akan dirapikan otomatis.</div>
+          <div id="liveDecode" class="live-decode">Ketik 11 digit angka sesuai kartu fisik (format SS-RRNNN-MMYY) — tanda strip otomatis dirapikan.</div>
         </form>
 
-        <div class="hint-chips">
-          <span>Contoh simulasi:</span>
-          <button type="button" class="chip-btn" onclick="isiContohKartu('01-01001-0226')">01-01001-0226 (Aktif)</button>
-          <button type="button" class="chip-btn" onclick="isiContohKartu('05-05002-0226')">05-05002-0226 (Pengingat)</button>
-          <button type="button" class="chip-btn" onclick="isiContohKartu('05-04014-0226')">05-04014-0226 (&gt;6 Bln)</button>
+        <!-- Chip Riwayat Pencarian Terakhir di Perangkat Ini -->
+        <div id="recentCardWrap" class="hint-chips hidden">
+          <span>Terakhir dicek di perangkat ini:</span>
+          <button type="button" id="btnRecentCard" class="chip-btn" onclick="cekKartuTerakhir()"></button>
         </div>
       </div>
 
@@ -1407,7 +1454,7 @@
           <h2 id="kinerjaHeading">Transparansi Kinerja &amp; Kesiapan RW 12</h2>
           <p id="kinerjaUpdated">Memuat ringkasan data dari sistem...</p>
         </div>
-        <button type="button" class="btn btn-subtle" onclick="muatDataPublik(true)">Muat Ulang Data</button>
+        <button type="button" id="btnReloadPublik" class="btn btn-subtle" onclick="muatDataPublik(true)">Muat Ulang Data</button>
       </div>
 
       <div id="kinerjaError" style="margin-bottom:1rem;"></div>
@@ -1517,11 +1564,14 @@
       <form id="formLogin" onsubmit="prosesLogin(event)">
         <div class="form-group">
           <label for="loginUser">Username</label>
-          <input id="loginUser" class="input-light" type="text" autocomplete="username" placeholder="Contoh: admin_rw12 atau kol_rt05" required />
+          <input id="loginUser" class="input-light" type="text" autocomplete="username" placeholder="Contoh: admin_rw12 atau kol_04" required />
         </div>
         <div class="form-group">
           <label for="loginPin">PIN Akses</label>
-          <input id="loginPin" class="input-light" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Masukkan PIN Anda" required />
+          <div class="pin-wrap">
+            <input id="loginPin" class="input-light" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Masukkan PIN Anda" required />
+            <button type="button" id="btnTogglePin" class="btn-toggle-pin" onclick="toggleLihatPin()" aria-label="Tampilkan atau sembunyikan PIN">Lihat</button>
+          </div>
         </div>
         <div id="loginMsg" style="margin-bottom:0.85rem;"></div>
         <button type="submit" id="btnSubmitLogin" class="btn btn-dark" style="width:100%;">Masuk ke Ruang Kerja</button>
@@ -1534,20 +1584,33 @@
     // KONFIGURASI API PRODUKSI (/exec) — PORTAL SEKSI KEMATIAN RW 12
     // =========================================================================
     const API_URL = 'https://script.google.com/macros/s/AKfycbxp9b9umI6POIK7E75xwoGUsb5XUDhokuZN9tm9FhDHe5wppf119ExlCcFg5OvBWiZutA/exec';
+    const FETCH_TIMEOUT_MS = 15000;
 
     const IS_PLACEHOLDER = !API_URL || API_URL.includes('PASTE_URL_WEB_APP') || API_URL.includes('GANTI_ID_DEPLOYMENT');
     const IS_DEV_URL = /\/dev(\?|$)/i.test(API_URL);
-    const MODE_DEMO = IS_PLACEHOLDER;
 
     let lastFocusedEl = null;
+    let appNoWaDarurat = '';
+    let isLoadingPublik = false;
 
-    // Wrapper fetch aman untuk Google Apps Script (mendukung redirect 302 & pesan error jelas)
+    // Fetch aman untuk Google Apps Script (mendukung redirect 302 + timeout 15 detik)
     async function fetchGas(url, options = {}) {
-      if (IS_DEV_URL) {
-        throw new Error('URL API masih berakhiran /dev (Test Deployment). Ganti dengan URL produksi /exec.');
+      if (IS_PLACEHOLDER) {
+        throw new Error('API_URL belum diisi dengan URL Web App produksi (/exec).');
       }
+      if (IS_DEV_URL) {
+        throw new Error('API_URL masih berakhiran /dev (Test Deployment). Ganti dengan URL produksi /exec.');
+      }
+
+      const controller = new AbortController();
+      const timerId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+
       try {
-        const res = await fetch(url, { redirect: 'follow', ...options });
+        const res = await fetch(url, {
+          redirect: 'follow',
+          signal: controller.signal,
+          ...options
+        });
         const text = await res.text();
         let json;
         try {
@@ -1558,10 +1621,15 @@
         if (!json.ok) throw new Error(json.error || 'Permintaan ditolak oleh server.');
         return json.data;
       } catch (err) {
+        if (err && err.name === 'AbortError') {
+          throw new Error('Koneksi ke server terlalu lama (timeout). Periksa sinyal internet lalu coba lagi.');
+        }
         if (err && err.message === 'Failed to fetch') {
-          throw new Error('Gagal terhubung ke server API (CORS/Jaringan). Pastikan akses Deployment Web App diatur ke "Siapa saja (Anyone)" dan koneksi internet stabil.');
+          throw new Error('Gagal terhubung ke server API (CORS/Jaringan). Pastikan akses Web App diatur ke "Siapa saja (Anyone)".');
         }
         throw err;
+      } finally {
+        clearTimeout(timerId);
       }
     }
 
@@ -1578,6 +1646,13 @@
       return 'Rp' + (Number(angka) || 0).toLocaleString('id-ID');
     }
 
+    function formatTanggalId(str) {
+      const m = String(str || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return str || '-';
+      const bln = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      return `${parseInt(m[3], 10)} ${bln[parseInt(m[2], 10)] || m[2]} ${m[1]}`;
+    }
+
     function formatInputKartu(inputEl) {
       const digits = inputEl.value.replace(/[^0-9]/g, '').slice(0, 11);
       let formatted = digits;
@@ -1586,8 +1661,9 @@
       } else if (digits.length > 2) {
         formatted = digits.slice(0, 2) + '-' + digits.slice(2);
       }
-      inputEl.value = formatted;
-
+      if (inputEl.value !== formatted) {
+        inputEl.value = formatted;
+      }
       if (inputEl.id === 'inputNoKartu') {
         document.getElementById('btnClearKartu').classList.toggle('show', digits.length > 0);
       }
@@ -1596,23 +1672,37 @@
     function updateDecodeHint(val) {
       const el = document.getElementById('liveDecode');
       const d = String(val || '').replace(/[^0-9]/g, '');
+      el.classList.remove('valid', 'warn');
+
       if (d.length === 0) {
-        el.textContent = 'Ketik 11 digit angka — tanda strip akan dirapikan otomatis.';
-        el.classList.remove('valid');
+        el.textContent = 'Ketik 11 digit angka sesuai kartu fisik (format SS-RRNNN-MMYY) — tanda strip otomatis dirapikan.';
         return;
       }
       if (d.length < 11) {
         el.textContent = `Terisi ${d.length} dari 11 digit...`;
-        el.classList.remove('valid');
         return;
       }
+
       const mapSt = { '01': 'Ketua', '02': 'Sekretaris', '03': 'Bendahara', '04': 'Tim', '05': 'Anggota' };
       const mapBln = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-      const st = mapSt[d.slice(0, 2)] || 'Anggota';
-      const rt = 'RT ' + d.slice(2, 4);
-      const bln = mapBln[parseInt(d.slice(7, 9), 10)] || d.slice(7, 9);
+
+      const kodeSt = d.slice(0, 2);
+      const rtNum = parseInt(d.slice(2, 4), 10);
+      const blnNum = parseInt(d.slice(7, 9), 10);
       const thn = '20' + d.slice(9, 11);
-      el.textContent = `Format siap dicek: ${st} • ${rt} • Terdaftar ${bln} ${thn}`;
+
+      const peringatan = [];
+      if (!mapSt[kodeSt]) peringatan.push(`kode status "${kodeSt}" di luar 01–05`);
+      if (rtNum < 1 || rtNum > 12) peringatan.push(`kode RT "${d.slice(2, 4)}" di luar 01–12`);
+      if (blnNum < 1 || blnNum > 12) peringatan.push(`bulan "${d.slice(7, 9)}" di luar 01–12`);
+
+      if (peringatan.length > 0) {
+        el.textContent = `Periksa kembali angka kartu: ${peringatan.join(', ')}.`;
+        el.classList.add('warn');
+        return;
+      }
+
+      el.textContent = `Format valid: ${mapSt[kodeSt]} • RT ${d.slice(2, 4)} • Terdaftar ${mapBln[blnNum]} ${thn}`;
       el.classList.add('valid');
     }
 
@@ -1625,10 +1715,42 @@
       inp.focus();
     }
 
+    function simpanKartuTerakhir(noKartuResmi) {
+      try {
+        localStorage.setItem('rw12_last_card', noKartuResmi);
+        tampilkanChipKartuTerakhir();
+      } catch (_) {}
+    }
+
+    function tampilkanChipKartuTerakhir() {
+      try {
+        const last = localStorage.getItem('rw12_last_card');
+        const wrap = document.getElementById('recentCardWrap');
+        const btn = document.getElementById('btnRecentCard');
+        if (last) {
+          btn.textContent = last;
+          wrap.classList.remove('hidden');
+        } else {
+          wrap.classList.add('hidden');
+        }
+      } catch (_) {}
+    }
+
+    function cekKartuTerakhir() {
+      try {
+        const last = localStorage.getItem('rw12_last_card');
+        if (last) isiDanCariKartu(last);
+      } catch (_) {}
+    }
+
     // =========================================================================
     // NAVIGASI, UKURAN HURUF & TOGGLE JENAZAH
     // =========================================================================
-    function pindahTab(namaTab) {
+    const TAB_VALID = ['beranda', 'cekkartu', 'panduan', 'kinerja'];
+
+    function pindahTab(namaTab, updateHash = true) {
+      if (!TAB_VALID.includes(namaTab)) namaTab = 'beranda';
+
       document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
       const target = document.getElementById('tab-' + namaTab);
       if (target) target.classList.add('active');
@@ -1639,6 +1761,9 @@
         btn.setAttribute('aria-current', aktif ? 'page' : 'false');
       });
 
+      if (updateHash && window.location.hash !== '#' + namaTab) {
+        try { history.replaceState(null, '', '#' + namaTab); } catch (_) {}
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1686,19 +1811,41 @@
       });
     }
 
+    function cekKlikWaDarurat(ev) {
+      const notice = document.getElementById('heroWaNotice');
+      if (!appNoWaDarurat) {
+        ev.preventDefault();
+        notice.textContent = 'Nomor WhatsApp darurat sedang dimuat dari sistem. Tunggu sebentar atau tekan Muat Ulang halaman.';
+        notice.classList.add('show');
+        if (!isLoadingPublik) muatDataPublik(true);
+        return false;
+      }
+      notice.classList.remove('show');
+      return true;
+    }
+
     // =========================================================================
-    // MUAT DATA PUBLIK (Kode.gs -> getPublicData)
+    // MUAT DATA PUBLIK (Kode.gs -> getPublicData, dukung ?nocache=1)
     // =========================================================================
     async function muatDataPublik(manualRetry = false) {
+      if (isLoadingPublik) return;
+      isLoadingPublik = true;
+
       const errBox = document.getElementById('kinerjaError');
+      const btnReload = document.getElementById('btnReloadPublik');
       errBox.innerHTML = '';
 
+      if (btnReload) {
+        btnReload.disabled = true;
+        btnReload.textContent = 'Memuat...';
+      }
       if (manualRetry) {
-        document.getElementById('kinerjaUpdated').textContent = 'Memperbarui data dari server...';
+        document.getElementById('kinerjaUpdated').textContent = 'Mengambil data terbaru langsung dari Google Sheets...';
       }
 
       try {
-        const data = await fetchGas(API_URL + '?action=getPublicData');
+        const endpoint = API_URL + '?action=getPublicData' + (manualRetry ? '&nocache=1' : '');
+        const data = await fetchGas(endpoint);
         renderDataPublik(data);
       } catch (err) {
         document.getElementById('homeAmbulans').textContent = 'Siaga 24 Jam';
@@ -1711,6 +1858,12 @@
             <button type="button" class="btn btn-subtle" onclick="muatDataPublik(true)">Coba Lagi</button>
           </div>
         `;
+      } finally {
+        isLoadingPublik = false;
+        if (btnReload) {
+          btnReload.disabled = false;
+          btnReload.textContent = 'Muat Ulang Data';
+        }
       }
     }
 
@@ -1723,13 +1876,19 @@
       document.getElementById('ftrNamaLembaga').textContent = p.namaLembaga || 'Seksi Kematian RW 12';
       document.getElementById('ftrWilayah').textContent = p.wilayah || 'RW 12, Dago, Coblong, Bandung';
 
-      const noWa = String(p.noWaDarurat || '').replace(/[^0-9]/g, '');
+      appNoWaDarurat = String(p.noWaDarurat || '').replace(/[^0-9]/g, '');
       const pesanWa = encodeURIComponent(
         'Assalamu\'alaikum Pengurus Seksi Kematian RW 12.\n' +
         'Mohon bantuan layanan darurat / ambulans & pemulasaran.\n' +
         'Nama Almarhum/ah: ...\nAlamat / RT: ...\nKontak Keluarga: ...'
       );
-      document.getElementById('btnWaDarurat').href = noWa ? `https://wa.me/${noWa}?text=${pesanWa}` : '#';
+      const btnWa = document.getElementById('btnWaDarurat');
+      if (appNoWaDarurat) {
+        btnWa.href = `https://wa.me/${appNoWaDarurat}?text=${pesanWa}`;
+        document.getElementById('heroWaNotice').classList.remove('show');
+      } else {
+        btnWa.href = '#lapor-wa';
+      }
 
       document.getElementById('homeAmbulans').textContent = p.statusAmbulans || 'Siaga 24 Jam';
       document.getElementById('homePerlengkapan').textContent = p.statusPerlengkapan || 'Lengkap';
@@ -1772,7 +1931,7 @@
         : listUcp.map(u => `
             <blockquote class="quote-card">
               <p class="quote-text">"${escHtml(u.isiPesan)}"</p>
-              <div class="quote-meta">— ${escHtml(u.namaTampil)} (${escHtml(u.rt)}) &bull; ${escHtml(u.tanggal)}</div>
+              <div class="quote-meta">— ${escHtml(u.namaTampil)} (${escHtml(u.rt)}) &bull; ${escHtml(formatTanggalId(u.tanggal))}</div>
             </blockquote>
           `).join('');
     }
@@ -1789,10 +1948,10 @@
         return;
       }
       pindahTab('cekkartu');
-      isiContohKartu(val);
+      isiDanCariKartu(val);
     }
 
-    function isiContohKartu(nomor) {
+    function isiDanCariKartu(nomor) {
       const inp = document.getElementById('inputNoKartu');
       inp.value = nomor;
       formatInputKartu(inp);
@@ -1803,9 +1962,15 @@
     async function cariKartu(ev) {
       ev.preventDefault();
       const input = document.getElementById('inputNoKartu').value.trim();
+      const digits = input.replace(/[^0-9]/g, '');
       const box = document.getElementById('hasilKartu');
       const btn = document.getElementById('btnCariKartu');
+
       if (!input) return;
+      if (digits.length !== 11) {
+        box.innerHTML = `<div class="alert alert-error">Nomor kartu harus lengkap 11 digit (saat ini ${digits.length} digit). Contoh: <strong>05-05001-0226</strong>.</div>`;
+        return;
+      }
 
       btn.disabled = true;
       btn.textContent = 'Memeriksa...';
@@ -1814,6 +1979,7 @@
       try {
         const url = API_URL + '?action=cekKartu&noKartu=' + encodeURIComponent(input);
         const hasil = await fetchGas(url);
+        simpanKartuTerakhir(hasil.noKartu);
         renderHasilKartu(hasil);
       } catch (err) {
         box.innerHTML = `<div class="alert alert-error">${escHtml(err.message)}</div>`;
@@ -1833,12 +1999,27 @@
         ? '<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Belum ada riwayat setoran tercatat di sistem.</td></tr>'
         : riwayat.map(r => `
             <tr>
-              <td>${escHtml(r.tglBayarFisik)}</td>
+              <td>${escHtml(formatTanggalId(r.tglBayarFisik))}</td>
               <td>${escHtml(r.periodeBulan)} (${r.jumlahBulan} bln)</td>
               <td><strong>${rp(r.nominal)}</strong></td>
               <td><span class="badge ${String(r.statusVerifikasi).toLowerCase() === 'terverifikasi' ? 'badge-hijau' : 'badge-kuning'}">${escHtml(r.statusVerifikasi)}</span></td>
             </tr>
           `).join('');
+
+      let tombolWaKonfirmasi = '';
+      if ((d.level === 'kuning' || d.level === 'merah') && appNoWaDarurat) {
+        const pesanKonf = encodeURIComponent(
+          `Assalamu'alaikum Pengurus Seksi Kematian RW 12.\n` +
+          `Saya ingin mengonfirmasi status iuran untuk nomor kartu ${d.noKartu} (${d.rt}, lunas terakhir: ${d.bulanLunasLabel}). Terima kasih.`
+        );
+        tombolWaKonfirmasi = `
+          <div style="margin-top:1rem;">
+            <a href="https://wa.me/${appNoWaDarurat}?text=${pesanKonf}" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%;">
+              Konfirmasi / Koordinasi Iuran via WhatsApp
+            </a>
+          </div>
+        `;
+      }
 
       box.innerHTML = `
         <article class="card card-accent">
@@ -1857,7 +2038,7 @@
           </div>
 
           <div class="alert ${d.level === 'merah' ? 'alert-error' : (d.level === 'hijau' ? 'alert-ok' : 'alert-info')}" style="margin-bottom:1rem;">
-            ${escHtml(d.pesanStatus)}
+            <span>${escHtml(d.pesanStatus)}</span>
           </div>
 
           <div class="meta-grid">
@@ -1893,6 +2074,7 @@
               <tbody>${barisRiwayat}</tbody>
             </table>
           </div>
+          ${tombolWaKonfirmasi}
         </article>
       `;
     }
@@ -1929,10 +2111,20 @@
       bukaModalLogin();
     }
 
+    function toggleLihatPin() {
+      const inp = document.getElementById('loginPin');
+      const btn = document.getElementById('btnTogglePin');
+      const isHidden = inp.type === 'password';
+      inp.type = isHidden ? 'text' : 'password';
+      btn.textContent = isHidden ? 'Tutup' : 'Lihat';
+    }
+
     function bukaModalLogin() {
       lastFocusedEl = document.activeElement;
       document.getElementById('modalLogin').classList.add('open');
       document.getElementById('loginMsg').innerHTML = '';
+      document.getElementById('loginPin').type = 'password';
+      document.getElementById('btnTogglePin').textContent = 'Lihat';
       setTimeout(() => document.getElementById('loginUser').focus(), 60);
     }
 
@@ -1973,10 +2165,10 @@
         localStorage.setItem('rw12_user', JSON.stringify(data.user));
 
         const tujuan = data.user.role === 'admin' ? 'admin.html' : 'kolektor.html';
-        msg.innerHTML = `<div class="alert alert-ok">Berhasil masuk sebagai <strong>${escHtml(data.user.namaLengkap)}</strong>. Mengarahkan ke ${tujuan}...</div>`;
+        msg.innerHTML = `<div class="alert alert-ok"><span>Berhasil masuk sebagai <strong>${escHtml(data.user.namaLengkap)}</strong>. Mengarahkan ke ${tujuan}...</span></div>`;
         setTimeout(() => { window.location.href = tujuan; }, 600);
       } catch (err) {
-        msg.innerHTML = `<div class="alert alert-error">${escHtml(err.message)}</div>`;
+        msg.innerHTML = `<div class="alert alert-error"><span>${escHtml(err.message)}</span></div>`;
       } finally {
         btn.disabled = false;
         btn.textContent = 'Masuk ke Ruang Kerja';
@@ -1989,7 +2181,7 @@
     (function init() {
       const banner = document.getElementById('sysBanner');
       if (IS_PLACEHOLDER) {
-        banner.innerHTML = 'Mode Pratinjau Aktif — Ganti <code>API_URL</code> dengan URL Web App berakhiran <code>/exec</code>.';
+        banner.innerHTML = 'Peringatan: <code>API_URL</code> belum diisi dengan URL Web App berakhiran <code>/exec</code>.';
         banner.classList.add('show');
       } else if (IS_DEV_URL) {
         banner.innerHTML = 'Peringatan: <code>API_URL</code> masih berakhiran <code>/dev</code>. Ganti dengan URL produksi <code>/exec</code>.';
@@ -2002,13 +2194,17 @@
       } catch (_) {}
 
       perbaruiTombolAuth();
-      muatDataPublik();
+      tampilkanChipKartuTerakhir();
+      muatDataPublik(false);
 
-      // Dukungan QR Code di kartu fisik: ?kartu=05-05001-0226
+      // Dukungan tautan hash (#cekkartu, #panduan, #kinerja) & QR kartu (?kartu=...)
       const qsKartu = new URLSearchParams(window.location.search).get('kartu');
+      const hashTab = window.location.hash.replace('#', '');
       if (qsKartu) {
-        pindahTab('cekkartu');
-        isiContohKartu(qsKartu);
+        pindahTab('cekkartu', false);
+        isiDanCariKartu(qsKartu);
+      } else if (TAB_VALID.includes(hashTab)) {
+        pindahTab(hashTab, false);
       }
     })();
   </script>
