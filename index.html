@@ -93,19 +93,7 @@
       padding: 0 1rem;
     }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    /* ===== SYSTEM BANNER (DEMO / /DEV GUARD) ===== */
+    /* ===== SYSTEM BANNER ===== */
     .sys-banner {
       display: none;
       background: var(--amber-bg);
@@ -208,7 +196,7 @@
       padding: 0.5rem 0.9rem;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.18s, color 0.18s, border-color 0.18s;
+      transition: background 0.18s, color 0.18s;
     }
     .nav-btn:hover {
       background: rgba(229, 193, 88, 0.12);
@@ -404,7 +392,6 @@
       gap: 0.65rem;
     }
 
-    /* Quick-Check Bar inside Hero */
     .hero-quick-check {
       margin-top: 1.25rem;
       padding-top: 1.1rem;
@@ -1045,7 +1032,7 @@
 <body>
   <a class="skip-link" href="#mainContent">Lewati ke konten utama</a>
 
-  <!-- Banner Status Koneksi (Hanya muncul saat Mode Pratinjau atau URL /dev) -->
+  <!-- Banner Peringatan Sistem (Hanya tampil bila URL salah/placeholder) -->
   <div id="sysBanner" class="sys-banner" role="status"></div>
 
   <!-- HEADER -->
@@ -1213,19 +1200,19 @@
       </div>
       <div class="grid-3">
         <div class="card">
-          <span class="badge badge-gold">2 Digit Awal • Status</span>
+          <span class="badge badge-gold">2 Digit Awal &bull; Status</span>
           <p style="margin:0.65rem 0 0; font-size:0.9rem;">
             <strong>01</strong> Ketua &bull; <strong>02</strong> Sekretaris &bull; <strong>03</strong> Bendahara &bull; <strong>04</strong> Tim &bull; <strong>05</strong> Anggota.
           </p>
         </div>
         <div class="card">
-          <span class="badge badge-gold">5 Digit Tengah • RT &amp; Urut</span>
+          <span class="badge badge-gold">5 Digit Tengah &bull; RT &amp; Urut</span>
           <p style="margin:0.65rem 0 0; font-size:0.9rem;">
             Dua digit pertama menunjukkan nomor <strong>RT</strong>, diikuti tiga digit <strong>nomor urut</strong> anggota di RT tersebut.
           </p>
         </div>
         <div class="card">
-          <span class="badge badge-gold">4 Digit Akhir • Terdaftar</span>
+          <span class="badge badge-gold">4 Digit Akhir &bull; Terdaftar</span>
           <p style="margin:0.65rem 0 0; font-size:0.9rem;">
             Menunjukkan <strong>bulan &amp; tahun pendaftaran</strong> (contoh: <code>0226</code> berarti Februari 2026).
           </p>
@@ -1305,7 +1292,7 @@
         </article>
       </div>
 
-      <!-- Sub 2: Shalat Jenazah (dengan Toggle Laki-laki / Perempuan) -->
+      <!-- Sub 2: Shalat Jenazah -->
       <div id="guide-shalat" class="guide-pane">
         <article class="card card-accent" style="margin-bottom:1rem;">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
@@ -1544,81 +1531,39 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI API: GANTI DENGAN URL WEB APP PRODUKSI BERAKHIRAN /exec
+    // KONFIGURASI API PRODUKSI (/exec) — PORTAL SEKSI KEMATIAN RW 12
     // =========================================================================
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwcCqamhmqphHiIWR75pmNylfv6njTF9nFwxpnLdcF9/dev';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxp9b9umI6POIK7E75xwoGUsb5XUDhokuZN9tm9FhDHe5wppf119ExlCcFg5OvBWiZutA/exec';
 
-    const IS_PLACEHOLDER = !API_URL || API_URL.includes('PASTE_URL_WEB_APP');
+    const IS_PLACEHOLDER = !API_URL || API_URL.includes('PASTE_URL_WEB_APP') || API_URL.includes('GANTI_ID_DEPLOYMENT');
     const IS_DEV_URL = /\/dev(\?|$)/i.test(API_URL);
     const MODE_DEMO = IS_PLACEHOLDER;
 
     let lastFocusedEl = null;
 
-    // Data pratinjau lokal (aktif hanya selama API_URL belum diisi)
-    const DEMO_PUBLIC = {
-      pengaturan: {
-        namaLembaga: 'Seksi Kematian RW 12',
-        wilayah: 'RW 12, Dago, Coblong, Bandung',
-        noWaDarurat: '6281200000000',
-        nominalIuran: 5000,
-        batasTunggakanBln: 6,
-        nominalDenda: 500000,
-        tarifNonAnggota: 2500000,
-        statusAmbulans: 'Siaga 24 Jam',
-        statusPerlengkapan: 'Lengkap & Tersedia'
-      },
-      kinerja: {
-        totalAnggotaTerdaftar: 4,
-        totalLancar: 2,
-        totalPeringatan: 1,
-        totalTunggakanBerat: 1,
-        tpuTerisi: 1,
-        tpuKosong: 2,
-        saldoKas: 100000,
-        kolektibilitasPerRT: [
-          { rt: 'RT 01', total: 1, lancar: 1, peringatan: 0, berat: 0, persenLancar: 100 },
-          { rt: 'RT 04', total: 1, lancar: 0, peringatan: 0, berat: 1, persenLancar: 0 },
-          { rt: 'RT 05', total: 2, lancar: 1, peringatan: 1, berat: 0, persenLancar: 50 }
-        ]
-      },
-      ucapanKeluarga: [
-        {
-          id: 'UCP-001',
-          tanggal: '2026-08-20',
-          namaTampil: 'Keluarga Alm. H. S.',
-          rt: 'RT 05',
-          isiPesan: 'Terima kasih kepada seluruh pengurus Seksi Kematian RW 12 yang sigap membantu dari malam hingga proses pemakaman selesai dengan tenang.'
-        }
-      ],
-      diperbarui: 'Mode Pratinjau Lokal'
-    };
-
-    const DEMO_KARTU = {
-      '01010010226': {
-        noKartu: '01-01001-0226', jabatan: 'Ketua', rt: 'RT 01', terdaftarLabel: 'Februari 2026',
-        inisial: 'Bpk. E. B. A.', level: 'hijau', labelStatus: 'Aktif / Lancar',
-        pesanStatus: 'Iuran terpantau lancar. Seluruh hak layanan anggota RW 12 aktif.',
-        bulanLunasLabel: 'Des 2026', jmlTunggakanBln: 0,
-        rincianTagihan: { iuranPerBulan: 5000, nominalTunggakan: 0, nominalDenda: 0, totalKewajiban: 0 },
-        riwayatBayar: [{ tglBayarFisik: '2026-12-05', periodeBulan: '2026-10 s/d 2026-12', jumlahBulan: 3, nominal: 15000, statusVerifikasi: 'Terverifikasi' }]
-      },
-      '05050020226': {
-        noKartu: '05-05002-0226', jabatan: 'Anggota', rt: 'RT 05', terdaftarLabel: 'Februari 2026',
-        inisial: 'Ibu S. R.', level: 'kuning', labelStatus: 'Pengingat Iuran (Bulan ke-5)',
-        pesanStatus: 'Mohon segera menyelesaikan iuran melalui kolektor RT sebelum melewati batas 6 bulan.',
-        bulanLunasLabel: 'Jul 2026', jmlTunggakanBln: 5,
-        rincianTagihan: { iuranPerBulan: 5000, nominalTunggakan: 25000, nominalDenda: 0, totalKewajiban: 25000 },
-        riwayatBayar: []
-      },
-      '05040140226': {
-        noKartu: '05-04014-0226', jabatan: 'Anggota', rt: 'RT 04', terdaftarLabel: 'Februari 2026',
-        inisial: 'Bpk. D. K.', level: 'merah', labelStatus: 'Tunggakan > 6 Bulan (Berlaku Denda)',
-        pesanStatus: 'Tunggakan melewati batas 6 bulan. Berlaku ketentuan pelunasan seluruh tunggakan ditambah denda administrasi.',
-        bulanLunasLabel: 'Apr 2026', jmlTunggakanBln: 8,
-        rincianTagihan: { iuranPerBulan: 5000, nominalTunggakan: 40000, nominalDenda: 500000, totalKewajiban: 540000 },
-        riwayatBayar: []
+    // Wrapper fetch aman untuk Google Apps Script (mendukung redirect 302 & pesan error jelas)
+    async function fetchGas(url, options = {}) {
+      if (IS_DEV_URL) {
+        throw new Error('URL API masih berakhiran /dev (Test Deployment). Ganti dengan URL produksi /exec.');
       }
-    };
+      try {
+        const res = await fetch(url, { redirect: 'follow', ...options });
+        const text = await res.text();
+        let json;
+        try {
+          json = JSON.parse(text);
+        } catch (_) {
+          throw new Error('Server tidak mengembalikan JSON valid. Pastikan Deployment Web App diatur "Jalankan sebagai: Saya" dan "Yang memiliki akses: Siapa saja (Anyone)".');
+        }
+        if (!json.ok) throw new Error(json.error || 'Permintaan ditolak oleh server.');
+        return json.data;
+      } catch (err) {
+        if (err && err.message === 'Failed to fetch') {
+          throw new Error('Gagal terhubung ke server API (CORS/Jaringan). Pastikan akses Deployment Web App diatur ke "Siapa saja (Anyone)" dan koneksi internet stabil.');
+        }
+        throw err;
+      }
+    }
 
     // =========================================================================
     // UTILITAS
@@ -1748,20 +1693,13 @@
       const errBox = document.getElementById('kinerjaError');
       errBox.innerHTML = '';
 
-      if (MODE_DEMO) {
-        renderDataPublik(DEMO_PUBLIC);
-        return;
-      }
-
       if (manualRetry) {
         document.getElementById('kinerjaUpdated').textContent = 'Memperbarui data dari server...';
       }
 
       try {
-        const res = await fetch(API_URL + '?action=getPublicData');
-        const json = await res.json();
-        if (!json.ok) throw new Error(json.error || 'Respons server tidak valid.');
-        renderDataPublik(json.data);
+        const data = await fetchGas(API_URL + '?action=getPublicData');
+        renderDataPublik(data);
       } catch (err) {
         document.getElementById('homeAmbulans').textContent = 'Siaga 24 Jam';
         document.getElementById('homePerlengkapan').textContent = 'Tersedia';
@@ -1769,7 +1707,7 @@
         document.getElementById('kinerjaUpdated').textContent = 'Gagal memuat data langsung.';
         errBox.innerHTML = `
           <div class="alert alert-error">
-            <span>Gagal terhubung ke server data (${escHtml(err.message)}). Pastikan URL Web App berakhiran <code>/exec</code> dengan akses <strong>Anyone</strong>.</span>
+            <span>${escHtml(err.message)}</span>
             <button type="button" class="btn btn-subtle" onclick="muatDataPublik(true)">Coba Lagi</button>
           </div>
         `;
@@ -1840,7 +1778,7 @@
     }
 
     // =========================================================================
-    // CEK KARTU 1 KOLOM (TERMASUK DARI BERANDA & PARAMETER QR ?kartu=...)
+    // CEK KARTU 1 KOLOM (BERANDA, TAB CEK KARTU, & QR ?kartu=...)
     // =========================================================================
     function cekCepatDariBeranda(ev) {
       ev.preventDefault();
@@ -1874,21 +1812,8 @@
       box.innerHTML = '<div class="alert alert-info">Memeriksa data keanggotaan RW 12...</div>';
 
       try {
-        let hasil;
-        if (MODE_DEMO) {
-          const bersih = input.replace(/[^0-9]/g, '');
-          if (bersih.length !== 11) {
-            throw new Error('Format nomor kartu harus 11 digit (contoh: 05-05001-0226).');
-          }
-          hasil = DEMO_KARTU[bersih];
-          if (!hasil) throw new Error('Nomor kartu tidak ada di data pratinjau. Coba klik salah satu tombol contoh simulasi.');
-        } else {
-          const url = API_URL + '?action=cekKartu&noKartu=' + encodeURIComponent(input);
-          const res = await fetch(url);
-          const json = await res.json();
-          if (!json.ok) throw new Error(json.error || 'Data kartu tidak ditemukan.');
-          hasil = json.data;
-        }
+        const url = API_URL + '?action=cekKartu&noKartu=' + encodeURIComponent(input);
+        const hasil = await fetchGas(url);
         renderHasilKartu(hasil);
       } catch (err) {
         box.innerHTML = `<div class="alert alert-error">${escHtml(err.message)}</div>`;
@@ -2033,29 +1958,22 @@
       const msg = document.getElementById('loginMsg');
       const btn = document.getElementById('btnSubmitLogin');
 
-      if (MODE_DEMO) {
-        msg.innerHTML = '<div class="alert alert-info">Tempel URL Web App <code>/exec</code> di konstanta <code>API_URL</code> terlebih dahulu agar login tersambung ke database.</div>';
-        return;
-      }
-
       btn.disabled = true;
       btn.textContent = 'Memeriksa...';
       msg.innerHTML = '';
 
       try {
-        const res = await fetch(API_URL, {
+        const data = await fetchGas(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action: 'login', username, pin })
         });
-        const json = await res.json();
-        if (!json.ok) throw new Error(json.error || 'Login gagal.');
 
-        localStorage.setItem('rw12_token', json.data.token);
-        localStorage.setItem('rw12_user', JSON.stringify(json.data.user));
+        localStorage.setItem('rw12_token', data.token);
+        localStorage.setItem('rw12_user', JSON.stringify(data.user));
 
-        const tujuan = json.data.user.role === 'admin' ? 'admin.html' : 'kolektor.html';
-        msg.innerHTML = `<div class="alert alert-ok">Berhasil masuk sebagai <strong>${escHtml(json.data.user.namaLengkap)}</strong>. Mengarahkan ke ${tujuan}...</div>`;
+        const tujuan = data.user.role === 'admin' ? 'admin.html' : 'kolektor.html';
+        msg.innerHTML = `<div class="alert alert-ok">Berhasil masuk sebagai <strong>${escHtml(data.user.namaLengkap)}</strong>. Mengarahkan ke ${tujuan}...</div>`;
         setTimeout(() => { window.location.href = tujuan; }, 600);
       } catch (err) {
         msg.innerHTML = `<div class="alert alert-error">${escHtml(err.message)}</div>`;
@@ -2071,10 +1989,10 @@
     (function init() {
       const banner = document.getElementById('sysBanner');
       if (IS_PLACEHOLDER) {
-        banner.innerHTML = 'Mode Pratinjau Aktif — Ganti <code>API_URL</code> dengan URL Web App berakhiran <code>/exec</code> agar tersambung ke Google Sheets.';
+        banner.innerHTML = 'Mode Pratinjau Aktif — Ganti <code>API_URL</code> dengan URL Web App berakhiran <code>/exec</code>.';
         banner.classList.add('show');
       } else if (IS_DEV_URL) {
-        banner.innerHTML = 'Peringatan: <code>API_URL</code> masih berakhiran <code>/dev</code> (Test Deployment). Ganti dengan URL produksi <code>/exec</code> agar bisa diakses warga.';
+        banner.innerHTML = 'Peringatan: <code>API_URL</code> masih berakhiran <code>/dev</code>. Ganti dengan URL produksi <code>/exec</code>.';
         banner.classList.add('show');
       }
 
