@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0F0E0C" />
-  <meta name="description" content="Portal resmi Seksi Kematian RW 12 Dago, Coblong, Bandung — Layanan darurat ambulans, cek status kartu anggota, panduan jenazah, dan transparansi pendapatan iuran per RT." />
+  <meta name="description" content="Portal resmi Seksi Kematian RW 12 Dago, Coblong, Bandung — Layanan darurat ambulans, cek status kartu anggota, verifikasi anggota keluarga KK, panduan jenazah, dan transparansi pendapatan iuran per RT." />
   <title>Portal Seksi Kematian RW 12 — Dago, Coblong, Bandung</title>
 
   <link rel="manifest" href="manifest.json" />
@@ -685,7 +685,7 @@
     .band--dark .quote-meta { color: var(--gold-bright); }
 
     /* =========================================================================
-       9. TAB CEK KARTU — KARTU DIGITAL, RINCIAN 2026 & BEBAS DENDA
+       9. TAB CEK KARTU — KARTU DIGITAL, DATA KK TERLINDUNGI & RINCIAN 2026
     ========================================================================= */
     .card {
       background: var(--bg-surface);
@@ -843,6 +843,102 @@
     .meta-item .val--ok { color: var(--green-text); }
     .meta-item .val--due { color: var(--red-text); }
 
+    /* PANEL BARU v3.2: DATA KELUARGA & VERIFIKASI 4 DIGIT KK */
+    .family-vault {
+      margin: 1.15rem 0;
+      background: var(--bg-ivory);
+      border: 1.5px solid #DFCEAE;
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1.1rem;
+    }
+    .family-vault-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .family-vault-title {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--bg-obsidian);
+      display: flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+    .family-vault-sub {
+      margin: 0.2rem 0 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .kk-unlock-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .kk-unlock-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: stretch;
+    }
+    .kk-pin-input {
+      flex: 1 1 150px;
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #CBB998;
+      background: #FFFFFF;
+      color: var(--bg-obsidian);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-align: center;
+    }
+    .kk-pin-input::placeholder {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 400;
+      letter-spacing: normal;
+      color: var(--text-muted);
+    }
+    .family-member-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.55rem;
+    }
+    .family-member-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.68rem 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .family-member-name { font-weight: 700; font-size: 0.92rem; color: var(--bg-obsidian); }
+    .family-member-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.1rem; }
+    .family-vault-foot {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
     .note-box {
       background: var(--bg-ivory);
       border: 1px solid var(--border);
@@ -966,7 +1062,7 @@
     }
 
     /* =========================================================================
-       11. KINERJA & LAPORAN PENGUMPULAN PER RT (BARU v3.1)
+       11. KINERJA & LAPORAN PENGUMPULAN PER RT
     ========================================================================= */
     .rt-income-panel {
       background: var(--bg-surface);
@@ -1261,7 +1357,7 @@
               </div>
               <h1>Peduli, Sigap &amp; <span>Amanah</span> Mendampingi Warga di Saat Duka</h1>
               <p class="hero-desc">
-                Portal resmi Seksi Kematian RW 12, Dago, Coblong, Bandung. Memudahkan keluarga menghubungi petugas siaga, memeriksa status kartu anggota, membaca panduan jenazah, serta memantau transparansi iuran per RT.
+                Portal resmi Seksi Kematian RW 12, Dago, Coblong, Bandung. Memudahkan keluarga menghubungi petugas siaga, memeriksa status kartu &amp; anggota keluarga tertanggung, membaca panduan jenazah, serta memantau transparansi iuran per RT.
               </p>
               <div class="hero-cta-row">
                 <a id="btnWaDarurat" href="#kontak-darurat" class="btn btn-wa btn-contact-unset" onclick="klikKontakDarurat(event, 'wa')">
@@ -1349,7 +1445,7 @@
             <div class="timeline-step">
               <div class="timeline-num">02</div>
               <h3>Tunjukkan Nomor Kartu Anggota</h3>
-              <p>Sebutkan nama almarhum/almarhumah, RT, dan nomor kartu anggota (format <code>05-1226-03008</code>) untuk verifikasi hak layanan penuh.</p>
+              <p>Sebutkan nama almarhum/almarhumah, RT, dan nomor kartu anggota (format <code>05-1226-03008</code>) untuk verifikasi hak layanan penuh sesuai data KK.</p>
             </div>
             <div class="timeline-step">
               <div class="timeline-num">03</div>
@@ -1433,7 +1529,7 @@
               </div>
 
               <div class="tariff-reminder">
-                <strong>Catatan 2026:</strong> Setiap anggota aktif wajib membayar mulai <strong>Januari 2026</strong>. Sisa bulan tertunggak tahun 2026 tetap terlihat transparan di menu <em>Cek Kartu</em>.
+                <strong>Catatan 2026:</strong> Setiap anggota aktif wajib membayar mulai <strong>Januari 2026</strong>. Sisa bulan tertunggak serta daftar jiwa tertanggung dalam KK dapat dicek langsung di menu <em>Cek Kartu</em>.
               </div>
             </aside>
           </div>
@@ -1451,6 +1547,31 @@
             </div>
             <button type="button" class="btn btn-gold btn--sm" onclick="pindahTab('cek')">Cek Kartu Sekarang</button>
           </div>
+
+          <div class="anatomy-card">
+            <div class="anatomy-ribbon">
+              <div class="anatomy-seg">
+                <div class="anatomy-code">05</div>
+                <div class="anatomy-lbl">Kode Status (SS)</div>
+                <div class="anatomy-desc">01 Ketua, 02 Sekretaris, 03 Bendahara, 04 Tim Layanan, 05 Anggota Warga.</div>
+              </div>
+              <div class="anatomy-seg">
+                <div class="anatomy-code">1226</div>
+                <div class="anatomy-lbl">Bulan &amp; Tahun (MMYY)</div>
+                <div class="anatomy-desc">Menandakan bulan dan tahun pendataan kartu resmi (contoh: Desember 2026).</div>
+              </div>
+              <div class="anatomy-seg">
+                <div class="anatomy-code">03</div>
+                <div class="anatomy-lbl">Wilayah RT (RR)</div>
+                <div class="anatomy-desc">Menunjukkan kode wilayah RT tempat tinggal Kepala Keluarga di RW 12.</div>
+              </div>
+              <div class="anatomy-seg">
+                <div class="anatomy-code">008</div>
+                <div class="anatomy-lbl">Nomor Urut KK (NNN)</div>
+                <div class="anatomy-desc">Nomor registrasi unik tiap Kepala Keluarga di dalam RT masing-masing.</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1461,7 +1582,7 @@
             <div>
               <span class="eyebrow">Akuntabilitas Terbuka</span>
               <h2>Transparansi Dana &amp; Kesan Keluarga</h2>
-              <p>Warga kini dapat melihat rekapitulasi pendapatan iuran masing-masing RT secara terbuka tanpa menampilkan data pribadi.</p>
+              <p>Warga dapat melihat rekapitulasi pendapatan iuran masing-masing RT secara terbuka tanpa menampilkan data pribadi.</p>
             </div>
             <button type="button" class="btn btn-outline-gold btn--sm" onclick="pindahTab('kinerja')">
               Buka Laporan per RT
@@ -1513,7 +1634,7 @@
     </section>
 
     <!-- =======================================================================
-         TAB 2: CEK STATUS KARTU ANGGOTA
+         TAB 2: CEK STATUS KARTU ANGGOTA & DATA KELUARGA TERLINDUNGI
     ======================================================================== -->
     <section id="tab-cek" class="tab-panel" aria-label="Cek Status Kartu Anggota">
       <div class="band--page">
@@ -1522,7 +1643,7 @@
             <div>
               <span class="eyebrow">Layanan Mandiri Warga</span>
               <h2>Cek Status Kartu &amp; Riwayat Iuran</h2>
-              <p>Masukkan 11 digit nomor kartu anggota (contoh: <code>05-1226-03008</code>) untuk melihat bulan lunas, rincian tunggakan 2026/2027, dan riwayat pembayaran.</p>
+              <p>Masukkan 11 digit nomor kartu anggota (contoh: <code>05-1226-03008</code>) untuk melihat bulan lunas, rincian tunggakan 2026/2027, riwayat bayar, dan daftar anggota keluarga yang tertanggung.</p>
             </div>
           </div>
 
@@ -1577,7 +1698,7 @@
             <div>
               <h3 style="margin:0 0 0.4rem; font-family:'Playfair Display',Georgia,serif;">Privasi Terjaga &amp; Transparan</h3>
               <p class="card-muted-note">
-                Demi melindungi privasi warga, hasil pencarian publik hanya menampilkan <strong>inisial nama</strong>, wilayah RT, status keanggotaan, rincian tunggakan sejak Januari 2026, serta status denda/keringanan bila ada.
+                Hasil pencarian publik hanya menampilkan <strong>inisial nama</strong>, status iuran sejak Januari 2026, serta Nomor KK tersensor. Untuk memeriksa daftar nama seluruh anggota keluarga yang tertanggung, warga cukup memverifikasi <strong>4 digit terakhir Nomor KK</strong>.
               </p>
             </div>
           </div>
@@ -1638,7 +1759,7 @@
 
               <div class="takbir-block">
                 <span class="badge badge-gold">Takbir ke-2</span>
-                <h3>Membaca Shalawat Nabi Muhammad SAW</h3>
+                <h3>Membaca Shalawat Nabi Muhammad ﷺ</h3>
                 <div class="arabic-box">
                   <p class="arabic-text">اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ</p>
                   <p class="latin-text">Allahumma shalli ‘ala sayyidina Muhammadin wa ‘ala ali sayyidina Muhammad.</p>
@@ -1757,7 +1878,7 @@
             </div>
           </div>
 
-          <!-- PANEL BARU v3.1: LAPORAN PENGUMPULAN & PENDAPATAN PER RT -->
+          <!-- PANEL LAPORAN PENGUMPULAN & PENDAPATAN PER RT -->
           <article class="rt-income-panel" aria-labelledby="rtIncomeTitle">
             <div class="rt-income-head">
               <div>
@@ -1770,7 +1891,7 @@
               <span class="badge badge-gold" id="rtIncomeTarifBadge">Tarif: Rp5.000/KK/bln</span>
             </div>
 
-            <!-- Bar Tombol Filter RT (Diisi Dinamis: Semua RT, RT 03..RT 11) -->
+            <!-- Bar Tombol Filter RT -->
             <div id="rtFilterBar" class="rt-filter-bar" role="group" aria-label="Filter laporan pendapatan per RT">
               <button type="button" class="rt-filter-btn active" onclick="pilihFilterRtPublik('SEMUA')">Semua RT (RW 12)</button>
             </div>
@@ -1811,7 +1932,7 @@
               <div class="rt-health-strip" id="rtHealthStrip"></div>
             </div>
 
-            <!-- Tabel Perbandingan Seluruh RT (Klik Baris untuk Memfilter) -->
+            <!-- Tabel Perbandingan Seluruh RT -->
             <div class="table-wrap">
               <table>
                 <thead>
@@ -1832,7 +1953,7 @@
             </div>
           </article>
 
-          <!-- Kolektibilitas per RT & Ucapan Keluarga (Dipertahankan) -->
+          <!-- Kolektibilitas per RT & Ucapan Keluarga -->
           <div class="grid-2 mt-1">
             <article class="card">
               <h3>Kolektibilitas Iuran per RT</h3>
@@ -1965,14 +2086,16 @@
       </form>
     </div>
   </div>
+
   <script>
     // =========================================================================
-    // 1. KONFIGURASI API PRODUKSI (/exec) & KONSTANTA
+    // 1. KONFIGURASI API PRODUKSI (/exec) & KONSTANTA (v3.2 — Kode.gs v3.0)
     // =========================================================================
-    const API_URL = 'https://script.google.com/macros/s/AKfycbxp9b9umI6POIK7E75xwoGUsb5XUDhokuZN9tm9FhDHe5wppf119ExlCcFg5OvBWiZutA/exec';
+    // PENTING: Ganti URL di bawah ini dengan URL Web App (/exec) hasil Deploy Kode.gs v3.0 di DB_Master_Warga_RW12
+    const API_URL = 'https://script.google.com/macros/s/AKfycbw7kMuOG6vx_vfQ1W_qH8HHbovKb4LbPKOLlFqjFayeZ2hXc3cYpEYnaICoc8G6Ofge/exec';
     const FETCH_TIMEOUT_MS = 15000;
     const SESSION_TTL_MS = 6 * 60 * 60 * 1000;
-    const PUBLIC_CACHE_KEY = 'rw12_public_cache_v31';
+    const PUBLIC_CACHE_KEY = 'rw12_public_cache_v32';
 
     const FONT_LEVELS = [
       { scale: 1, label: 'Normal' },
@@ -1980,7 +2103,6 @@
       { scale: 1.24, label: 'Sangat Besar' }
     ];
 
-    const NAMA_BULAN_PENUH = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
     const NAMA_BULAN_SINGKAT = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
     const MAP_STATUS_KARTU = {
       '01': 'Ketua',
@@ -1994,6 +2116,9 @@
       publicData: null,
       selectedRtPublik: 'SEMUA',
       lastKartuData: null,
+      detailKeluargaData: null,
+      detailKeluargaError: '',
+      detailKeluargaLoading: false,
       rekapYearAktif: '2026',
       roleLogin: 'kolektor',
       fontIdx: 0,
@@ -2282,7 +2407,6 @@
       const ucapan = Array.isArray(data.ucapanKeluarga) ? data.ucapanKeluarga : [];
       const perRT = Array.isArray(k.kolektibilitasPerRT) ? k.kolektibilitasPerRT : [];
 
-      // Header & Footer
       if (p.namaLembaga) {
         document.getElementById('hdrNamaLembaga').textContent = p.namaLembaga;
         document.getElementById('ftrNamaLembaga').textContent = p.namaLembaga;
@@ -2293,9 +2417,9 @@
       }
       perbaruiKontakDarurat(p.noWaDarurat);
 
-      // Dock Beranda & Ketentuan Tarif
       const nominalIuran = Number(p.nominalIuran) || 5000;
       const totalTerdaftar = Number(k.totalAnggotaTerdaftar) || 0;
+      const totalJiwa = Number(k.totalJiwaTertanggung) || 0;
       const totalLancar = Number(k.totalLancar) || 0;
       const perluIngat = (Number(k.totalPeringatan) || 0) + (Number(k.totalTunggakanBerat) || 0);
       const tpuTerisi = Number(k.tpuTerisi) || 0;
@@ -2305,7 +2429,9 @@
       document.getElementById('homeAmbulans').textContent = p.statusAmbulans || 'Siaga 24 Jam';
       document.getElementById('homePerlengkapan').textContent = p.statusPerlengkapan || 'Lengkap & Tersedia';
       document.getElementById('homeTotalAnggota').textContent = `${totalTerdaftar.toLocaleString('id-ID')} KK`;
-      document.getElementById('homeTotalLancar').textContent = `${totalLancar.toLocaleString('id-ID')} KK lancar aktif`;
+      document.getElementById('homeTotalLancar').textContent = totalJiwa > 0
+        ? `${totalLancar.toLocaleString('id-ID')} KK lancar • ${totalJiwa.toLocaleString('id-ID')} jiwa terdata`
+        : `${totalLancar.toLocaleString('id-ID')} KK lancar aktif`;
       document.getElementById('homeTarifIuran').textContent = rp(nominalIuran);
 
       document.getElementById('ledgerIuran').textContent = rp(nominalIuran);
@@ -2313,8 +2439,7 @@
       document.getElementById('ledgerDenda').textContent = rp(p.nominalDenda || 500000);
       document.getElementById('ledgerNonAnggota').textContent = rp(p.tarifNonAnggota || 2500000);
 
-      // Ringkasan Transparansi di Pita 5 Beranda
-      const totalPendAll = hitungTotalPendapatanFallback(k, perRT, nominalIuran);
+      const totalPendAll = hitungTotalPendapatanFallback(k, perRT);
       const targetBlnRW = Number(k.totalTargetBulananRW) || (totalTerdaftar * nominalIuran);
       document.getElementById('homeTotalPendapatanRT').textContent = rp(totalPendAll.total);
       document.getElementById('homeSaldoKas').textContent = rp(k.saldoKas || 0);
@@ -2325,31 +2450,27 @@
         ? 'Menampilkan data tersimpan sambil memperbarui...'
         : `Data resmi tersinkronisasi • ${data.diperbarui || ''}`;
 
-      // Tab 4: 4 Kartu Metrik Utama
       document.getElementById('kinerjaUpdated').textContent = `Terakhir diperbarui: ${data.diperbarui || '-'}`;
       document.getElementById('kinSaldoKas').textContent = rp(k.saldoKas || 0);
       document.getElementById('kinSaldoNote').textContent = (Number(k.saldoKas) || 0) === 0
         ? 'Belum ada entri saldo awal di Kas_Layanan'
         : 'Rekapitulasi agregat kas resmi';
       document.getElementById('kinAnggotaLancar').textContent = `${totalLancar.toLocaleString('id-ID')} KK`;
-      document.getElementById('kinAnggotaTotal').textContent = `Dari ${totalTerdaftar.toLocaleString('id-ID')} KK terdaftar`;
+      document.getElementById('kinAnggotaTotal').textContent = totalJiwa > 0
+        ? `Dari ${totalTerdaftar.toLocaleString('id-ID')} KK (${totalJiwa.toLocaleString('id-ID')} jiwa)`
+        : `Dari ${totalTerdaftar.toLocaleString('id-ID')} KK terdaftar`;
       document.getElementById('kinPerluIngat').textContent = `${perluIngat.toLocaleString('id-ID')} KK`;
       document.getElementById('kinTpuTotal').textContent = `${tpuTotal} Petak`;
       document.getElementById('kinTpuRincian').textContent = `${tpuTerisi} terisi • ${tpuKosong} siap pakai`;
 
       document.getElementById('rtIncomeTarifBadge').textContent = `Tarif: ${rp(nominalIuran)}/KK/bln`;
 
-      // Render Panel Laporan Pengumpulan per RT & Filter Tombol RT
       renderPanelPendapatanPerRT();
-
-      // Render Kolektibilitas Iuran per RT (Bisa diklik untuk membuka detail RT tsb)
       renderKolektibilitasList(perRT);
-
-      // Render Ucapan Keluarga (Beranda & Tab Kinerja)
       renderUcapan(ucapan);
     }
 
-    function hitungTotalPendapatanFallback(kinerja, perRT, nominalIuran) {
+    function hitungTotalPendapatanFallback(kinerja, perRT) {
       let p2026 = Number(kinerja.totalPendapatan2026) || 0;
       let pNow = Number(kinerja.totalPendapatanTahunIni) || 0;
       let total = Number(kinerja.totalPendapatanSemuaRT) || 0;
@@ -2383,12 +2504,10 @@
       document.getElementById('rtSumLblTahunIni').textContent = `Pendapatan Tahun ${tahunIni}`;
       document.getElementById('thPendNow').textContent = `Pendapatan ${tahunIni}`;
 
-      // Validasi pilihan RT aktif
       if (STATE.selectedRtPublik !== 'SEMUA' && !perRT.some(r => r.rt === STATE.selectedRtPublik)) {
         STATE.selectedRtPublik = 'SEMUA';
       }
 
-      // 1) Bar Tombol Filter RT
       const bar = document.getElementById('rtFilterBar');
       const tombolSemua = `<button type="button" class="rt-filter-btn ${STATE.selectedRtPublik === 'SEMUA' ? 'active' : ''}" onclick="pilihFilterRtPublik('SEMUA')">Semua RT (${perRT.length})</button>`;
       const tombolRT = perRT.map(r => `
@@ -2398,10 +2517,10 @@
       `).join('');
       bar.innerHTML = tombolSemua + tombolRT;
 
-      // 2) Kartu Ringkasan Nominal RT Terpilih
       let sum = {
         judul: `Rekap Seluruh RT (${perRT.length} RT • RW 12)`,
         totalKK: Number(k.totalAnggotaTerdaftar) || 0,
+        totalJiwa: Number(k.totalJiwaTertanggung) || 0,
         lancar: Number(k.totalLancar) || 0,
         peringatan: Number(k.totalPeringatan) || 0,
         berat: Number(k.totalTunggakanBerat) || 0,
@@ -2423,6 +2542,7 @@
           sum = {
             judul: `Laporan Pengumpulan ${r.rt} — RW 12 Dago`,
             totalKK: Number(r.total) || 0,
+            totalJiwa: Number(r.totalJiwa) || 0,
             lancar: Number(r.lancar) || 0,
             peringatan: Number(r.peringatan) || 0,
             berat: Number(r.berat) || 0,
@@ -2443,7 +2563,7 @@
 
       document.getElementById('rtSumJudul').textContent = sum.judul;
       document.getElementById('rtSumSub').textContent =
-        `${sum.totalKK} KK aktif terdaftar • Kelancaran: ${persenLancar}% (${sum.lancar} KK lancar)`;
+        `${sum.totalKK} KK aktif terdaftar${sum.totalJiwa > 0 ? ' (' + sum.totalJiwa + ' jiwa)' : ''} • Kelancaran: ${persenLancar}% (${sum.lancar} KK lancar)`;
       document.getElementById('rtSumCapaian').textContent = `Capaian 2026: ${persenCapaian2026}%`;
 
       document.getElementById('rtSumPend2026').textContent = rp(sum.pend2026);
@@ -2462,7 +2582,6 @@
         <span class="badge badge-merah">Tunggakan &gt;6 Bln: ${sum.berat} KK</span>
       `;
 
-      // 3) Tabel Perbandingan Seluruh RT
       const tbody = document.getElementById('tbodyLaporanRT');
       if (perRT.length === 0) {
         tbody.innerHTML = '<tr><td colspan="7" class="td-empty">Belum ada data RT terdaftar.</td></tr>';
@@ -2555,7 +2674,7 @@
     }
 
     // =========================================================================
-    // 6. TAB CEK KARTU — FORMAT BEBAS GESER (05-1226-03008) & RINCIAN 2026/2027
+    // 6. TAB CEK KARTU — FORMAT BEBAS GESER, RINCIAN 2026/2027 & DATA KK v3.0
     // =========================================================================
     function formatNoKartuLive(digitsRaw) {
       const d = String(digitsRaw || '').replace(/[^0-9]/g, '').slice(0, 11);
@@ -2607,6 +2726,10 @@
       const inp = document.getElementById('inputNoKartu');
       inp.value = '';
       tanganiInputKartu(inp);
+      STATE.lastKartuData = null;
+      STATE.detailKeluargaData = null;
+      STATE.detailKeluargaError = '';
+      STATE.detailKeluargaLoading = false;
       document.getElementById('hasilCekKartu').classList.add('is-hidden');
       document.getElementById('emptyCardGuide').classList.remove('is-hidden');
       inp.focus();
@@ -2635,6 +2758,11 @@
       hasilEl.classList.remove('is-hidden');
       hasilEl.innerHTML = '<div class="alert alert-info"><span>Memeriksa status kartu di database RW 12...</span></div>';
 
+      // Reset state data keluarga setiap pencarian baru agar tidak tercampur
+      STATE.detailKeluargaData = null;
+      STATE.detailKeluargaError = '';
+      STATE.detailKeluargaLoading = false;
+
       try {
         const data = await fetchGasGet({ action: 'cekKartu', noKartu });
         STATE.lastKartuData = data;
@@ -2657,6 +2785,173 @@
     function gantiTahunRekapKartu(thn) {
       STATE.rekapYearAktif = String(thn);
       if (STATE.lastKartuData) renderHasilKartu(STATE.lastKartuData);
+    }
+
+    // Membangun blok "Kartu Keluarga Digital Terlindungi" (Progressive Disclosure)
+    function renderBlokKeluargaHtml(d) {
+      const punyaNoKk = Boolean(d.punyaNoKk);
+      const jumlahJiwa = Number(d.jumlahJiwa) || 0;
+      const stKK = d.statusDataKK || (punyaNoKk && jumlahJiwa > 0 ? 'Lengkap' : 'Belum Lengkap');
+      const isLengkap = stKK.toLowerCase() === 'lengkap';
+      const badgeKK = isLengkap ? 'badge-hijau' : 'badge-kuning';
+      const noKkTampil = d.noKkMasked || 'Belum Tercatat';
+
+      let isiKonten = '';
+
+      if (STATE.detailKeluargaData) {
+        const dk = STATE.detailKeluargaData;
+        const list = Array.isArray(dk.anggotaKeluarga) ? dk.anggotaKeluarga : [];
+
+        const listHtml = list.length === 0
+          ? '<div class="alert alert-info"><span>Nomor KK terverifikasi, namun rincian nama anggota keluarga belum diinput oleh pengurus RT.</span></div>'
+          : `
+            <ul class="family-member-list">
+              ${list.map(m => {
+                const stJ = String(m.statusJiwa || 'Aktif').trim();
+                const stLower = stJ.toLowerCase();
+                const clsJ = stLower === 'aktif'
+                  ? 'badge-hijau'
+                  : (stLower === 'wafat' ? 'badge-abu' : 'badge-kuning');
+                return `
+                  <li class="family-member-item">
+                    <div>
+                      <div class="family-member-name">${escHtml(m.namaAnggota)}</div>
+                      <div class="family-member-meta">
+                        ${escHtml(m.hubungan || 'Anggota Keluarga')}${m.keterangan ? ' &bull; ' + escHtml(m.keterangan) : ''}
+                      </div>
+                    </div>
+                    <span class="badge ${clsJ}">${escHtml(stJ)}</span>
+                  </li>
+                `;
+              }).join('')}
+            </ul>
+          `;
+
+        isiKonten = `
+          ${listHtml}
+          <div class="family-vault-foot">
+            <span>Terverifikasi &bull; ${Number(dk.jumlahJiwaAktif) || 0} jiwa aktif tertanggung</span>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-wa btn--sm" onclick="ajukanPerbaikanKK(this)">Ajukan Perbaikan Data (WA)</button>
+              <button type="button" class="btn btn-subtle btn--sm" onclick="tutupDetailKeluarga()">Sembunyikan</button>
+            </div>
+          </div>
+        `;
+      } else if (punyaNoKk) {
+        const errHtml = STATE.detailKeluargaError
+          ? `<div class="alert alert-error" style="margin-bottom:0.65rem;"><span>${escHtml(STATE.detailKeluargaError)}</span></div>`
+          : '';
+
+        isiKonten = `
+          ${errHtml}
+          <form class="kk-unlock-form" onsubmit="bukaDetailKeluarga(event)" autocomplete="off">
+            <label for="inputEmpatDigitKK" style="font-size:0.82rem; font-weight:700; color:var(--bg-obsidian);">
+              Buka Daftar Anggota Keluarga Tertanggung
+            </label>
+            <div class="kk-unlock-row">
+              <input
+                id="inputEmpatDigitKK"
+                class="kk-pin-input"
+                type="text"
+                inputmode="numeric"
+                maxlength="4"
+                placeholder="4 digit terakhir No. KK"
+                oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4);"
+                required
+              />
+              <button type="submit" class="btn btn-gold btn--sm" ${STATE.detailKeluargaLoading ? 'disabled' : ''}>
+                ${STATE.detailKeluargaLoading ? 'Memeriksa...' : 'Buka Daftar Anggota'}
+              </button>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">
+              Masukkan 4 angka terakhir dari Kartu Keluarga Anda untuk melindungi privasi keluarga.
+            </div>
+          </form>
+        `;
+      } else {
+        isiKonten = `
+          <div class="alert alert-info">
+            <span>Nomor KK &amp; daftar anggota keluarga untuk kartu ini belum tercatat di database. Serahkan foto/salinan KK ke Kolektor ${escHtml(d.rt)} agar seluruh anggota keluarga resmi terverifikasi.</span>
+            <button type="button" class="btn btn-wa btn--sm" onclick="ajukanPerbaikanKK(this)">Lengkapi via WA</button>
+          </div>
+        `;
+      }
+
+      return `
+        <section class="family-vault" aria-label="Data Kartu Keluarga Tertanggung">
+          <div class="family-vault-head">
+            <div>
+              <h4 class="family-vault-title">
+                <span>Data Kartu Keluarga &amp; Jiwa Tertanggung</span>
+              </h4>
+              <p class="family-vault-sub">
+                No. KK: <strong class="num">${escHtml(noKkTampil)}</strong> &bull; Tercatat: <strong class="num">${jumlahJiwa} Jiwa Aktif</strong>
+              </p>
+            </div>
+            <span class="badge ${badgeKK}">Data KK: ${escHtml(stKK)}</span>
+          </div>
+          <div id="familyVaultBody">${isiKonten}</div>
+        </section>
+      `;
+    }
+
+    async function bukaDetailKeluarga(ev) {
+      if (ev) ev.preventDefault();
+      const d = STATE.lastKartuData;
+      if (!d) return;
+
+      const inp = document.getElementById('inputEmpatDigitKK');
+      const empatDigitKK = (inp ? inp.value : '').replace(/[^0-9]/g, '');
+      if (empatDigitKK.length !== 4) {
+        STATE.detailKeluargaError = 'Masukkan tepat 4 digit terakhir Nomor KK Anda.';
+        renderHasilKartu(d);
+        return;
+      }
+
+      STATE.detailKeluargaLoading = true;
+      STATE.detailKeluargaError = '';
+      renderHasilKartu(d);
+
+      try {
+        // Menggunakan POST agar 4 digit verifikasi KK tidak tampil di URL/riwayat browser
+        const detail = await fetchGasPost({
+          action: 'getDetailKeluarga',
+          noKartu: d.noKartu,
+          empatDigitKK: empatDigitKK
+        });
+        STATE.detailKeluargaData = detail;
+        STATE.detailKeluargaError = '';
+      } catch (err) {
+        STATE.detailKeluargaData = null;
+        STATE.detailKeluargaError = err.message || 'Gagal membuka data anggota keluarga.';
+      } finally {
+        STATE.detailKeluargaLoading = false;
+        renderHasilKartu(d);
+      }
+    }
+
+    function tutupDetailKeluarga() {
+      STATE.detailKeluargaData = null;
+      STATE.detailKeluargaError = '';
+      if (STATE.lastKartuData) renderHasilKartu(STATE.lastKartuData);
+    }
+
+    function ajukanPerbaikanKK(btnEl) {
+      const d = STATE.lastKartuData;
+      if (!d) return;
+      const pesan =
+        `Assalamu'alaikum Pengurus Seksi Kematian RW 12,\n` +
+        `Saya ingin melengkapi/memperbarui data KK & anggota keluarga untuk:\n` +
+        `• No. Kartu : ${d.noKartu}\n` +
+        `• Wilayah   : ${d.rt}\n` +
+        `• Inisial   : ${d.inisial}\n` +
+        `Mohon panduan tindak lanjutnya. Terima kasih.`;
+
+      if (STATE.waDaruratValid) {
+        window.open(`https://wa.me/${STATE.waDaruratValid}?text=${encodeURIComponent(pesan)}`, '_blank', 'noopener');
+      } else {
+        salinKeClipboard(pesan, btnEl);
+      }
     }
 
     function renderHasilKartu(d) {
@@ -2787,6 +3082,8 @@
             </div>
           </div>
 
+          ${renderBlokKeluargaHtml(d)}
+
           ${gridBulanHtml}
 
           <h4 class="result-subhead">Riwayat Setoran Terbaru</h4>
@@ -2816,10 +3113,14 @@
       const d = STATE.lastKartuData;
       if (!d) return;
       const t = d.rincianTagihan || {};
+      const infoJiwa = (Number(d.jumlahJiwa) || 0) > 0
+        ? `• Jiwa KK   : ${d.jumlahJiwa} jiwa (${d.statusDataKK || 'Terdata'})\n`
+        : '';
       const teks =
         `*RINGKASAN KARTU SEKSI KEMATIAN RW 12*\n` +
         `• No. Kartu : ${d.noKartu} (${d.rt})\n` +
         `• Inisial   : ${d.inisial}\n` +
+        infoJiwa +
         `• Status    : ${d.labelStatus}\n` +
         `• Lunas s/d : ${d.bulanLunasLabel}\n` +
         `• Rincian   : ${d.rincianTunggakanTeks || '-'}\n` +
