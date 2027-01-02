@@ -1,21 +1,26 @@
 {
-  "name": "Portal Seksi Kematian RW 12",
+  "name": "Portal Seksi Kematian RW 12 Dago",
   "short_name": "Kematian RW 12",
-  "description": "Layanan darurat, cek status kartu, panduan jenazah, dan operasional Seksi Kematian RW 12 Coblong Bandung.",
+  "description": "Layanan siaga, cek status kartu anggota, dan transparansi iuran Seksi Kematian RW 12 Dago, Coblong, Bandung.",
+  "id": "/",
   "start_url": "/index.html",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#111111",
-  "theme_color": "#111111",
+  "orientation": "portrait",
+  "background_color": "#0F0E0C",
+  "theme_color": "#0F0E0C",
   "icons": [
     {
-      "src": "logo.png",
+      "src": "/logo.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "logo.png",
+      "src": "/logo.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
